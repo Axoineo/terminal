@@ -1,10 +1,10 @@
 package dev.terminalworkspace
 
-import android.os.Build
+import android.graphics.Rect
+import android.util.DisplayMetrics
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowInsets
 import android.view.inputmethod.EditorInfo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -14,6 +14,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -37,18 +40,20 @@ class ConsoleInteractionTest {
         await { model.destination == ConsoleDestination.LOCAL && model.connected }
         compose.onNodeWithTag("keyboard_button").assertIsDisplayed().performClick()
         await { findInputView(compose.activity.window.decorView)?.hasFocus() == true }
-        if (Build.VERSION.SDK_INT >= 30) {
-            await { compose.activity.window.decorView.rootWindowInsets?.isVisible(WindowInsets.Type.ime()) == true }
-            onMain { compose.activity.window.insetsController?.hide(WindowInsets.Type.ime()) }
-            await { compose.activity.window.decorView.rootWindowInsets?.isVisible(WindowInsets.Type.ime()) == false }
-            compose.onNodeWithTag("keyboard_button").performClick()
-            await { compose.activity.window.decorView.rootWindowInsets?.isVisible(WindowInsets.Type.ime()) == true }
+        assertKeyboardControlsAboveIme()
+        onMain {
+            WindowCompat.getInsetsController(compose.activity.window, compose.activity.window.decorView)
+                .hide(WindowInsetsCompat.Type.ime())
         }
+        await { !isImeVisible() }
+        compose.onNodeWithTag("keyboard_button").performClick()
+        assertKeyboardControlsAboveIme()
         executeAndObserve(model, "before-${UUID.randomUUID()}")
         compose.activityRule.scenario.recreate()
         assertSame(model, currentModel())
         await { model.connected }
         compose.onNodeWithTag("keyboard_button").assertIsDisplayed().performClick()
+        assertKeyboardControlsAboveIme()
         executeAndObserve(model, "after-${UUID.randomUUID()}")
     }
 
@@ -94,6 +99,43 @@ class ConsoleInteractionTest {
         await {
             model.terminal.engine?.emulator?.getUrls()?.any { it.url == expected } == true
         }
+    }
+
+    private fun assertKeyboardControlsAboveIme() {
+        await { isImeVisible() }
+        // Compose's assertIsDisplayed does not account for a different window (the IME)
+        // covering a node. Compare the control's physical bounds with the unobscured frame.
+        // This also exercises API 26, where an unspecified soft-input mode allowed overlap.
+        compose.waitUntil(timeoutMillis = 20_000) {
+            val bounds = compose.onNodeWithTag("keyboard_button").fetchSemanticsNode().boundsInWindow
+            onMain {
+                val decor = compose.activity.window.decorView.rootView
+                val visible = Rect()
+                decor.getWindowVisibleDisplayFrame(visible)
+                val windowOrigin = IntArray(2)
+                decor.getLocationOnScreen(windowOrigin)
+                bounds.width > 0f && bounds.height > 0f &&
+                    bounds.top + windowOrigin[1] >= visible.top - 1f &&
+                    bounds.bottom + windowOrigin[1] <= visible.bottom + 1f &&
+                    bounds.left + windowOrigin[0] >= visible.left - 1f &&
+                    bounds.right + windowOrigin[0] <= visible.right + 1f
+            }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun isImeVisible(): Boolean {
+        val decor = compose.activity.window.decorView.rootView
+        if (ViewCompat.getRootWindowInsets(decor)?.isVisible(WindowInsetsCompat.Type.ime()) == true) return true
+        // Older devices do not always expose IME insets. In this full-screen emulator test,
+        // a focused editor plus a visible-frame reduction greater than system bars is the
+        // legacy fallback; physical display metrics stay unchanged when adjustResize applies.
+        val visible = Rect()
+        decor.getWindowVisibleDisplayFrame(visible)
+        val display = DisplayMetrics()
+        compose.activity.windowManager.defaultDisplay.getRealMetrics(display)
+        return findInputView(decor)?.hasFocus() == true &&
+            display.heightPixels - visible.bottom > 100f * display.density
     }
 
     private fun currentModel(): SshConsoleViewModel {
