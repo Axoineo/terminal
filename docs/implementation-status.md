@@ -1,62 +1,77 @@
 # Implementation status
 
-Historical SSH baseline revision: **`1ed783d5eb171fb9addedaa7acd2bf94ab953f73`**, 26 November 2026. [Both CI jobs passed](https://github.com/Axoineo/terminal/actions/runs/45868354385). Documentation-only changes that followed did not alter that APK. The 29 November local/phone repair below changes executable source and needs separate verification.
+Verified application source: **`d19aac2f5208830070bd261bc979acb61fcb6499`**, version
+**`0.1.1-dev`**, 29 November 2026. [All three CI jobs passed](https://github.com/Axoineo/terminal/actions/runs/46259233078).
+Later documentation/evidence changes do not alter this APK.
 
+## Current behavior
 
-## 29 November local/phone repair — verification pending
-
-Source is being prepared on `fix/phone-terminal-workflows`, based on merged `main` (`b36203d`). The user reported a blank blinking terminal, inability to show the keyboard and unreadable policy text. The code below addresses those concrete routes; source and test presence is not a passing result.
-
-| Change | Current source | Verification still needed |
+| Area | Implemented behavior | Boundary |
 | --- | --- | --- |
-| Local Android shell | Real PTY adapted from pinned Termux helper, `/system/bin/sh -i`, app-private HOME/cwd, bounded byte stream | Native compilation/ABI packaging; actual commands, resize, Ctrl-C, exit, startup-failure and cancellation tests |
-| Clear destinations | Local/SSH selection; initial Local start; SSH form stays visible while connecting | Phone form/input usability and safe destination switching |
-| Keyboard and terminal | Explicit Keyboard retry, scrollable keys, full-size retained terminal and dark theme | Software keyboard open/hide/reopen, actual input→PTY→output and rotation |
-| Readable policy/history | Explicit dark surfaces and foreground colors on full-screen dialogs | Open/scroll/close checks and visual inspection |
-| SSH failures | Fixed safe categories for DNS, reachability/refusal, timeouts, trust/storage, algorithms/providers and authentication | JVM regressions plus Android SSH fixture route; no relaxed host verification or legacy crypto fallback |
-| Local trust boundary | Same app UID/permissions; no local output capture, root, package manager or Linux distro | Cleanup behavior, private-data access warning and exact license/notice packaging |
+| Local terminal | Real PTY, Android `/system/bin/sh -i`, private HOME/cwd, device-provided commands | App UID/permissions; no root, Termux packages or Linux distribution; local output is not recorded |
+| SSH | JSch 2.28.8 password-authenticated PTY with input, resize and disconnect | No imported keys/MFA, forwarding, SFTP or Mosh |
+| Host trust | Explicit SHA-256 approval before authentication, private atomic pins, changed-key/type and damaged-store rejection | Verify the first fingerprint independently; no automatic key replacement or crypto downgrade |
+| Phone UI | Separate Local shell/SSH destinations, explicit Keyboard retry, dark readable dialogs, scrollable keys, retained terminal | Physical IME/display/OEM combinations still need field testing |
+| Keyboard layout | Resize behavior keeps the tested control row above the software keyboard | Verified on API 26/35 x86_64 emulators; not every phone/IME |
+| Errors | Fixed safe messages distinguish DNS, reachability/refusal, timeout, trust/storage, crypto/provider and auth failures | Unsupported servers/auth methods still fail explicitly |
+| SSH history | Capture starts off; first 256 KiB received per session, latest 20 records, truncation and deletion | Server echo can contain secrets; no typed-input recorder or inferred command result |
+| Recovery | Reopen saved SSH output; previously live records become interrupted | Unflushed output may be lost; periodic saving is not a one-second durability bound; no automatic reconnect/replay |
 
-The local shell is not isolated from SSH pins/history stored by the same app. Closing it terminates the original process group and closes the PTY; independently grouped/background/daemonized work may remain. See [source provenance](../core/data/src/main/cpp/local/UPSTREAM.md) and [security policy](../SECURITY.md).
+Local HOME is not isolation from the app’s other private files, including SSH
+pins/history. Stopping the local shell closes its PTY and terminates its original
+process group; independently grouped/background/daemonized work may remain.
+The app’s Paste… action previews text before sending; IMEs may commit clipboard
+text as ordinary input without that preview. See [SECURITY.md](../SECURITY.md).
 
-## 26 November SSH baseline
+## Verification
 
-| Area | Current behavior | Boundary |
+All results below apply to the source revision and CI run above.
+
+| Check | Result | Coverage / limit |
 | --- | --- | --- |
-| Terminal | ConnectBot termlib 0.3.15 supplies parsing, native emulation, rendering and input | Fresh engine per connection; no custom parser or local Linux environment |
-| SSH | JSch 2.28.8 supplies a password-authenticated PTY, input, resize and disconnect | One attempt per client; no key/MFA authentication, forwarding, SFTP or Mosh |
-| Host trust | Explicit SHA-256 fingerprint approval, private atomic pins before authentication, rejection of changed keys/types or damaged pins | Independent fingerprint verification is the user's responsibility; no automatic key replacement |
-| Crypto | Strict key exchange, RSA-SHA2/ECDSA host signatures, modern AES/SHA2 algorithms | Older servers and Ed25519-only configurations are outside this first supported route |
-| History | Capture starts off; optionally save the first 256 KiB received per session, latest 20 sessions, with truncation and deletion | Remote output can echo secrets; no input recorder, complete remote transcript or inferred command results |
-| Recovery | Saved output survives reopening; previously live session records become interrupted | Unflushed output may be lost; normal approximately one-second flush scheduling is not a durability bound. No automatic reconnect/replay or guaranteed process lifetime. |
-| UI | Connection form, host approval, terminal, app Paste… review, Ctrl-C/Tab, read-only history and notices | IMEs may commit clipboard text without the app's paste preview; phone IME, accessibility and network usability still require field testing |
-| Existing foundation | Workspace/task values, conflict/path policies and Room repositories retained | No working editor, file synchronization, host runner or backup feature |
+| Repository and Python audit contracts | **Passed; five Python tests** | Script contracts, not vulnerability absence |
+| JVM policies/SSH | **40 tests passed** | [20 domain](security/evidence/2026-11-29/jvm-domain-tests/index.html) and [20 data/SSH](security/evidence/2026-11-29/jvm-data-tests/index.html) tests |
+| API 26 / Android 8 | **15 instrumented tests passed; zero failures/skips** | Nine data and six app tests, x86_64 emulator |
+| API 35 / Android 15 | **15 instrumented tests passed; zero failures/skips** | Same suite and architecture, separate device run |
+| Local PTY and actual commands | **Passed on both APIs** | tty/private HOME/cwd, resize/exit, Ctrl-C, cancellation/reaping and checked startup failure; actual InputConnection→executed command result before/after rotation |
+| Keyboard and readable UI | **Passed on both APIs** | IME opening/hide/reopen; Keyboard control bounds inside the unobscured frame; SSH form and Notices open/close. Captures show the key row above the IME and readable notice text. |
+| Android SSH | **Controlled fixture route passed on both APIs** | Approval precedes authentication; real raw-byte exchange, wrong password and rejected trust. This tests Android providers, not arbitrary server interoperability. |
+| Runtime scan | **100 external artifacts; zero mapped OSV findings** | Adapted C source and package-unmapped findings require separate review |
+| Build/lint/packaging | **Debug APK and test APKs built; lint passed** | Debug signing, not a production release |
+| APK notices and permissions | **16 assets match source; 14 text hashes match** | Internet/local-network and AndroidX signature permissions; no broad-storage permission |
+| Native files | **12 ELF files checked: 16 KiB LOAD alignment and non-executable stacks; ZIP 16 KiB alignment passed** | Three libraries across four ABIs; x86_64 execution only, not physical 16 KiB-page device validation |
 
-## Historical baseline verification
+[Preserved reports, hashes and screenshots](security/evidence/2026-11-29/README.md)
+remain available after CI artifacts expire. The adapted helper’s
+[source provenance and changes](../core/data/src/main/cpp/local/UPSTREAM.md),
+[dependency review](security/dependency-review.md) and
+[notices inventory](security/THIRD_PARTY_NOTICES.md) record scope and limitations.
 
-All results below apply only to the 26 November revision above, not the new local/phone repair.
+## Test build
 
-| Check | Result | Practical limit |
-| --- | --- | --- |
-| Repository links, issue catalog, XML/TOML and Python audit contracts | **Passed**; five Python contract tests | Contract tests exercise the OSV wrapper, not vulnerability absence |
-| Domain policies and bounded output | **20 JVM tests passed** | Pure policies, not Android network behavior |
-| SSH security/configuration | **10 JVM tests passed** | Seven real loopback server tests plus three host-validation tests; verifies pre-auth trust, pin persistence, changed keys, raw echo, cancellation and invalid input |
-| Debug APK, lint, both Android test APKs | **Passed; zero lint errors** | Update/unused-resource notices remain; debug signing is for testing |
-| Android persistence | **5 tests passed** on API 26 x86_64 emulator | Includes journal recovery, received-byte recovery, retention, deletion and v1→v2 migration |
-| Android app/native terminal | **2 tests passed** on that emulator | Launch/recreation plus packaged JNI CSI, split UTF-8 and engine replacement smoke test; not a parser memory-safety certification |
-| Resolved binary inventory and live OSV check | **99 external artifacts queried; zero mapped findings** | Native/vendored and package-unmapped advisories reviewed separately; no publisher-signature or vulnerability-absence claim |
-| APK permission inspection | Internet, local-network permission, AndroidX's own signature permission only | No broad-storage permission; API 37 LAN grant/denial needs field testing |
-| APK native packaging | **16 KiB ZIP alignment passed** | Earlier inspection of the same native dependencies found all eight ELF files aligned to 16 KiB with non-executable stacks; physical 16 KiB-page devices remain untested |
-| Packaged notices | **All 15 asset files match source bytes** | Includes 13 license/attribution texts; final release inventory still needs reconciliation |
-| Pinned-source parser regression | **Three host ASan/UBSan cases passed** | Leak checking was unavailable; this is separate from the packaged Android smoke test |
+[Verified 0.1.1-dev artifact](https://github.com/Axoineo/terminal/actions/runs/46259233078/artifacts/15309348352)
+(GitHub access required; seven-day retention). APK SHA-256:
+`640b65b3a657b7d310063b9907840b872b153ca2f09f53e083b773efca1087bd`.
 
-Preserved [runtime inventory](security/evidence/2026-11-26/runtime-artifacts.tsv), [OSV report](security/evidence/2026-11-26/runtime-osv-report.json), [dependency graph](security/evidence/2026-11-26/runtime-dependencies.txt) and [permission report](security/evidence/2026-11-26/apk-permissions.txt) remain available after CI artifact expiration. See the [security review](security/dependency-review.md) for upstream fixes, exact hashes and coverage limits.
+Different debug signing keys can prevent updating an existing install. Follow the
+[installation notes](development.md#install-and-build); uninstalling removes private
+history and trusted pins. This artifact is not a production release channel.
 
-The debug APK SHA-256 is `779dfc1546843991a8b559f853ff100b57d062b0065b28bdeb5ab979b75a348f`. It is available in the [CI build artifact](https://github.com/Axoineo/terminal/actions/runs/45868354385/artifacts/15140978957) while retained. CI artifacts require GitHub access and expire after seven days; they are not a production release channel.
+## Remaining acceptance work
 
-## Next acceptance work
+Test the actual user’s phone, server, IME and network route. API 37 LAN permission
+handling, TalkBack/braille, OEM background killing, other executing ABIs, broader
+malformed-terminal streams and long-session performance remain separate checks.
+Key authentication is the next SSH interoperability feature; do not weaken server
+policy or client crypto to fit the password-only route.
 
-Test the build on a physical Android phone and a compatible controlled SSH host: fingerprint approval, authentication, typing/paste/resize, network loss, app switching and reopening history. JVM SSH tests plus Android native/UI tests do not establish Android SSH provider/server interoperability. Check API 37 LAN permission denial/revocation, OEM background killing, TalkBack/braille and common IMEs. Key authentication is the next interoperability feature; do not weaken a server's authentication or the client's crypto policy to fit this prototype.
+Publisher signatures, reproducible source-to-binary correspondence, complete
+release licensing/security reconciliation and release signing remain release work.
+The Node-20-era CI action warnings and retired setup-java v4 are build-tool
+maintenance work, not established APK vulnerabilities. Switching demand remains
+unvalidated.
 
-Publisher identity/signatures, reproducible source-to-binary correspondence, full release licensing/security reconciliation and release signing remain release work. CI also reports deprecated Node-20-era action majors (forced onto Node 24), including retired setup-java v4; migrating those pinned build tools is maintenance work, not a claimed app vulnerability. Research switching demand remains unvalidated.
-
-The earlier transport-free scaffold passed 16 domain tests and built without network permission. Those historical results are superseded by the concrete checks above. The [roadmap](product/roadmap.md), [delivery estimate](product/delivery-estimate.md) and [validation plan](quality/validation-plan.md) distinguish this narrow prototype from the broader workspace proposal.
+The earlier [26 November SSH baseline](security/evidence/2026-11-26/README.md)
+(`1ed783d`) had 30 JVM tests, seven API 26 tests and 99 scanned artifacts. It is
+preserved as historical evidence; the current source adds the local terminal and
+stronger Android input/SSH checks described above.

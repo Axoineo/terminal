@@ -1,0 +1,16 @@
+Source: d19aac2f5208830070bd261bc979acb61fcb6499
+CI run: https://github.com/Axoineo/terminal/actions/runs/46259233078
+APK SHA-256: 640b65b3a657b7d310063b9907840b872b153ca2f09f53e083b773efca1087bd
+Check: GNU readelf -lW, all LOAD p_align >= 16 KiB and GNU_STACK RW without execute.
+lib/arm64-v8a/libandroidx.graphics.path.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/arm64-v8a/libjni_cb_term.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/arm64-v8a/libterminal_local.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/armeabi-v7a/libandroidx.graphics.path.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/armeabi-v7a/libjni_cb_term.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/armeabi-v7a/libterminal_local.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/x86/libandroidx.graphics.path.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/x86/libjni_cb_term.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/x86/libterminal_local.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/x86_64/libandroidx.graphics.path.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/x86_64/libjni_cb_term.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)
+lib/x86_64/libterminal_local.so	LOAD alignment >= 0x4000	GNU_STACK RW (non-executable)

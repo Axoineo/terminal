@@ -30,7 +30,7 @@ Ordinary bugs and feature requests belong in
 
 Best-effort security maintenance targets the current development source, with app
 version `0.1.1-dev` on the phone-fix branch. The initial SSH preview is merged into `main`; local-shell and
-phone-UI changes are being verified on
+phone-UI repair is developed on
 [fix/phone-terminal-workflows](https://github.com/Axoineo/terminal/tree/fix/phone-terminal-workflows).
 Historical commits and CI APKs do not have a separate maintenance, backport or
 response-time commitment. Include the exact branch, commit and APK source in a report.
@@ -97,22 +97,28 @@ command audit, proof of remote execution, or a way to resume a remote process.
 
 ## Verification and remaining limits
 
-The new local/phone repair has source and test changes that require fresh build
-and device verification. The historical results below do not establish that the
-new PTY helper, keyboard retry or UI changes work.
+The [dependency and trust-boundary review](docs/security/dependency-review.md) and
+[preserved 29 November evidence](docs/security/evidence/2026-11-29/README.md) record
+functional checks for app source `d19aac2f5208830070bd261bc979acb61fcb6499`: 40 JVM tests, 15 instrumented tests on
+each API 26 and API 35 x86_64 emulator, and 100 resolved runtime artifacts queried
+through OSV with zero mapped findings. Device cases were not skipped. The Android
+SSH tests use a controlled host and verify approval before authentication, real
+byte exchange, wrong-password failure and rejected trust. Local tests exercise a
+real PTY and actual input/commands, not a fake echo screen. On both tested APIs the
+UI test opens, hides and reopens the software keyboard and checks that the Keyboard
+control remains inside the unobscured window before/after rotation.
 
-The [dependency and trust-boundary review](docs/security/dependency-review.md) records
-selected upstream fixes, algorithm policy, dependency fingerprints, native checks
-and their limits. The [preserved CI evidence](docs/security/evidence/2026-11-26/README.md)
-includes 99 resolved runtime artifacts with zero mapped OSV findings, 30 JVM tests
-and seven Android API 26 x86_64 emulator tests. Scanner results do not cover every
-advisory, vendored component or app integration flaw.
+The APK's permissions, 16 KiB ZIP alignment and all 16 notice assets were checked;
+14 recorded license/attribution text fingerprints match. A 12-file native library inventory covers three libraries across four ABIs.
+The evidence record keeps exact runtime/native inspection results and emulator
+captures separate from broad security or physical-device claims.
 
-Physical-device SSH, IME behavior, API 37 local-network permission, TalkBack, other
-ABIs and OEM lifecycle behavior have not yet been exercised by that evidence.
-Publisher-signature verification and reproducible source-to-binary correspondence
-are also not established. These checks describe a debug prototype, not a security
-certification or a completed production audit.
+These checks do not establish arbitrary physical-phone/server/IME behavior, API 37
+local-network permission handling, TalkBack, other running ABIs or OEM lifecycle
+behavior. Scanner results do not cover every advisory, vendored component or app
+integration flaw. Publisher-signature verification and reproducible source-to-binary
+correspondence are not established. This remains a debug prototype, not a security
+certification or completed production audit.
 
 Third-party license texts and attributions are available from the app's Notices
 screen and the [notices inventory](docs/security/THIRD_PARTY_NOTICES.md).

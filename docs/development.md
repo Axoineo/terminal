@@ -76,7 +76,7 @@ Use a compatible disposable SSH host and verify its fingerprint independently be
 | `:app:assembleDebug` / `:app:lintDebug` | APK compilation/packaging and static Android checks |
 | `:app:assembleDebugAndroidTest` / `:core:data:assembleDebugAndroidTest` | Instrumentation APK compilation, not execution |
 | `:core:data:connectedDebugAndroidTest` | Room persistence plus real local PTY input, resize, exit/cancellation and startup-failure behavior on an attached device/emulator |
-| `:app:connectedDebugAndroidTest` | Activity/native smoke tests plus real local input/output, keyboard retry, rotation and readable-dialog/form interaction cases; new cases need fresh passing evidence |
+| `:app:connectedDebugAndroidTest` | Activity/native smoke tests, actual local input/output, keyboard open/hide/reopen and controls above the unobscured frame before/after rotation, plus notices/form interaction |
 
 Run both connected suites with an API 26+ emulator/device available to `adb`:
 
@@ -93,7 +93,7 @@ The opt-in `SshAndroidInteropTest` needs the test-only [MINA host fixture](../sc
 
 Without the fixture flag those interop cases are skipped, not counted as passes. CI’s workflow and recorded result must show whether the fixture route actually ran. JVM-only MINA tests cannot prove Android SSH provider behavior.
 
-The historical passing revision is linked from [implementation status](implementation-status.md): its 30 JVM tests and seven API 26 emulator tests are distinct evidence, with the exact split and limits recorded there. They do not establish a physical-phone SSH session, TalkBack/braille support, other ABIs or API 37 LAN-permission behavior. Record the commit, device/API, test route and failures for new results.
+The current verified application source is `d19aac2f5208830070bd261bc979acb61fcb6499`, linked from [implementation status](implementation-status.md). It passed 40 JVM tests and 15 instrumented cases on each API 26/API 35 x86_64 emulator, with no skipped device cases. Each API ran nine data and six app tests; the controlled Android SSH fixture was enabled. Keyboard tests check actual IME opening/hide/reopen and control bounds above the unobscured frame on both APIs. These checks do not establish every physical-phone/server/IME route, TalkBack/braille support, other executing ABIs or API 37 LAN-permission behavior. Record exact commits and coverage for new results; the 26 November evidence remains historical.
 
 JVM reports are under `core/domain/build/reports/tests/test/` and `core/data/build/reports/tests/testDebugUnitTest/`. Lint reports are under `app/build/reports/`; connected-test reports are under each Android module's `build/reports/androidTests/`. CI artifacts expire; preserve important sanitized results with their provenance.
 

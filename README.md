@@ -14,7 +14,7 @@
   <a href="#project-status"><img src="https://img.shields.io/badge/status-early_preview-0F766E" alt="Status: early preview"></a>
   <a href="#what-you-need"><img src="https://img.shields.io/badge/Android-8.0%2B-34A853?logo=android&amp;logoColor=white" alt="Android 8.0 or newer"></a>
   <a href="gradle/libs.versions.toml"><img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21"></a>
-  <a href="https://github.com/Axoineo/terminal/actions/runs/45868354385"><img src="https://img.shields.io/badge/SSH_baseline-1ed783d-334155?logo=github" alt="Historical SSH baseline verification for source revision 1ed783d"></a>
+  <a href="https://github.com/Axoineo/terminal/actions/runs/46259233078"><img src="https://img.shields.io/badge/tested_app-d19aac2-0F766E?logo=github" alt="Functional verification for app source revision d19aac2"></a>
 </p>
 
 <p align="center">
@@ -57,19 +57,33 @@ Terminal Workspace is a working name.
 > **Early preview — `0.1.1-dev`.** The initial SSH version has merged into `main`.
 > The current local-shell and phone-UI repair is on
 > [`fix/phone-terminal-workflows`](https://github.com/Axoineo/terminal/tree/fix/phone-terminal-workflows).
-> New build/device results must be recorded before treating this repair as verified.
+> The local/SSH repair has passed functional checks on Android 8 and Android 15
+> emulators. Physical-phone testing and broader server compatibility remain.
 
-The **26 November SSH baseline** [verified build](https://github.com/Axoineo/terminal/actions/runs/45868354385)
-passed 30 JVM tests, seven tests on an Android 8 emulator, lint and APK packaging
-checks. Its 99 resolved runtime artifacts were checked against OSV with zero mapped
-findings. These historical results apply to source revision `1ed783d`, not the new local/phone
-changes. They are not a security
-certification or a physical-phone SSH compatibility result. The
-[implementation status](docs/implementation-status.md) records the evidence and limits.
+[App revision `d19aac2`](https://github.com/Axoineo/terminal/actions/runs/46259233078)
+passed **40 JVM tests** and **15 instrumented tests on each API 26 and API 35 emulator**,
+with zero skipped device cases. Those tests exercise actual local commands,
+keyboard open/hide/reopen with controls above the keyboard, rotation, readable
+notices, and Android SSH authentication/byte exchange with a controlled server.
+All **100** resolved runtime artifacts were queried through OSV with zero mapped
+findings. The [verification record](docs/security/evidence/2026-11-29/README.md)
+keeps the reports and captures with the exact build.
+These are emulator/controlled-server results, not a physical-phone guarantee or
+security certification. See [implementation status](docs/implementation-status.md)
+for the remaining limits.
 
 **Next:** physical-phone and server testing, then key authentication. Mosh, SFTP,
 project editing, synchronization and a managed Linux distribution remain later work in the
 [roadmap](docs/product/roadmap.md).
+
+## Phone preview
+
+Captured from the API 26 emulator; these are app screenshots, not design mockups.
+
+<p align="center">
+  <img src="docs/security/evidence/2026-11-29/api26/screenshots/terminal-keyboard.png" alt="Local Android shell with the software keyboard open" width="240">
+  <img src="docs/security/evidence/2026-11-29/api26/screenshots/notices.png" alt="Readable third-party notices with a visible Close action" width="240">
+</p>
 
 ## What you need
 
@@ -95,9 +109,10 @@ server's existing security policy intact.
    on your test device. GitHub sign-in is required to download artifacts.
 3. If the artifact has expired, [build from source](#build-from-source).
 
-Artifacts are retained for seven days. They are debug builds, not a store release.
-The [verification record](docs/security/evidence/2026-11-26/README.md) includes the
-known tested APK's SHA-256 fingerprint.
+The [verified 0.1.1-dev artifact](https://github.com/Axoineo/terminal/actions/runs/46259233078/artifacts/15309348352)
+contains this repair. Artifacts are retained for seven days and are debug builds,
+not a store release. The [verification record](docs/security/evidence/2026-11-29/README.md)
+includes the exact tested APK’s SHA-256 fingerprint.
 
 ### Run commands on this device
 
