@@ -23,6 +23,8 @@ Palevich's Android Terminal Emulator, with subsequent Termux contributions.
 
 - Rename JNI entry points/library; execute only `/system/bin/sh`, using explicit
   argv, cwd, initial dimensions, and a small caller-owned environment.
+- Set a compact explicit `PS1`/`PS2` and `ENV=/dev/null` so the device's mkshrc
+  does not replace the prompt with a long app-private path during initial resize.
 - Close native descriptors and JNI allocations on every checked failure path;
   reject invalid array counts and dimensions.
 - Report fork/exec/cwd failures to the parent using a close-on-exec error pipe
@@ -37,6 +39,9 @@ Palevich's Android Terminal Emulator, with subsequent Termux contributions.
   a kernel-feature fallback. The same descriptor loop is used on every API.
 - Retry interrupted waits, polling, and ioctls. Use a nonblocking PTY master,
   Android public fd/poll APIs, bounded output, and a write deadline.
+- Read kernel dimensions with `TIOCGWINSZ` under the same descriptor lock as
+  resize/close. Instrumented resize verification therefore checks real rows,
+  columns and pixel dimensions without depending on a system `stty` applet.
 - Inspect child exit without reaping first, terminate the remaining process
   group, then reap. Explicit termination and reaping share a Kotlin lock, so
   termination cannot target a PID after it has been reaped/recycled.

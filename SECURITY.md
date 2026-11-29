@@ -29,7 +29,7 @@ Ordinary bugs and feature requests belong in
 ## Supported scope
 
 Best-effort security maintenance targets the current development source, with app
-version `0.1.0-dev`. The initial SSH preview is merged into `main`; local-shell and
+version `0.1.1-dev` on the phone-fix branch. The initial SSH preview is merged into `main`; local-shell and
 phone-UI changes are being verified on
 [fix/phone-terminal-workflows](https://github.com/Axoineo/terminal/tree/fix/phone-terminal-workflows).
 Historical commits and CI APKs do not have a separate maintenance, backport or

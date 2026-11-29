@@ -273,6 +273,26 @@ JNIEXPORT void JNICALL Java_dev_terminalworkspace_core_data_local_NativePty_resi
     if (result < 0) throw_errno(env, "Cannot resize local PTY", errno);
 }
 
+JNIEXPORT jintArray JNICALL Java_dev_terminalworkspace_core_data_local_NativePty_getWindowSize(
+        JNIEnv *env, jclass UNUSED(clazz), jint fd) {
+    if (fd < 0) {
+        throw_io(env, "Invalid local PTY descriptor");
+        return NULL;
+    }
+    struct winsize size = {0};
+    int status;
+    do { status = ioctl(fd, TIOCGWINSZ, &size); } while (status < 0 && errno == EINTR);
+    if (status < 0) {
+        throw_errno(env, "Cannot read local PTY dimensions", errno);
+        return NULL;
+    }
+    const jint values[] = {size.ws_row, size.ws_col, size.ws_xpixel, size.ws_ypixel};
+    jintArray dimensions = (*env)->NewIntArray(env, 4);
+    if (!dimensions) return NULL;
+    (*env)->SetIntArrayRegion(env, dimensions, 0, 4, values);
+    return dimensions;
+}
+
 JNIEXPORT jint JNICALL Java_dev_terminalworkspace_core_data_local_NativePty_pollExit(
         JNIEnv *env, jclass UNUSED(clazz), jint pid) {
     if (pid <= 0) return throw_io(env, "Invalid local shell process");

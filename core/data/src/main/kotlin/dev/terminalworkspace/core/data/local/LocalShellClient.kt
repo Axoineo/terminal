@@ -95,6 +95,11 @@ class LocalShellClient(private val privateHome: File) : Closeable {
                         "LANG=C.UTF-8",
                         "ANDROID_ROOT=/system",
                         "ANDROID_DATA=/data",
+                        // The system mkshrc can replace PS1 with a full app-private HOME path.
+                        // A compact prompt stays readable when the initial 80-column PTY narrows.
+                        "ENV=/dev/null",
+                        "PS1=\$ ",
+                        "PS2=> ",
                         // Keep an in-memory shell history; no input/credential history file is written.
                         "HISTFILE=/dev/null",
                     ),
@@ -190,6 +195,15 @@ class LocalShellClient(private val privateHome: File) : Closeable {
                     NativePty.resize(handle.descriptor.fd, rows, columns, widthPixels, heightPixels)
                 }
             }
+        }
+    }
+
+    /** Read the kernel's PTY dimensions; independent of the values last requested by [resize]. */
+    internal suspend fun queryWindowSize(): IntArray = withContext(Dispatchers.IO) {
+        val handle = active.get() ?: throw IOException("The local shell is not running")
+        handle.io.withLock {
+            if (handle.closed || stopped.get()) throw IOException("The local shell is closed")
+            NativePty.getWindowSize(handle.descriptor.fd)
         }
     }
 

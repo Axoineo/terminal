@@ -30,8 +30,8 @@
 
 ## About
 
-Terminal Workspace separates two destinations: **Local · This device** runs Android’s
-built-in shell under the app’s permissions; **SSH · Remote server** connects to a
+Terminal Workspace separates two destinations: **Local shell** runs Android’s
+built-in shell under the app’s permissions; **SSH** connects to a
 server you can access. You can choose optional saved received output for SSH.
 Local mode does not need a server or a network connection.
 
@@ -54,7 +54,7 @@ Terminal Workspace is a working name.
 ## Project status
 
 > [!NOTE]
-> **Early preview — `0.1.0-dev`.** The initial SSH version has merged into `main`.
+> **Early preview — `0.1.1-dev`.** The initial SSH version has merged into `main`.
 > The current local-shell and phone-UI repair is on
 > [`fix/phone-terminal-workflows`](https://github.com/Axoineo/terminal/tree/fix/phone-terminal-workflows).
 > New build/device results must be recorded before treating this repair as verified.
@@ -101,7 +101,7 @@ known tested APK's SHA-256 fingerprint.
 
 ### Run commands on this device
 
-1. Open **Local · This device**. The app starts a local shell, or offers **Start local terminal**.
+1. Open **Local shell**. The app starts a local shell, or offers **Start local terminal**.
 2. Tap **Keyboard** if the keyboard is hidden. Try `pwd`, `ls`, or `echo hello`.
 3. Use the terminal key row for Ctrl-C, Tab, arrows and Enter. **More options →
    Local shell help** explains the supported scope.
@@ -113,7 +113,7 @@ files. Local sessions are not recorded by the app.
 
 ### Connect over SSH
 
-1. Select **SSH · Remote server**. Switching from a running local shell asks you to
+1. Select **SSH**. Switching from a running local shell asks you to
    end that session. Enter the hostname, port, username and password. Choose **Save
    output** if you want SSH history; recording starts **off**.
 2. Tap **Connect**. Compare the host-key fingerprint with your trusted source, then

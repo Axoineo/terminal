@@ -188,10 +188,10 @@ private fun ConsoleScreen(model: SshConsoleViewModel) {
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = model.destination == ConsoleDestination.LOCAL,
-                    onClick = { chooseDestination(ConsoleDestination.LOCAL) }, label = { Text("Local · This device") },
+                    onClick = { chooseDestination(ConsoleDestination.LOCAL) }, label = { Text("Local shell") },
                     modifier = Modifier.weight(1f).testTag("destination_local"))
                 FilterChip(selected = model.destination == ConsoleDestination.SSH,
-                    onClick = { chooseDestination(ConsoleDestination.SSH) }, label = { Text("SSH · Remote server") },
+                    onClick = { chooseDestination(ConsoleDestination.SSH) }, label = { Text("SSH") },
                     modifier = Modifier.weight(1f).testTag("destination_ssh"))
             }
             Surface(color = TerminalPalette.Panel, contentColor = TerminalPalette.Foreground) {

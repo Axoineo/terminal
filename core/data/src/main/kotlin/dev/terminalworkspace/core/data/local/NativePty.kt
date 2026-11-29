@@ -17,6 +17,9 @@ internal object NativePty {
 
     external fun resize(fd: Int, rows: Int, columns: Int, widthPixels: Int, heightPixels: Int)
 
+    /** Kernel PTY dimensions as rows, columns, width pixels, height pixels. */
+    external fun getWindowSize(fd: Int): IntArray
+
     /** Returns [Int.MIN_VALUE] while alive; otherwise reaps the child and returns its exit status. */
     external fun pollExit(processId: Int): Int
 
