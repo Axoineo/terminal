@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -171,7 +172,7 @@ private fun ConsoleScreen(model: SshConsoleViewModel) {
         Column(Modifier.fillMaxSize().padding(insets)) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 4.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                Text("Terminal Workspace", style = MaterialTheme.typography.titleMedium,
+                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f).semantics { heading() })
                 if (terminalVisible && (model.busy || model.connected)) {
                     TextButton(onClick = { pastePreview = null; model.disconnect() }) { Text("Stop") }

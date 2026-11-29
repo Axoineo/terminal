@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Prepare a private persistent signing key or build/verify a signed Terminal APK.
+
+No key is generated implicitly during a build, and existing signing files are never
+overwritten. This script does not install, uninstall, upload, or publish anything.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import re
+import secrets
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+CERTIFICATE_PIN = ROOT / "docs/security/release-certificate.sha256"
+
+
+def java_tool(name: str) -> str:
+    java_root = os.environ.get("JAVA_HOME")
+    candidate = Path(java_root) / "bin" / name if java_root else None
+    if candidate and candidate.is_file():
+        return str(candidate)
+    command = shutil.which(name)
+    if not command:
+        raise RuntimeError(f"Set JAVA_HOME to JDK 17 so {name} is available.")
+    return command
+
+
+def init_signing(properties: Path) -> None:
+    if CERTIFICATE_PIN.exists():
+        raise RuntimeError("A release certificate is already pinned. Restore its private signing material; do not generate a replacement key.")
+    if properties.is_symlink() or properties.parent.is_symlink():
+        raise RuntimeError("Signing files must not use symbolic links.")
+    properties = properties.absolute()
+    properties.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    properties.parent.chmod(0o700)
+    key_store = properties.parent / "terminal-release.jks"
+    lock = properties.parent / ".signing-initialization.lock"
+    try:
+        descriptor = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError as error:
+        raise RuntimeError("Signing initialization is already locked; existing material was not changed.") from error
+    os.close(descriptor)
+    try:
+        create_signing(properties, key_store)
+    finally:
+        lock.unlink()
+
+
+def create_signing(properties: Path, key_store: Path) -> None:
+    if properties.exists() or key_store.exists():
+        raise RuntimeError("Signing material already exists; it will not be replaced.")
+    password = secrets.token_hex(32)
+    environment = os.environ.copy()
+    environment["TERMINAL_KEYTOOL_PASSWORD"] = password
+    result = subprocess.run([
+        java_tool("keytool"), "-genkeypair", "-noprompt", "-storetype", "JKS",
+        "-keystore", str(key_store), "-alias", "terminal-release",
+        "-keyalg", "RSA", "-keysize", "4096", "-sigalg", "SHA256withRSA",
+        "-validity", "10950", "-dname", "CN=Terminal",
+        "-storepass:env", "TERMINAL_KEYTOOL_PASSWORD",
+        "-keypass:env", "TERMINAL_KEYTOOL_PASSWORD",
+    ], env=environment, capture_output=True, text=True, timeout=180)
+    if result.returncode:
+        raise RuntimeError("Key generation failed. Inspect local JDK/tooling; no secrets were logged.")
+    key_store.chmod(0o600)
+    # O_EXCL refuses to overwrite credentials if another process created them meanwhile.
+    descriptor = os.open(properties, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(descriptor, "w", encoding="utf-8") as output:
+        output.write(
+            f"storeFile={key_store.name}\nstorePassword={password}\n"
+            f"keyAlias=terminal-release\nkeyPassword={password}\n"
+        )
+    print("Persistent signing material created in the private signing directory.")
+    print("Back up that directory securely; future updates require this same key.")
+
+
+def sdk_root() -> Path:
+    configured = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
+    if configured:
+        return Path(configured)
+    local = ROOT / "local.properties"
+    if local.is_file():
+        for line in local.read_text().splitlines():
+            if line.startswith("sdk.dir="):
+                return Path(line.partition("=")[2])
+    raise RuntimeError("Set ANDROID_HOME to the pinned Android SDK.")
+
+
+def check_pinned_signer(verification: str) -> None:
+    if not CERTIFICATE_PIN.exists():
+        return
+    expected = CERTIFICATE_PIN.read_text().strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", expected):
+        raise RuntimeError("The public release-certificate pin must contain one SHA-256 hex digest.")
+    actual = re.findall(r"Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]{64})", verification)
+    if len(actual) != 1 or actual[0].lower() != expected:
+        raise RuntimeError("The APK signer differs from the pinned release certificate. Restore the original signing key.")
+
+
+def build(properties: Path, destination: Path) -> None:
+    if not properties.is_file():
+        raise RuntimeError("Private signing configuration is missing; initialize or restore it first.")
+    if os.name != "nt" and properties.stat().st_mode & 0o077:
+        raise RuntimeError("Signing properties must be private: chmod 600 the file.")
+    environment = os.environ.copy()
+    environment["TERMINAL_SIGNING_PROPERTIES"] = str(properties.resolve())
+    command = str(ROOT / ("gradlew.bat" if os.name == "nt" else "gradlew"))
+    subprocess.run([
+        command, "--no-daemon", "--no-parallel", "--no-configuration-cache", "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx768m -Dfile.encoding=UTF-8",
+        ":app:assembleRelease", ":app:lintRelease", "--console=plain",
+    ], cwd=ROOT, env=environment, check=True)
+    source = ROOT / "app/build/outputs/apk/release/app-release.apk"
+    if not source.is_file():
+        raise RuntimeError("The expected signed release APK was not produced.")
+    match = re.search(r'versionName\s*=\s*"([A-Za-z0-9.+-]+)"',
+                      (ROOT / "app/build.gradle.kts").read_text())
+    if not match:
+        raise RuntimeError("Could not determine the app version safely.")
+    apksigner = sdk_root() / "build-tools/36.0.0" / ("apksigner.bat" if os.name == "nt" else "apksigner")
+    verified = subprocess.run([
+        str(apksigner), "verify", "--verbose", "--print-certs", "--min-sdk-version", "26", str(source),
+    ], env=environment, check=True, capture_output=True, text=True)
+    if "CN=Android Debug" in verified.stdout:
+        raise RuntimeError("Refusing to publish a release signed with an Android Debug certificate.")
+    check_pinned_signer(verified.stdout)
+    destination.mkdir(parents=True, exist_ok=True)
+    target = destination / f"terminal-{match[1]}.apk"
+    shutil.copy2(source, target)
+    digest = hashlib.sha256(target.read_bytes()).hexdigest()
+    (destination / "SHA256SUMS").write_text(f"{digest}  {target.name}\n")
+    (destination / "apksigner-verification.txt").write_text(verified.stdout + verified.stderr)
+    print(f"Verified signed APK: {target}")
+    print(f"SHA-256: {digest}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("init-signing", "build"))
+    parser.add_argument("--signing-properties", type=Path,
+                        default=Path(os.environ.get("TERMINAL_SIGNING_PROPERTIES", ROOT / ".secrets/signing.properties")))
+    parser.add_argument("--output", type=Path, default=ROOT / "dist")
+    args = parser.parse_args()
+    try:
+        if args.action == "init-signing":
+            init_signing(args.signing_properties)
+        else:
+            build(args.signing_properties, args.output)
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        print(f"Release preparation failed: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

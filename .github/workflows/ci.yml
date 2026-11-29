@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 scripts/validate_repository.py
           python3 -m unittest discover -s scripts -p 'test_*.py'
+          python3 -m unittest discover -s scripts/release -p 'test_*.py'
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
@@ -102,7 +103,7 @@ jobs:
         run: |
           sudo chmod 666 /dev/kvm
           echo no | avdmanager create avd --force --name terminal-test --package 'system-images;android-${{ matrix.api }};google_apis;x86_64'
-          "$ANDROID_HOME/emulator/emulator" -avd terminal-test -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > /tmp/emulator.log 2>&1 &
+          "$ANDROID_HOME/emulator/emulator" -avd terminal-test -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 1536 -cores 2 -no-snapshot > /tmp/emulator.log 2>&1 &
           adb wait-for-device
           timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 2; done'
           adb shell input keyevent 82

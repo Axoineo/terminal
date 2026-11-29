@@ -1,9 +1,35 @@
 import java.security.MessageDigest
+import java.util.Properties
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+}
+
+// Private signing material is never checked in. CI/debug builds do not need it.
+val releaseSigningFile = providers.environmentVariable("TERMINAL_SIGNING_PROPERTIES")
+    .map { rootProject.file(it) }
+    .orElse(rootProject.file(".secrets/signing.properties"))
+    .get()
+val releaseSigning = Properties().apply {
+    if (releaseSigningFile.isFile) releaseSigningFile.inputStream().use(::load)
+}
+val releaseSigningKeys = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+val releaseSigningReady = releaseSigningKeys.all { !releaseSigning.getProperty(it).isNullOrBlank() }
+val releaseKeyStore = releaseSigning.getProperty("storeFile")?.let {
+    releaseSigningFile.parentFile.resolve(it).normalize()
+}
+
+val validateTerminalReleaseSigning = tasks.register("validateTerminalReleaseSigning") {
+    group = "verification"
+    description = "Require explicit private signing configuration for distributable releases."
+    doLast {
+        check(releaseSigningReady && releaseKeyStore?.isFile == true) {
+            "Release signing is missing or incomplete. Configure TERMINAL_SIGNING_PROPERTIES " +
+                "or run python3 scripts/release/release.py init-signing."
+        }
+    }
 }
 
 android {
@@ -13,11 +39,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.terminalworkspace"
+        applicationId = "io.github.axoineo.terminal"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.1.1-dev"
+        versionCode = 3
+        versionName = "0.1.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -26,6 +52,34 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
+    signingConfigs {
+        if (releaseSigningReady) {
+            create("terminalRelease") {
+                storeFile = releaseKeyStore
+                storePassword = releaseSigning.getProperty("storePassword")
+                keyAlias = releaseSigning.getProperty("keyAlias")
+                keyPassword = releaseSigning.getProperty("keyPassword")
+            }
+        }
+    }
+    buildTypes {
+        getByName("debug") {
+            // Development snapshots must never replace the permanently signed app.
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
+        getByName("release") {
+            isDebuggable = false
+            // Keep reviewed JNI names and behavior unchanged while the release path settles.
+            isMinifyEnabled = false
+            if (releaseSigningReady) signingConfig = signingConfigs.getByName("terminalRelease")
+        }
+    }
+}
+
+// An unsigned assembleRelease must fail rather than quietly produce a distributable-looking APK.
+tasks.configureEach {
+    if (name == "preReleaseBuild") dependsOn(validateTerminalReleaseSigning)
 }
 
 kotlin { jvmToolchain(17) }

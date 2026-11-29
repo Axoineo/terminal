@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-11-29",
-  "scope": "Earlier reviewed terminal/SSH/runtime snapshot plus the 29 November local PTY source addition; new APK/native packaging and final release reconciliation remain required.",
+  "scope": "Earlier reviewed terminal/SSH/runtime snapshot plus the 29 November local PTY source addition; Terminal 0.1.2 updates this project's branding attributions. Final signed APK/runtime/native packaging verification is recorded separately.",
   "components": [
     {
       "coordinate": "org.connectbot:termlib:0.3.15",
@@ -81,7 +81,7 @@
     },
     {
       "file": "Termux-PTY-NOTICE.txt",
-      "sha256": "0a2eb813e0e7eab0fe3febd72d0ad36c760785ad4ef4253a20051815f94dbe83",
+      "sha256": "c460513a8fbd495d2df2a72948daff8115b1546efaa04017781f78d73d63da3c",
       "source": "Source-derived attribution and local modification record; core/data/src/main/cpp/local/UPSTREAM.md"
     }
   ],

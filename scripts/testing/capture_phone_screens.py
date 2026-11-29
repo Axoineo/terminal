@@ -49,11 +49,15 @@ def tap(attribute, value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--apk", type=Path, default=Path("app/build/outputs/apk/debug/app-debug.apk"))
+    parser.add_argument("--package", default="io.github.axoineo.terminal.debug")
     args = parser.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9_.]+", args.package):
+        parser.error("Invalid Android package name")
     args.output.mkdir(parents=True, exist_ok=True)
-    adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk")
-    adb("shell", "am", "force-stop", "dev.terminalworkspace")
-    adb("shell", "am", "start", "-W", "-n", "dev.terminalworkspace/.MainActivity")
+    adb("install", "-r", str(args.apk))
+    adb("shell", "am", "force-stop", args.package)
+    adb("shell", "am", "start", "-W", "-n", args.package + "/dev.terminalworkspace.MainActivity")
     find("text", "Local Android shell")
     time.sleep(1)
     (args.output / "local-terminal.png").write_bytes(adb("exec-out", "screencap", "-p"))

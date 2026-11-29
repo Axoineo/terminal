@@ -1,11 +1,11 @@
-Terminal Workspace — reviewed third-party components
+Terminal — reviewed third-party components
 Runtime baseline prepared 26 November 2026; local PTY addition 29 November 2026
 
 ConnectBot termlib 0.3.15
 https://github.com/connectbot/termlib
 Apache-2.0.txt and termlib-NOTICE.txt
 
-Termux terminal-emulator PTY helper, modified in Terminal Workspace
+Termux terminal-emulator PTY helper, modified in Terminal
 Pinned commit 8629e632fcb95da272221be327db653fb24befe9
 Apache-2.0 library exception; Apache-2.0.txt and Termux-PTY-NOTICE.txt
 This is a source adaptation, not the Termux app or a Linux/package bootstrap.
@@ -46,7 +46,7 @@ Complete copied license and permission texts for the identified components
 above are included in this directory. provenance.json identifies inspected
 source/artifact origins, scope and copied text fingerprints.
 
-The earlier debug APK's selected notices and runtime graph were inspected.
-The new local PTY notice/source bundle still requires a new APK inclusion check and
-final release runtime/native/resource/NOTICE reconciliation before release.
+Earlier builds' notice and runtime checks are preserved in the repository.
+The 0.1.2 product rename changes this project's attribution text; verify the
+current signed APK's notice bytes and final runtime/native/resource bundle.
 License compliance and security verification are separate reviews.

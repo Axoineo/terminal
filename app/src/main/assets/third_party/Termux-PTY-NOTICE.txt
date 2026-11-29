@@ -1,4 +1,4 @@
-Termux terminal-emulator PTY helper — adapted for Terminal Workspace
+Termux terminal-emulator PTY helper — adapted for Terminal
 
 Source project: https://github.com/termux/termux-app
 Pinned source commit: 8629e632fcb95da272221be327db653fb24befe9
@@ -15,7 +15,7 @@ Palevich's Android Terminal Emulator, with subsequent Termux contributions.
 The selected upstream C and Java JNI bridge files contain no per-file
 copyright header; this notice preserves the identified project lineage.
 
-Modified for Terminal Workspace: narrowed OS-provided shell launch API;
+Modified for Terminal: narrowed OS-provided shell launch API;
 renamed JNI/library; checked startup error reporting; JNI/descriptor cleanup;
 async-signal-safe child path; explicit environment and terminal sizing;
 nonblocking PTY I/O, interrupted-operation handling and synchronized child
@@ -23,7 +23,7 @@ termination/reaping. These changes are maintained in this project and are
 not an unmodified upstream Termux binary.
 
 Modification record and licensing evidence:
-core/data/src/main/cpp/local/UPSTREAM.md in the Terminal Workspace repository.
+core/data/src/main/cpp/local/UPSTREAM.md in the Terminal repository.
 https://github.com/termux/termux-app/blob/8629e632fcb95da272221be327db653fb24befe9/LICENSE.md
 https://github.com/termux/termux-app/discussions/4642
 
