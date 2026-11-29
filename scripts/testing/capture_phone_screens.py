@@ -14,18 +14,27 @@ def adb(*args):
 
 
 def hierarchy():
-    adb("shell", "uiautomator", "dump", "/sdcard/terminal-ui.xml")
-    return ET.fromstring(adb("shell", "cat", "/sdcard/terminal-ui.xml"))
+    # Shell-owned temporary storage avoids emulated-storage availability/permission transitions.
+    path = "/data/local/tmp/terminal-ui.xml"
+    adb("shell", "uiautomator", "dump", "--compressed", path)
+    return ET.fromstring(adb("shell", "cat", path))
 
 
 def find(attribute, value):
     deadline = time.monotonic() + 25
+    last_error = None
     while time.monotonic() < deadline:
-        for node in hierarchy().iter("node"):
+        try:
+            nodes = hierarchy()
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, ET.ParseError) as error:
+            last_error = error
+            time.sleep(1)
+            continue
+        for node in nodes.iter("node"):
             if node.get(attribute) == value:
                 return node
         time.sleep(1)
-    raise RuntimeError(f"UI did not expose {attribute}={value!r}")
+    raise RuntimeError(f"UI did not expose {attribute}={value!r}") from last_error
 
 
 def tap(attribute, value):
