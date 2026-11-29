@@ -4,15 +4,19 @@ The app has two destinations: Android’s built-in local shell through a real PT
 
 ## Choose the v1 source
 
-[PR #1](https://github.com/Axoineo/terminal/pull/1) merged the SSH baseline into `main` at `b36203d`. The local/phone repair is being verified on **`fix/phone-terminal-workflows`**. To inspect that repair before merge:
+[PR #2](https://github.com/Axoineo/terminal/pull/2) merged the local-shell and phone
+workflow repair into `main` at `ab5273b`. Start from current `main`:
 
 ```sh
 git clone https://github.com/Axoineo/terminal.git
 cd terminal
-git switch fix/phone-terminal-workflows
+git switch main
 ```
 
-After the repair merges, use `main`. Match test/APK evidence to its recorded commit; the 26 November baseline tests do not verify the later local/phone source changes.
+The [0.1.1-dev GitHub prerelease](https://github.com/Axoineo/terminal/releases/tag/v0.1.1-dev)
+provides the verified debug APK and its checksum. Match test/APK evidence to its
+recorded commit; the 26 November baseline tests do not verify the later local/phone
+source changes.
 
 ## Toolchain
 

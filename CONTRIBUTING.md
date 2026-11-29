@@ -29,7 +29,8 @@ Review attachments before posting. Passwords, private keys, tokens, raw session 
 
 ## Make a change
 
-The initial SSH version has merged into `main`. Base ordinary changes on current `origin/main`. The Local/SSH phone workflow repair is being verified in [PR #2](https://github.com/Axoineo/terminal/pull/2) on `fix/phone-terminal-workflows`; base fixes for that unmerged work on its branch.
+Base changes on current `origin/main`. The local-shell and phone workflow repair
+has merged in [PR #2](https://github.com/Axoineo/terminal/pull/2).
 
 From a clean checkout, for example:
 

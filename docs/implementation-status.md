@@ -47,15 +47,19 @@ remain available after CI artifacts expire. The adapted helper’s
 [dependency review](security/dependency-review.md) and
 [notices inventory](security/THIRD_PARTY_NOTICES.md) record scope and limitations.
 
-## Test build
+## Download the preview
 
-[Verified 0.1.1-dev artifact](https://github.com/Axoineo/terminal/actions/runs/46259233078/artifacts/15309348352)
-(GitHub access required; seven-day retention). APK SHA-256:
+[GitHub prerelease v0.1.1-dev](https://github.com/Axoineo/terminal/releases/tag/v0.1.1-dev)
+publishes the unchanged verified debug APK, with a
+[direct APK download](https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/terminal-workspace-0.1.1-dev.apk)
+and [SHA256SUMS](https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/SHA256SUMS).
+The original [CI artifact](https://github.com/Axoineo/terminal/actions/runs/46259233078/artifacts/15309348352)
+has seven-day retention. Both copies have APK SHA-256:
 `640b65b3a657b7d310063b9907840b872b153ca2f09f53e083b773efca1087bd`.
 
 Different debug signing keys can prevent updating an existing install. Follow the
 [installation notes](development.md#install-and-build); uninstalling removes private
-history and trusted pins. This artifact is not a production release channel.
+history and trusted pins. This remains a debug preview with Android Debug signing.
 
 ## Remaining acceptance work
 

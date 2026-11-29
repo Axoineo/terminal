@@ -18,6 +18,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/terminal-workspace-0.1.1-dev.apk"><img src="https://img.shields.io/badge/Download_APK-0.1.1--dev-0F766E?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Android APK — 0.1.1-dev preview"></a>
+  <br>
+  <a href="https://github.com/Axoineo/terminal/releases/tag/v0.1.1-dev">Release notes</a> ·
+  <a href="https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/SHA256SUMS">SHA-256 checksums</a>
+</p>
+
+<p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#build-from-source">Build</a> ·
   <a href="docs/product/roadmap.md">Roadmap</a> ·
@@ -54,9 +61,8 @@ Terminal Workspace is a working name.
 ## Project status
 
 > [!NOTE]
-> **Early preview — `0.1.1-dev`.** The initial SSH version has merged into `main`.
-> The current local-shell and phone-UI repair is on
-> [`fix/phone-terminal-workflows`](https://github.com/Axoineo/terminal/tree/fix/phone-terminal-workflows).
+> **Early preview — `0.1.1-dev`.** The local shell and phone-UI fixes are merged
+> into `main` and available in the [GitHub prerelease](https://github.com/Axoineo/terminal/releases/tag/v0.1.1-dev).
 > The local/SSH repair has passed functional checks on Android 8 and Android 15
 > emulators. Physical-phone testing and broader server compatibility remain.
 
@@ -101,18 +107,25 @@ server's existing security policy intact.
 
 ## Quick start
 
-### Get a test build
+### Get the APK
 
-1. Open the [CI runs](https://github.com/Axoineo/terminal/actions/workflows/ci.yml) and
-   choose a successful run for the preview revision you want to test.
-2. Download **`android-debug-and-reports`**, unzip it, and install **`app-debug.apk`**
-   on your test device. GitHub sign-in is required to download artifacts.
-3. If the artifact has expired, [build from source](#build-from-source).
+1. Download [**Terminal Workspace 0.1.1-dev APK**](https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/terminal-workspace-0.1.1-dev.apk).
+2. Open the downloaded APK on an Android 8.0+ device and approve installation from
+   your browser or file manager when Android asks.
+3. Open **Terminal Workspace** and follow the local-shell or SSH steps below.
 
-The [verified 0.1.1-dev artifact](https://github.com/Axoineo/terminal/actions/runs/46259233078/artifacts/15309348352)
-contains this repair. Artifacts are retained for seven days and are debug builds,
-not a store release. The [verification record](docs/security/evidence/2026-11-29/README.md)
-includes the exact tested APK’s SHA-256 fingerprint.
+This is a **debug prerelease**. Read the [release notes](https://github.com/Axoineo/terminal/releases/tag/v0.1.1-dev)
+and download [SHA256SUMS](https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/SHA256SUMS)
+to verify the APK with `sha256sum -c SHA256SUMS`. The
+[verification record](docs/security/evidence/2026-11-29/README.md) identifies the
+exact tested bytes and test coverage.
+
+An older debug install may have a different signing key. See the
+[installation notes](docs/development.md#install-and-build) before replacing it;
+uninstalling clears saved output and trusted host pins.
+
+For newer development snapshots, use the [CI artifacts](https://github.com/Axoineo/terminal/actions/workflows/ci.yml)
+(GitHub sign-in required; seven-day retention), or [build from source](#build-from-source).
 
 ### Run commands on this device
 
@@ -168,7 +181,6 @@ Platform Tools, **NDK 28.2.13676358** and **CMake 3.22.1**. Configure `JAVA_HOME
 ```bash
 git clone https://github.com/Axoineo/terminal.git
 cd terminal
-git switch fix/phone-terminal-workflows
 ./gradlew :app:assembleDebug
 ```
 

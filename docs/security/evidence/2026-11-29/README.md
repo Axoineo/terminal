@@ -53,6 +53,11 @@ those earlier results as the final pass.
 [Verified debug artifact](https://github.com/Axoineo/terminal/actions/runs/46259233078/artifacts/15309348352)
 (GitHub access required; seven-day retention). APK SHA-256:
 `640b65b3a657b7d310063b9907840b872b153ca2f09f53e083b773efca1087bd`.
+The same bytes are published in [GitHub prerelease v0.1.1-dev](https://github.com/Axoineo/terminal/releases/tag/v0.1.1-dev)
+as [terminal-workspace-0.1.1-dev.apk](https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/terminal-workspace-0.1.1-dev.apk),
+with [SHA256SUMS](https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/SHA256SUMS).
+The APK is debuggable and uses an Android Debug certificate; publishing it does not
+establish production signing or verified publisher identity.
 A later debug artifact needs a separate fingerprint even when executable source is
 unchanged. Generated reports retain their supporting files here.
 
