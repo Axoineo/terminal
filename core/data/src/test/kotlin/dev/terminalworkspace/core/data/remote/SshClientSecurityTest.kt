@@ -147,9 +147,11 @@ class SshClientSecurityTest {
         val client = SshClient(File(parentIsFile, "known_hosts"))
         try {
             var approved = false
-            connectionFailure { client.connect(config(fixture.server.port)) { approved = true; true } }
+            val error = connectionFailure { client.connect(config(fixture.server.port)) { approved = true; true } }
             assertTrue(approved)
             assertEquals(0, fixture.authenticationCalls.get())
+            assertTrue(error.message!!.contains("host-key store could not be read or saved"))
+            assertFalse(error.message!!.contains(parentIsFile.absolutePath))
         } finally {
             client.close()
             fixture.server.stop(true)
@@ -161,11 +163,29 @@ class SshClientSecurityTest {
         val fixture = server()
         val client = SshClient(knownHosts)
         try {
-            connectionFailure {
+            val error = connectionFailure {
                 client.connect(config(fixture.server.port)) { throw AssertionError("Damaged store prompted for trust") }
             }
             assertEquals(0, fixture.authenticationCalls.get())
             assertEquals("damaged pin row\n", knownHosts.readText())
+            assertTrue(error.message!!.contains("host-key store is damaged"))
+        } finally {
+            client.close()
+            fixture.server.stop(true)
+        }
+    }
+
+    @Test(timeout = 30_000) fun wrongPasswordReportsAuthenticationFailureAndClearsCredentials() = runBlocking {
+        val fixture = server()
+        val client = SshClient(File(temporary.root, "known_hosts"))
+        val password = "wrong-private-password".toByteArray()
+        try {
+            val error = connectionFailure { client.connect(config(fixture.server.port, password)) { true } }
+            assertTrue(error.message!!.contains("Password authentication failed"))
+            assertFalse(error.message!!.contains("wrong-private-password"))
+            assertEquals(1, fixture.authenticationCalls.get())
+            assertTrue(password.all { it == 0.toByte() })
+            assertEquals(SshConnectionState.Failed(error.message!!), client.state.value)
         } finally {
             client.close()
             fixture.server.stop(true)

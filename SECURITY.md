@@ -1,6 +1,6 @@
 # Security
 
-This project is an early Android SSH terminal prototype. This policy describes how
+This project is an early Android local/SSH terminal prototype. This policy describes how
 to report a vulnerability and the security boundaries of the current app.
 
 ## Reporting a vulnerability
@@ -28,19 +28,34 @@ Ordinary bugs and feature requests belong in
 
 ## Supported scope
 
-Best-effort security maintenance targets the latest active SSH preview, currently
-developed on [feat/fast-v1-ssh](https://github.com/Axoineo/terminal/tree/feat/fast-v1-ssh)
-with app version `0.1.0-dev`. Until that work is merged, `main` contains the earlier
-transport-free scaffold. The SSH behavior described below refers to the preview.
+Best-effort security maintenance targets the current development source, with app
+version `0.1.0-dev`. The initial SSH preview is merged into `main`; local-shell and
+phone-UI changes are being verified on
+[fix/phone-terminal-workflows](https://github.com/Axoineo/terminal/tree/fix/phone-terminal-workflows).
 Historical commits and CI APKs do not have a separate maintenance, backport or
-response-time commitment. Include your exact branch and commit in a report.
+response-time commitment. Include the exact branch, commit and APK source in a report.
 
-The implemented app connects to remote servers over SSH with password
-authentication. A local Linux runtime, file synchronization, imported-key storage
-and a production release are outside the current verified scope. Proposed features
+The app’s SSH route uses password authentication. The new local route invokes the
+OS-provided Android shell through a PTY. A managed Linux distribution, Termux
+packages, file synchronization, imported-key storage and a production release are
+outside the current scope. Proposed features
 in design documents do not establish a security guarantee for the app.
 
 ## Trust and privacy boundaries
+
+**Local commands have the app’s permissions.** The local shell runs as the app UID,
+not as root, but its private HOME/cwd is not a second sandbox. Commands can access
+other app-private files, including saved SSH output and trusted host pins, and can
+use the app’s network permissions. Run commands and scripts only when you trust
+them. The app does not install a Linux distribution or Termux packages.
+
+The local shell uses `HISTFILE=/dev/null`, and the app does not record local output.
+This does not prevent commands from writing files or producing their own logs.
+Stopping a local shell closes its PTY and terminates its original process group;
+job control, separately grouped background work or daemonized commands may outlive
+that group. This is cleanup, not process containment or guaranteed background survival.
+The [pinned helper provenance](core/data/src/main/cpp/local/UPSTREAM.md) records its
+origin, modifications and limitations.
 
 **Verify the server on first connection.** The app asks before trusting a new host
 key and stores the accepted key for that host and port. Compare the displayed
@@ -61,14 +76,14 @@ perfect erasure of managed memory, or prevent a remote program from echoing a
 password or token into terminal output.
 
 **Recording is optional local storage.** Received-output capture is off by default.
-When enabled for a connection, it retains the first 256 KiB of received bytes and
+When enabled for an SSH connection, it retains the first 256 KiB of received bytes and
 keeps at most 20 sessions in app-private Room storage. Saved sessions can be deleted.
 Host-key pins and saved output rely on Android's app sandbox; there is no separate
 app-level database encryption or forensic secure-erasure guarantee. The manifest
 disables backup and its extraction rules exclude app data from cloud backup and
 device transfer. This does not protect data on a compromised or unlocked device.
 
-**Remote terminal output is untrusted input.** The app uses existing SSH and terminal
+**Terminal output is untrusted input.** The app uses existing SSH and terminal
 libraries, including native code. Remote clipboard writes through OSC 52 have no
 clipboard callback, inline images are off, and remote output does not automatically
 open links. These controls do not make parsing arbitrary output risk-free. Clipboard
@@ -81,6 +96,10 @@ the app or its connection. Saved received output is a bounded record, not a comp
 command audit, proof of remote execution, or a way to resume a remote process.
 
 ## Verification and remaining limits
+
+The new local/phone repair has source and test changes that require fresh build
+and device verification. The historical results below do not establish that the
+new PTY helper, keyboard retry or UI changes work.
 
 The [dependency and trust-boundary review](docs/security/dependency-review.md) records
 selected upstream fixes, algorithm policy, dependency fingerprints, native checks

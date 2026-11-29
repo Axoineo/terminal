@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Capture the actual disposable emulator UI after the instrumented tests finish."""
+
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+
+def adb(*args):
+    return subprocess.run(["adb", *args], check=True, capture_output=True, timeout=30).stdout
+
+
+def hierarchy():
+    adb("shell", "uiautomator", "dump", "/sdcard/terminal-ui.xml")
+    return ET.fromstring(adb("shell", "cat", "/sdcard/terminal-ui.xml"))
+
+
+def find(attribute, value):
+    deadline = time.monotonic() + 25
+    while time.monotonic() < deadline:
+        for node in hierarchy().iter("node"):
+            if node.get(attribute) == value:
+                return node
+        time.sleep(1)
+    raise RuntimeError(f"UI did not expose {attribute}={value!r}")
+
+
+def tap(attribute, value):
+    node = find(attribute, value)
+    values = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+    if not values:
+        raise RuntimeError("UI node has no usable bounds")
+    left, top, right, bottom = map(int, values.groups())
+    adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk")
+    adb("shell", "am", "force-stop", "dev.terminalworkspace")
+    adb("shell", "am", "start", "-W", "-n", "dev.terminalworkspace/.MainActivity")
+    find("text", "Local Android shell")
+    time.sleep(1)
+    (args.output / "local-terminal.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    tap("content-desc", "More options")
+    tap("text", "Notices")
+    find("text", "Third-party notices")
+    time.sleep(1)
+    (args.output / "notices.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    tap("text", "Close")
+    tap("text", "Keyboard")
+    time.sleep(2)
+    (args.output / "terminal-keyboard.png").write_bytes(adb("exec-out", "screencap", "-p"))
+
+
+if __name__ == "__main__":
+    main()

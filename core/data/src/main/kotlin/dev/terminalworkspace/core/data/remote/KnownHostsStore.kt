@@ -25,13 +25,13 @@ internal class KnownHostsStore(private val file: File) {
         port: Int,
         key: ByteArray,
         approve: (HostKeyPrompt) -> Boolean,
-    ): Int {
+    ): Int = storeOperation {
         val candidate = HostKey(binding, key)
         if (candidate.type !in SUPPORTED_KEY_TYPES) {
             throw HostTrustException("This host-key type is not supported in this version.")
         }
         synchronized(FILE_LOCK) {
-            if (checkedRepository(binding, candidate, key) != null) return HostKeyRepository.OK
+            if (checkedRepository(binding, candidate, key) != null) return@storeOperation HostKeyRepository.OK
         }
         val fingerprint = "SHA256:" + Base64.getEncoder().withoutPadding()
             .encodeToString(MessageDigest.getInstance("SHA-256").digest(key))
@@ -42,11 +42,11 @@ internal class KnownHostsStore(private val file: File) {
             // Another connection may have committed a different pin while approval was open.
             if (checkedRepository(binding, candidate, key) == null) appendVerified(candidate, key)
         }
-        return HostKeyRepository.OK
+        HostKeyRepository.OK
     }
 
     fun keys(host: String?, type: String?): Array<HostKey> = synchronized(FILE_LOCK) {
-        load(readBytes()).getHostKey(host, type)
+        storeOperation { load(readBytes()).getHostKey(host, type) }
     }
 
     private fun checkedRepository(binding: String, candidate: HostKey, key: ByteArray): HostKeyRepository? {
@@ -123,10 +123,23 @@ internal class KnownHostsStore(private val file: File) {
                     throw IllegalArgumentException()
                 }
             } catch (error: Exception) {
-                throw IOException("The private host-key store is damaged; connection refused.", error)
+                throw HostKeyStoreException("The private host-key store is damaged. Connection refused; saved host-key verification will not be bypassed.", error)
             }
         }
         return JSch().apply { setKnownHosts(ByteArrayInputStream(bytes)) }.hostKeyRepository
+    }
+
+    private inline fun <T> storeOperation(operation: () -> T): T = try {
+        operation()
+    } catch (error: HostTrustException) {
+        throw error
+    } catch (error: HostKeyStoreException) {
+        throw error
+    } catch (error: IOException) {
+        throw HostKeyStoreException(
+            "The private host-key store could not be read or saved. Check available device storage; saved host-key verification will not be bypassed.",
+            error,
+        )
     }
 
     private companion object {

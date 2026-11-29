@@ -1,8 +1,25 @@
 # Third-party notices manifest
 
-Prepared **26 November 2026** for the fast-v1 components and reviewed debug runtime graph. This is a source-linked notice inventory, **not a declaration that the final release APK's complete license obligations are already satisfied**. Reconcile the final variant and embedded native/resources, preserving complete applicable license/NOTICE texts. URLs and a license label alone are not a finished notice bundle.
+Runtime baseline prepared **26 November 2026**; local PTY addition reviewed **29 November 2026** for the fast-v1 components and reviewed debug runtime graph. This is a source-linked notice inventory, **not a declaration that the final release APK's complete license obligations are already satisfied**. Reconcile the final variant and embedded native/resources, preserving complete applicable license/NOTICE texts. URLs and a license label alone are not a finished notice bundle.
 
 Complete text copies for the selected terminal/SSH engines, reviewed Kotlin/coroutines/serialization/SLF4J runtime components and identified bundled notices are under [app assets](../../app/src/main/assets/third_party/THIRD_PARTY_NOTICES.txt). [Provenance metadata](../../app/src/main/assets/third_party/provenance.json) records exact source/artifact origins and copied-file SHA-256 values. CI run `45868354385` at commit `1ed783d` verified all **15 notice assets match source bytes** in the debug APK, including all 13 provenance-recorded text hashes. APK SHA-256: `779dfc1546843991a8b559f853ff100b57d062b0065b28bdeb5ab979b75a348f`. Final release/resource reconciliation remains required.
+
+## Local PTY addition — 29 November 2026
+
+The current repair adds `libterminal_local.so`, adapted from the Termux
+`terminal-emulator` helper at commit `8629e632fcb95da272221be327db653fb24befe9`.
+The pinned repository license has an explicit Apache-2.0 exception for that library;
+the source attribution, modifications and boundaries are in
+[UPSTREAM.md](../../core/data/src/main/cpp/local/UPSTREAM.md). The complete adjacent
+license is byte-identical to the existing `Apache-2.0.txt` asset. The new
+`Termux-PTY-NOTICE.txt` asset retains the source lineage and marks local changes.
+
+This source component is not a Maven coordinate and will not appear as a separate
+entry in the runtime TSV or OSV Maven query. Its native build, packaged ABIs,
+license bytes and device behavior need new verification. The 26 November **15-asset**
+pass below predates this addition; the source bundle now has **16 files**, including
+**14** provenance-recorded license/attribution texts. No new passing APK check is
+claimed until the current repair's results are recorded.
 
 ## Selected direct and embedded components
 
@@ -14,7 +31,7 @@ Complete text copies for the selected terminal/SSH engines, reviewed Kotlin/coro
 | JZlib code bundled in JSch | Code/notice in selected JSch artifact, even if compression is unused | [JZlib notice](https://github.com/mwiede/jsch/blob/jsch-2.28.8/LICENSE.JZlib.txt), BSD-style | Preserve selected artifact's `META-INF/LICENSE.JZlib.txt` |
 | jBCrypt code bundled in JSch | Code/notice in selected JSch artifact, even when fast v1 has no imported-key feature | [jBCrypt notice](https://github.com/mwiede/jsch/blob/jsch-2.28.8/LICENSE.jBCrypt.txt), ISC-style permission notice | Preserve selected artifact's `META-INF/LICENSE.jBCrypt.txt` |
 
-The inspected JSch source JAR contains `META-INF/LICENSE.txt`, `META-INF/LICENSE.JZlib.txt` and `META-INF/LICENSE.jBCrypt.txt`; exact copies are in `app/src/main/assets/third_party/` and now verified in the debug APK. The termlib license and selected vendored MIT/width texts were copied from tag `7a50d641ec92ef164645af1f4e39d0bf1a86b480`. The [resolved binary inventory](evidence/2026-11-26/runtime-artifacts.tsv) fingerprints actual JSch and termlib runtime artifacts, separate from source-JAR inspection. No Termux application code or full Linux distribution is selected by this manifest.
+The inspected JSch source JAR contains `META-INF/LICENSE.txt`, `META-INF/LICENSE.JZlib.txt` and `META-INF/LICENSE.jBCrypt.txt`; exact copies are in `app/src/main/assets/third_party/` and now verified in the debug APK. The termlib license and selected vendored MIT/width texts were copied from tag `7a50d641ec92ef164645af1f4e39d0bf1a86b480`. The [resolved binary inventory](evidence/2026-11-26/runtime-artifacts.tsv) fingerprints actual JSch and termlib runtime artifacts, separate from source-JAR inspection. Only the separately excepted Termux terminal-emulator PTY helper is adapted; the Termux application, package bootstrap and full Linux distribution are not included.
 
 ## Resolved runtime notice reconciliation
 
@@ -30,7 +47,7 @@ The inspected JSch source JAR contains `META-INF/LICENSE.txt`, `META-INF/LICENSE
 
 This table records a practical bounded reconciliation against the preserved [99-artifact debug inventory](evidence/2026-11-26/runtime-artifacts.tsv), [effective dependency graph](evidence/2026-11-26/runtime-dependencies.txt) and [eight-file native inventory](evidence/2026-11-26/apk-native-files.txt). The [live OSV report](evidence/2026-11-26/runtime-osv-report.json) records zero mapped findings for 99 queried packages; that is a separate security result, not a license-compliance decision. A dependency absent from the graph may still be statically bundled in an AAR/JAR. A dependency mentioned in an upstream release's build updates is not automatically shipped by this app. Local artifact/text hashes establish fingerprints, not independent publisher authentication.
 
-The packaged provenance JSON intentionally remains the earlier build-time review snapshot. Subsequent CI packaging checks and exact resolved binary results are recorded here and in the preserved evidence; the APK is not modified merely to rewrite its audit snapshot.
+The provenance JSON retains the historical inspected runtime/APK snapshot and identifies the later local PTY source addition separately. New source is not relabeled as part of the old verified APK. Subsequent packaging/runtime results must be recorded with their own revision.
 
 ## Completion record before release
 

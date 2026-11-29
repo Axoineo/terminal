@@ -1,8 +1,24 @@
 # Implementation status
 
-Verified code revision: **`1ed783d5eb171fb9addedaa7acd2bf94ab953f73`**, 26 November 2026. [Both CI jobs passed](https://github.com/Axoineo/terminal/actions/runs/45868354385). Subsequent documentation-only changes do not alter this APK.
+Historical SSH baseline revision: **`1ed783d5eb171fb9addedaa7acd2bf94ab953f73`**, 26 November 2026. [Both CI jobs passed](https://github.com/Axoineo/terminal/actions/runs/45868354385). Documentation-only changes that followed did not alter that APK. The 29 November local/phone repair below changes executable source and needs separate verification.
 
-## Implemented first slice
+
+## 29 November local/phone repair — verification pending
+
+Source is being prepared on `fix/phone-terminal-workflows`, based on merged `main` (`b36203d`). The user reported a blank blinking terminal, inability to show the keyboard and unreadable policy text. The code below addresses those concrete routes; source and test presence is not a passing result.
+
+| Change | Current source | Verification still needed |
+| --- | --- | --- |
+| Local Android shell | Real PTY adapted from pinned Termux helper, `/system/bin/sh -i`, app-private HOME/cwd, bounded byte stream | Native compilation/ABI packaging; actual commands, resize, Ctrl-C, exit, startup-failure and cancellation tests |
+| Clear destinations | Local/SSH selection; initial Local start; SSH form stays visible while connecting | Phone form/input usability and safe destination switching |
+| Keyboard and terminal | Explicit Keyboard retry, scrollable keys, full-size retained terminal and dark theme | Software keyboard open/hide/reopen, actual input→PTY→output and rotation |
+| Readable policy/history | Explicit dark surfaces and foreground colors on full-screen dialogs | Open/scroll/close checks and visual inspection |
+| SSH failures | Fixed safe categories for DNS, reachability/refusal, timeouts, trust/storage, algorithms/providers and authentication | JVM regressions plus Android SSH fixture route; no relaxed host verification or legacy crypto fallback |
+| Local trust boundary | Same app UID/permissions; no local output capture, root, package manager or Linux distro | Cleanup behavior, private-data access warning and exact license/notice packaging |
+
+The local shell is not isolated from SSH pins/history stored by the same app. Closing it terminates the original process group and closes the PTY; independently grouped/background/daemonized work may remain. See [source provenance](../core/data/src/main/cpp/local/UPSTREAM.md) and [security policy](../SECURITY.md).
+
+## 26 November SSH baseline
 
 | Area | Current behavior | Boundary |
 | --- | --- | --- |
@@ -15,9 +31,9 @@ Verified code revision: **`1ed783d5eb171fb9addedaa7acd2bf94ab953f73`**, 26 Novem
 | UI | Connection form, host approval, terminal, app Paste… review, Ctrl-C/Tab, read-only history and notices | IMEs may commit clipboard text without the app's paste preview; phone IME, accessibility and network usability still require field testing |
 | Existing foundation | Workspace/task values, conflict/path policies and Room repositories retained | No working editor, file synchronization, host runner or backup feature |
 
-## Verification
+## Historical baseline verification
 
-All results below apply to the verified revision above.
+All results below apply only to the 26 November revision above, not the new local/phone repair.
 
 | Check | Result | Practical limit |
 | --- | --- | --- |

@@ -2,6 +2,32 @@
 
 Reviewed **26 November 2026** for the fast Android SSH v1. This is a bounded review record and remaining verification plan. It is not an exhaustive audit, penetration test, proof of vulnerability absence, or a physical-device pass. Both jobs in CI run `45868354385` at commit `1ed783d` passed: debug build/inventory/OSV/notices/alignment verification, and seven instrumented tests on an Android 8 / API 26 x86_64 emulator. Final release and physical-device routes remain separate gates.
 
+## Local/phone repair source review — 29 November 2026
+
+The new `fix/phone-terminal-workflows` source changes the executable app. The
+historical build and test results above do not verify it. The local route reuses a
+small Termux terminal-emulator PTY helper pinned to
+`8629e632fcb95da272221be327db653fb24befe9`, with the Apache-2.0 library exception,
+complete license and modifications documented in
+[UPSTREAM.md](../../core/data/src/main/cpp/local/UPSTREAM.md). The added attribution
+is included in the [notice inventory](THIRD_PARTY_NOTICES.md).
+
+The helper invokes `/system/bin/sh -i` and device-provided commands with this app's
+UID and permissions, using an app-private HOME/cwd. That path is not isolation from
+other app-private files: local commands can access saved SSH output and trusted
+host pins and can use the app's network permission. There is no root, Termux
+package/bootstrap or Linux distro. The app does not record local output, and
+`HISTFILE=/dev/null` prevents its separate shell-history file; executed programs can
+still write files or logs. Process-group/PTY cleanup cannot promise that every
+background or daemonized descendant ends. These are documented limitations, not
+new containment guarantees.
+
+Current source adds safe SSH error categories, a visible connection form while
+setup is pending, explicit keyboard retry and contrasting dialog surfaces. It does
+not weaken host trust or the crypto policy. New native, input/keyboard/UI and
+Android SSH-provider fixture tests require a fresh passing build/device record.
+A Maven-only 99-artifact OSV report cannot assess this new adapted C source.
+
 ## Selected components and current evidence
 
 | Component | Selected version / source | Evidence obtained | Still required |
