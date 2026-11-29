@@ -42,9 +42,12 @@ jobs:
       - name: Resolved runtime dependencies
         run: |
           ./gradlew :app:dependencies --configuration debugRuntimeClasspath --console=plain > runtime-dependencies.txt
-          ./gradlew :app:exportRuntimeArtifacts --console=plain
+          ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --console=plain > release-runtime-dependencies.txt
+          ./gradlew :app:exportRuntimeArtifacts :app:exportReleaseRuntimeArtifacts --console=plain
       - name: Check resolved runtime dependencies against OSV
-        run: python3 scripts/audit_runtime_dependencies.py app/build/reports/runtime-artifacts.tsv --output app/build/reports/runtime-osv-report.json
+        run: |
+          python3 scripts/audit_runtime_dependencies.py app/build/reports/runtime-artifacts.tsv --output app/build/reports/runtime-osv-report.json
+          python3 scripts/audit_runtime_dependencies.py app/build/reports/release-runtime-artifacts.tsv --output app/build/reports/release-runtime-osv-report.json
       - name: Unit tests, Android build, lint, and instrumentation compilation
         run: ./gradlew :core:domain:test :core:data:testDebugUnitTest :app:assembleDebug :app:lintDebug :app:assembleDebugAndroidTest :core:data:assembleDebugAndroidTest --console=plain
       - name: Inspect APK permissions, native alignment and notices
@@ -73,8 +76,11 @@ jobs:
             core/domain/build/reports/tests/test/
             core/data/schemas/
             runtime-dependencies.txt
+            release-runtime-dependencies.txt
             app/build/reports/runtime-artifacts.tsv
             app/build/reports/runtime-osv-report.json
+            app/build/reports/release-runtime-artifacts.tsv
+            app/build/reports/release-runtime-osv-report.json
             app/build/reports/apk-*.txt
   android-device:
     needs: verify

@@ -139,15 +139,16 @@ abstract class ExportRuntimeArtifacts : DefaultTask() {
 }
 
 configurations.all {
-    if (name == "debugRuntimeClasspath") {
+    if (name == "debugRuntimeClasspath" || name == "releaseRuntimeClasspath") {
+        val releaseInventory = name == "releaseRuntimeClasspath"
         // Local Android projects publish multiple artifact types. Inventory the third-party
         // artifacts only, retaining all of those projects' transitive external dependencies.
         val resolved = incoming.artifactView {
             componentFilter { it is ModuleComponentIdentifier }
         }.artifacts.resolvedArtifacts
-        tasks.register<ExportRuntimeArtifacts>("exportRuntimeArtifacts") {
+        tasks.register<ExportRuntimeArtifacts>(if (releaseInventory) "exportReleaseRuntimeArtifacts" else "exportRuntimeArtifacts") {
             group = "verification"
-            description = "Export resolved debug runtime artifact coordinates, names and SHA-256 hashes."
+            description = "Export resolved runtime artifact coordinates, names and SHA-256 hashes."
             artifactFiles.from(resolved.map { results -> results.map { it.file } })
             componentsByFile.set(resolved.map { results ->
                 results.associate { artifact ->
@@ -158,7 +159,7 @@ configurations.all {
                     }
                 }
             })
-            reportFile.set(layout.buildDirectory.file("reports/runtime-artifacts.tsv"))
+            reportFile.set(layout.buildDirectory.file(if (releaseInventory) "reports/release-runtime-artifacts.tsv" else "reports/runtime-artifacts.tsv"))
         }
     }
 }
