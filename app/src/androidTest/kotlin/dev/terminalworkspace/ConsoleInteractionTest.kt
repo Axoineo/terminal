@@ -78,8 +78,9 @@ class ConsoleInteractionTest {
     private fun executeAndObserve(model: SshConsoleViewModel, marker: String) {
         // The echoed command contains separate format arguments, never the completed expected URL.
         // Finding this exact URL therefore proves shell execution, not simply PTY input echo.
-        val expected = "https://terminal-workspace.invalid/$marker"
-        val command = "printf 'https://%s.invalid/%s\\n' terminal-workspace '$marker'"
+        val token = marker.takeLast(8)
+        val expected = "https://t.invalid/$token"
+        val command = "printf 'https://%s.invalid/%s\\n' t '$token'"
         onMain {
             val inputView = findInputView(compose.activity.window.decorView)
             assertNotNull("A connected terminal must provide its actual Android input view", inputView)
