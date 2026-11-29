@@ -38,6 +38,8 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     testImplementation(libs.junit)
     testImplementation(libs.sshd.core.test)
+    // The standalone Android-interoperability fixture uses this exact test-only classpath.
+    testImplementation("org.slf4j:slf4j-api:2.0.20")
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
 }
