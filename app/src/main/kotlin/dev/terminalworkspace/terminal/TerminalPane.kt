@@ -20,6 +20,7 @@ import org.connectbot.terminal.Terminal
 import org.connectbot.terminal.TerminalEmulator
 import org.connectbot.terminal.TerminalEmulatorFactory
 import org.connectbot.terminal.VTermKey
+import dev.terminalworkspace.theme.TerminalPalette
 
 /**
  * Own one of these per SSH session in a ViewModel (or a longer-lived session owner), rather than in
@@ -47,6 +48,8 @@ class TerminalSessionState(
         EngineGeneration(generation, TerminalEmulatorFactory.create(
         initialRows = rows,
         initialCols = columns,
+        defaultForeground = TerminalPalette.Foreground,
+        defaultBackground = TerminalPalette.Terminal,
         onKeyboardInput = { bytes ->
             if (!closed.get() && activeGeneration.get() == generation) onInput(bytes.copyOf())
         },
@@ -115,6 +118,12 @@ class TerminalSessionState(
         }
     }
 
+    fun sendKey(key: Int) {
+        synchronized(lifetimeLock) {
+            if (!closed.get()) displayedEngine?.emulator?.dispatchKey(0, key)
+        }
+    }
+
     override fun close() {
         synchronized(lifetimeLock) {
             if (!closed.compareAndSet(false, true)) return
@@ -179,9 +188,14 @@ fun TerminalPane(
     keyboardEnabled: Boolean = true,
     showSoftKeyboard: Boolean = true,
     onPasteRequest: (() -> Unit)? = null,
+    inputFocusRequest: Int = 0,
+    onImeVisibilityChanged: (Boolean) -> Unit = {},
 ) {
     val generation = state.engine ?: return
-    key(state, generation.id) {
+    // An explicit Keyboard action recreates only the borrowed upstream input view. Its normal
+    // attachment/showIme path can then retry after Android Back or another editor dismissed IME.
+    // The engine, parser, screen and scrollback stay in the same retained generation.
+    key(state, generation.id, inputFocusRequest) {
         DisposableEffect(state, generation) {
             state.attach(generation)
             onDispose { state.detach(generation) }
@@ -191,8 +205,11 @@ fun TerminalPane(
             modifier = modifier,
             keyboardEnabled = keyboardEnabled,
             showSoftKeyboard = showSoftKeyboard,
+            backgroundColor = TerminalPalette.Terminal,
+            foregroundColor = TerminalPalette.Foreground,
             onHyperlinkClick = {},
             onPasteRequest = if (keyboardEnabled) onPasteRequest else null,
+            onImeVisibilityChanged = onImeVisibilityChanged,
         )
     }
 }

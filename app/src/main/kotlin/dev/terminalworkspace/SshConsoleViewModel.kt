@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.terminalworkspace.core.data.local.LocalShellClient
+import dev.terminalworkspace.core.data.local.LocalShellState
 import dev.terminalworkspace.core.data.remote.HostKeyPrompt
 import dev.terminalworkspace.core.data.remote.SshClient
 import dev.terminalworkspace.core.data.remote.SshConnectionConfig
@@ -17,6 +19,7 @@ import dev.terminalworkspace.core.model.SavedSessionOutput
 import dev.terminalworkspace.core.model.SavedSessionState
 import dev.terminalworkspace.terminal.TerminalSessionState
 import java.io.File
+import java.io.Closeable
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.CancellationException
@@ -32,6 +35,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -40,11 +44,16 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** Owns the live session across rotation. No credentials or live terminal are saved into a Bundle. */
+enum class ConsoleDestination { LOCAL, SSH }
+
+/** Owns the live local/SSH session across rotation; credentials are never saved into a Bundle. */
 class SshConsoleViewModel(
     private val history: SessionHistoryRepository,
     private val knownHostsFile: File,
+    private val localHome: File,
 ) : ViewModel() {
+    var destination by mutableStateOf(ConsoleDestination.LOCAL)
+        private set
     var host by mutableStateOf("")
     var port by mutableStateOf("22")
     var username by mutableStateOf("")
@@ -55,7 +64,7 @@ class SshConsoleViewModel(
         private set
     var connected by mutableStateOf(false)
         private set
-    var message by mutableStateOf("Ready to connect")
+    var message by mutableStateOf("Starting local terminal…")
         private set
     var trustPrompt by mutableStateOf<HostKeyPrompt?>(null)
         private set
@@ -71,7 +80,30 @@ class SshConsoleViewModel(
         emit(emptyList())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    private data class Attempt(val id: String, val generation: Long, val client: SshClient, var historyId: String?,
+    private interface SessionClient : Closeable {
+        val output: Flow<ByteArray>
+        val isConnected: Boolean
+        suspend fun send(bytes: ByteArray)
+        suspend fun resize(cols: Int, rows: Int, width: Int, height: Int)
+    }
+
+    private class RemoteSession(val backend: SshClient) : SessionClient {
+        override val output get() = backend.output
+        override val isConnected get() = backend.state.value == SshConnectionState.Connected
+        override suspend fun send(bytes: ByteArray) = backend.send(bytes)
+        override suspend fun resize(cols: Int, rows: Int, width: Int, height: Int) = backend.resize(cols, rows, width, height)
+        override fun close() = backend.close()
+    }
+
+    private class LocalSession(val backend: LocalShellClient) : SessionClient {
+        override val output get() = backend.output
+        override val isConnected get() = backend.state.value == LocalShellState.Running
+        override suspend fun send(bytes: ByteArray) = backend.send(bytes)
+        override suspend fun resize(cols: Int, rows: Int, width: Int, height: Int) = backend.resize(cols, rows, width, height)
+        override fun close() = backend.close()
+    }
+
+    private data class Attempt(val id: String, val generation: Long, val client: SessionClient, var historyId: String?,
         val capture: ReceivedOutputBuffer = ReceivedOutputBuffer(), var savedRevision: Long = -1,
         var everConnected: Boolean = false, var connectFinished: Boolean = false,
         var terminalState: SavedSessionState? = null)
@@ -94,7 +126,7 @@ class SshConsoleViewModel(
     val terminal = TerminalSessionState(
         onInput = { bytes ->
             val attempt = active.get()
-            if (attempt != null && isCurrent(attempt) && attempt.client.state.value == SshConnectionState.Connected) {
+            if (attempt != null && isCurrent(attempt) && attempt.client.isConnected) {
                 if (bytes.size > 65_536 || inputs.trySend(Input(attempt.id, bytes)).isFailure) {
                     bytes.fill(0)
                     viewModelScope.launch {
@@ -129,7 +161,7 @@ class SshConsoleViewModel(
         viewModelScope.launch {
             for (size in sizes) {
                 val attempt = active.get() ?: continue
-                if (isCurrent(attempt) && attempt.client.state.value == SshConnectionState.Connected) {
+                if (isCurrent(attempt) && attempt.client.isConnected) {
                     try { attempt.client.resize(size.cols, size.rows, size.width, size.height) }
                     catch (error: Exception) {
                         if (error is CancellationException) currentCoroutineContext().ensureActive()
@@ -140,7 +172,7 @@ class SshConsoleViewModel(
     }
 
     fun connect() {
-        if (busy) return
+        if (busy || destination != ConsoleDestination.SSH) return
         val secret = password.text.toString().toByteArray(Charsets.UTF_8)
         password.clearText()
         val config = try {
@@ -168,12 +200,13 @@ class SshConsoleViewModel(
                 if (lifecycleGeneration != generation) return@launch
                 terminal.reset()
                 val id = UUID.randomUUID().toString()
-                val attempt = Attempt(id, generation, SshClient(knownHostsFile), if (shouldRecord) id else null)
+                val sshClient = SshClient(knownHostsFile)
+                val attempt = Attempt(id, generation, RemoteSession(sshClient), if (shouldRecord) id else null)
                 ownedAttempt = attempt
                 active.set(attempt)
                 if (attempt.historyId != null) {
                     history.create(id, config.host, config.port, config.username, now())
-                    recordingMessage = "Recording received output locally. The latest second may be unsaved."
+                    recordingMessage = "Recording received output. Content not yet saved can be lost."
                 } else recordingMessage = "History recording is off."
                 outputJob = viewModelScope.launch {
                     try {
@@ -196,7 +229,7 @@ class SshConsoleViewModel(
                     }
                 }
                 stateJob = viewModelScope.launch {
-                    attempt.client.state.collect { state ->
+                    sshClient.state.collect { state ->
                         if (!isCurrent(attempt)) return@collect
                         connected = state == SshConnectionState.Connected
                         when (state) {
@@ -226,7 +259,7 @@ class SshConsoleViewModel(
                 flushJob = viewModelScope.launch {
                     while (true) { delay(1_000); flush(attempt) }
                 }
-                attempt.client.connect(config) { prompt ->
+                sshClient.connect(config) { prompt ->
                     withContext(Dispatchers.Main.immediate) {
                         if (!isCurrent(attempt)) return@withContext false
                         val response = CompletableDeferred<Boolean>()
@@ -239,7 +272,7 @@ class SshConsoleViewModel(
                 attempt.everConnected = true
                 attempt.connectFinished = true
                 // StateFlow may conflate a short Connected -> EOF transition before its collector runs.
-                if (isCurrent(attempt) && attempt.client.state.value == SshConnectionState.Disconnected &&
+                if (isCurrent(attempt) && sshClient.state.value == SshConnectionState.Disconnected &&
                     attempt.terminalState == null
                 ) {
                     connected = false
@@ -274,6 +307,89 @@ class SshConsoleViewModel(
 
     private fun isCurrent(attempt: Attempt) = active.get() === attempt && attempt.generation == lifecycleGeneration
 
+    fun selectDestination(value: ConsoleDestination) {
+        if (destination == value) return
+        destination = value
+        password.clearText()
+        if (active.get() != null || busy) disconnect()
+        else message = if (value == ConsoleDestination.LOCAL) "Ready for a local shell" else "Enter your SSH connection details"
+    }
+
+    /** Android's existing shell/tools under this app UID; no root, Linux distro or package bootstrap. */
+    fun startLocal() {
+        if (busy || destination != ConsoleDestination.LOCAL) return
+        val generation = ++lifecycleGeneration
+        connectionAttemptId++
+        val previousConnectionJob = connectionJob
+        busy = true
+        connected = false
+        message = "Starting local terminal…"
+        recordingMessage = "Local session · output is not recorded"
+        connectionJob = viewModelScope.launch {
+            var owned: Attempt? = null
+            try {
+                previousConnectionJob?.cancelAndJoin()
+                stopPrevious()
+                if (lifecycleGeneration != generation) return@launch
+                terminal.reset()
+                val localClient = LocalShellClient(localHome)
+                val attempt = Attempt(UUID.randomUUID().toString(), generation, LocalSession(localClient), null)
+                owned = attempt
+                active.set(attempt)
+                outputJob = viewModelScope.launch {
+                    try {
+                        localClient.output.collect { bytes ->
+                            if (active.get() === attempt) terminal.writeReceived(bytes)
+                        }
+                    } catch (error: Exception) {
+                        if (error is CancellationException) throw error
+                        if (isCurrent(attempt)) {
+                            connected = false
+                            message = "Local terminal output could not be displayed. Start a new session."
+                            withContext(Dispatchers.IO) { localClient.close() }
+                            if (isCurrent(attempt)) busy = false
+                        }
+                    }
+                }
+                stateJob = viewModelScope.launch {
+                    localClient.state.collect { state ->
+                        if (!isCurrent(attempt)) return@collect
+                        when (state) {
+                            LocalShellState.Disconnected -> Unit
+                            LocalShellState.Starting -> message = "Starting local terminal…"
+                            LocalShellState.Running -> {
+                                attempt.everConnected = true
+                                connected = true
+                                message = "Local Android shell"
+                                sizes.trySend(latestSize.get())
+                            }
+                            is LocalShellState.Exited -> {
+                                connected = false
+                                busy = false
+                                message = "Local shell exited (${state.exitCode}). Start a new session to continue."
+                            }
+                            is LocalShellState.Failed -> {
+                                connected = false
+                                busy = false
+                                message = state.message
+                            }
+                        }
+                    }
+                }
+                val size = latestSize.get()
+                localClient.start(size.cols, size.rows)
+            } catch (error: Exception) {
+                if (error is CancellationException) currentCoroutineContext().ensureActive()
+                owned?.let { withContext(Dispatchers.IO) { it.client.close() } }
+                if (lifecycleGeneration == generation) {
+                    connected = false
+                    busy = false
+                    message = "The local Android shell could not start. Try a new session."
+                }
+            }
+        }
+    }
+
     fun approveHost(accept: Boolean) { approval?.complete(accept) }
 
     fun disconnect() {
@@ -289,7 +405,8 @@ class SshConsoleViewModel(
             stopPrevious()
             if (lifecycleGeneration == generation) {
                 busy = false
-                message = "Disconnected. Remote command outcomes remain unknown."
+                message = if (destination == ConsoleDestination.LOCAL) "Local session stopped. Start a new terminal to continue."
+                    else "Disconnected. Remote command outcomes remain unknown."
             }
         }
     }

@@ -6,15 +6,15 @@
 </h1>
 
 <p align="center">
-  <strong>An Android SSH terminal that keeps the output you choose.</strong><br>
-  Connect to your server, work in a terminal, and reopen the output you saved.
+  <strong>An Android terminal for your device and your SSH servers.</strong><br>
+  Run Android shell commands locally, or connect to your server and keep the output you choose.
 </p>
 
 <p align="center">
   <a href="#project-status"><img src="https://img.shields.io/badge/status-early_preview-0F766E" alt="Status: early preview"></a>
   <a href="#what-you-need"><img src="https://img.shields.io/badge/Android-8.0%2B-34A853?logo=android&amp;logoColor=white" alt="Android 8.0 or newer"></a>
   <a href="gradle/libs.versions.toml"><img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21"></a>
-  <a href="https://github.com/Axoineo/terminal/actions/runs/45868354385"><img src="https://img.shields.io/badge/verified_build-1ed783d-334155?logo=github" alt="Passing verification for source revision 1ed783d"></a>
+  <a href="https://github.com/Axoineo/terminal/actions/runs/46259233078"><img src="https://img.shields.io/badge/tested_app-d19aac2-0F766E?logo=github" alt="Functional verification for app source revision d19aac2"></a>
 </p>
 
 <p align="center">
@@ -30,48 +30,69 @@
 
 ## About
 
-Terminal Workspace is a small Android SSH client built around a useful first path:
-connect, verify the server, use the terminal, and keep a bounded record of received
-output when you need it. The shell and development tools run on your server.
+Terminal Workspace separates two destinations: **Local shell** runs Android’s
+built-in shell under the app’s permissions; **SSH** connects to a
+server you can access. You can choose optional saved received output for SSH.
+Local mode does not need a server or a network connection.
 
 The app reuses [ConnectBot termlib](https://github.com/connectbot/termlib) for terminal
 emulation and rendering, and [mwiede JSch](https://github.com/mwiede/jsch) for SSH.
-Kotlin, Jetpack Compose and Room provide the Android interface and local history.
+A small [Termux-derived PTY helper](core/data/src/main/cpp/local/UPSTREAM.md) connects
+the local Android shell to that terminal. Kotlin, Jetpack Compose and Room provide
+the interface and optional SSH history.
 Terminal Workspace is a working name.
 
 | Available in the preview | What it does |
 | --- | --- |
+| **Local Android terminal** | Run available commands such as `pwd`, `ls`, `echo` and `toybox` without SSH. No root or Termux package environment. |
 | **Interactive SSH terminal** | Password login, keyboard input, resize, Ctrl-C and Tab. |
 | **Explicit server trust** | Show a SHA-256 host-key fingerprint before authentication; pin approved keys and block changed keys. |
-| **Optional saved output** | Keep the first 256 KiB received per session, up to 20 sessions. Reopen or delete saved output. |
+| **Optional saved SSH output** | Keep the first 256 KiB received per session, up to 20 sessions. Reopen or delete saved output. |
+| **Phone controls** | Explicit Keyboard action, scrollable terminal keys, dark readable forms and notices. |
 | **Deliberate paste and reconnect** | The app's Paste… action previews clipboard text. Connect explicitly; commands are never replayed automatically. |
 
 ## Project status
 
 > [!NOTE]
-> **Early preview — `0.1.0-dev`.** The SSH implementation currently lives on
-> [`feat/fast-v1-ssh`](https://github.com/Axoineo/terminal/tree/feat/fast-v1-ssh)
-> in [PR #1](https://github.com/Axoineo/terminal/pull/1). Until it is merged, `main`
-> contains the earlier scaffold. Test builds are available through CI.
+> **Early preview — `0.1.1-dev`.** The initial SSH version has merged into `main`.
+> The current local-shell and phone-UI repair is on
+> [`fix/phone-terminal-workflows`](https://github.com/Axoineo/terminal/tree/fix/phone-terminal-workflows).
+> The local/SSH repair has passed functional checks on Android 8 and Android 15
+> emulators. Physical-phone testing and broader server compatibility remain.
 
-The [verified build](https://github.com/Axoineo/terminal/actions/runs/45868354385)
-passed 30 JVM tests, seven tests on an Android 8 emulator, lint and APK packaging
-checks. Its 99 resolved runtime artifacts were checked against OSV with zero mapped
-findings. These results apply to source revision `1ed783d`; they are not a security
-certification or a physical-phone SSH compatibility result. The
-[implementation status](docs/implementation-status.md) records the evidence and limits.
+[App revision `d19aac2`](https://github.com/Axoineo/terminal/actions/runs/46259233078)
+passed **40 JVM tests** and **15 instrumented tests on each API 26 and API 35 emulator**,
+with zero skipped device cases. Those tests exercise actual local commands,
+keyboard open/hide/reopen with controls above the keyboard, rotation, readable
+notices, and Android SSH authentication/byte exchange with a controlled server.
+All **100** resolved runtime artifacts were queried through OSV with zero mapped
+findings. The [verification record](docs/security/evidence/2026-11-29/README.md)
+keeps the reports and captures with the exact build.
+These are emulator/controlled-server results, not a physical-phone guarantee or
+security certification. See [implementation status](docs/implementation-status.md)
+for the remaining limits.
 
 **Next:** physical-phone and server testing, then key authentication. Mosh, SFTP,
-project editing, synchronization and local Linux remain later work in the
+project editing, synchronization and a managed Linux distribution remain later work in the
 [roadmap](docs/product/roadmap.md).
+
+## Phone preview
+
+Captured from the API 26 emulator; these are app screenshots, not design mockups.
+
+<p align="center">
+  <img src="docs/security/evidence/2026-11-29/api26/screenshots/terminal-keyboard.png" alt="Local Android shell with the software keyboard open" width="240">
+  <img src="docs/security/evidence/2026-11-29/api26/screenshots/notices.png" alt="Readable third-party notices with a visible Close action" width="240">
+</p>
 
 ## What you need
 
-- **Android 8.0 / API 26 or newer.** Internet access; local-network permission when
-  connecting to LAN hosts on Android 17 / API 37 or newer.
-- **An SSH server you control or are allowed to use.** This preview supports password
+- **Android 8.0 / API 26 or newer.** Local mode uses the device’s existing Android
+  shell and commands. SSH additionally needs network access; LAN hosts may require
+  local-network permission on Android 17 / API 37 or newer.
+- **For SSH, a server you control or are allowed to use.** This preview supports password
   authentication, strict key exchange, and an ECDSA or RSA-SHA2 host key.
-- **The server's fingerprint from a trusted source.** Compare it before approving the
+- **For SSH, the server's fingerprint from a trusted source.** Compare it before approving the
   first connection.
 
 Key authentication, keyboard-interactive MFA and Ed25519-only host configurations
@@ -88,18 +109,32 @@ server's existing security policy intact.
    on your test device. GitHub sign-in is required to download artifacts.
 3. If the artifact has expired, [build from source](#build-from-source).
 
-Artifacts are retained for seven days. They are debug builds, not a store release.
-The [verification record](docs/security/evidence/2026-11-26/README.md) includes the
-known tested APK's SHA-256 fingerprint.
+The [verified 0.1.1-dev artifact](https://github.com/Axoineo/terminal/actions/runs/46259233078/artifacts/15309348352)
+contains this repair. Artifacts are retained for seven days and are debug builds,
+not a store release. The [verification record](docs/security/evidence/2026-11-29/README.md)
+includes the exact tested APK’s SHA-256 fingerprint.
 
-### Make a connection
+### Run commands on this device
 
-1. Enter the hostname, port, username and password. Choose **Save received output on
-   this device** if you want history; recording starts **off**.
+1. Open **Local shell**. The app starts a local shell, or offers **Start local terminal**.
+2. Tap **Keyboard** if the keyboard is hidden. Try `pwd`, `ls`, or `echo hello`.
+3. Use the terminal key row for Ctrl-C, Tab, arrows and Enter. **More options →
+   Local shell help** explains the supported scope.
+
+This is Android’s system shell, not a Linux distribution. Commands vary by device;
+Termux packages, `apt`/`pkg`, root and unrestricted shared-storage access are not
+provided. Commands have the app’s UID and permissions and can access its private
+files. Local sessions are not recorded by the app.
+
+### Connect over SSH
+
+1. Select **SSH**. Switching from a running local shell asks you to
+   end that session. Enter the hostname, port, username and password. Choose **Save
+   output** if you want SSH history; recording starts **off**.
 2. Tap **Connect**. Compare the host-key fingerprint with your trusted source, then
    approve it to continue. An existing pin that changes is blocked.
-3. Work in the terminal. Use **Paste…** to review clipboard text, and **History** to
-   reopen saved output. Disconnect explicitly when you finish.
+3. Work in the terminal. Use **Paste…** to review clipboard text, and **More options → Saved SSH output**
+   to reopen saved output. Use **Stop** when you finish.
 
 Saved history is read-only received output, not a complete command log or a resumed
 server session. Output not yet flushed may be lost if Android stops the app. Saving
@@ -109,7 +144,9 @@ that gap.
 ## Privacy and security
 
 Passwords are not persisted, and typed input is not recorded separately. A remote
-program can still echo secrets into output. Saved history and host-key pins live in
+program can still echo secrets into opted-in SSH output. The local shell runs with
+the same UID as the app: its private HOME is not a separate security sandbox, and
+commands can read or change app-private history and host pins. Saved history and host-key pins live in
 app-private storage; there is no separate application-level encryption. Backups are
 disabled, and uninstalling the app removes its private data.
 
@@ -125,12 +162,13 @@ upstream fixes, artifact hashes and remaining verification work.
 
 Install **JDK 17**, **Python 3.11+**, and the Android SDK packages in the
 [development guide](docs/development.md): API **37.1**, Build Tools **36.0.0**, and
-Platform Tools. Configure `JAVA_HOME` and `ANDROID_HOME` or an untracked
+Platform Tools, **NDK 28.2.13676358** and **CMake 3.22.1**. Configure `JAVA_HOME` and `ANDROID_HOME` or an untracked
 `local.properties` file.
 
 ```bash
-git clone --branch feat/fast-v1-ssh https://github.com/Axoineo/terminal.git
+git clone https://github.com/Axoineo/terminal.git
 cd terminal
+git switch fix/phone-terminal-workflows
 ./gradlew :app:assembleDebug
 ```
 

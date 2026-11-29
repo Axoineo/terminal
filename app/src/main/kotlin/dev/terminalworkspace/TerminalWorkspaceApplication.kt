@@ -16,4 +16,5 @@ class AppContainer(application: Application) {
     val journal = RoomJournalRepository(database)
     val sessionHistory = RoomSessionHistoryRepository(database)
     val knownHostsFile = application.filesDir.resolve("ssh/known_hosts")
+    val localHome = application.filesDir.resolve("local-home")
 }

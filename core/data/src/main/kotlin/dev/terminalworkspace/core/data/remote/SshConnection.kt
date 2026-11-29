@@ -78,3 +78,6 @@ sealed interface SshConnectionState {
 class SshConnectionException(message: String, cause: Throwable? = null) : IOException(message, cause)
 
 internal class HostTrustException(message: String) : IOException(message)
+
+/** Fixed app-owned messages only; do not populate this with platform exception text. */
+internal class HostKeyStoreException(message: String, cause: Throwable? = null) : IOException(message, cause)

@@ -29,13 +29,13 @@ Review attachments before posting. Passwords, private keys, tokens, raw session 
 
 ## Make a change
 
-The SSH v1 is currently on **`feat/fast-v1-ssh`**, proposed in [PR #1](https://github.com/Axoineo/terminal/pull/1); `main` still contains the earlier scaffold. While that PR is open, base v1 fixes on the preview branch and target it in your pull request. Once it merges, use `main`.
+The initial SSH version has merged into `main`. Base ordinary changes on current `origin/main`. The Local/SSH phone workflow repair is being verified in [PR #2](https://github.com/Axoineo/terminal/pull/2) on `fix/phone-terminal-workflows`; base fixes for that unmerged work on its branch.
 
 From a clean checkout, for example:
 
 ```sh
 git fetch origin
-git switch -c fix/host-approval-cancel origin/feat/fast-v1-ssh
+git switch -c fix/host-approval-cancel origin/main
 ```
 
 Keep unrelated cleanup out of the patch. A pull request should explain the concrete trigger, resulting behavior, why the approach fits, and the checks actually run, including any checks skipped and their reason.

@@ -1,17 +1,18 @@
 # Development setup
 
-The current app is a small SSH terminal: Compose UI and ConnectBot termlib, a JSch password-authenticated PTY, explicit host-key trust, and optional bounded received-output history. The [implementation status](implementation-status.md) records the exact verified revision and what remains untested. The larger editor, file-sync and local-Linux designs are future work.
+The app has two destinations: Android’s built-in local shell through a real PTY, and a JSch password-authenticated SSH terminal. Compose/termlib provide the interface and rendering; explicit SSH host trust and optional bounded SSH received-output history remain. The [implementation status](implementation-status.md) records the exact verified revision and what remains untested. The larger editor, file-sync and managed-Linux-distribution designs are future work.
 
 ## Choose the v1 source
 
-The SSH implementation is on **`feat/fast-v1-ssh`** in [PR #1](https://github.com/Axoineo/terminal/pull/1). While it remains open, `main` is the earlier scaffold. Start a v1 checkout with:
+[PR #1](https://github.com/Axoineo/terminal/pull/1) merged the SSH baseline into `main` at `b36203d`. The local/phone repair is being verified on **`fix/phone-terminal-workflows`**. To inspect that repair before merge:
 
 ```sh
-git clone --branch feat/fast-v1-ssh https://github.com/Axoineo/terminal.git
+git clone https://github.com/Axoineo/terminal.git
 cd terminal
+git switch fix/phone-terminal-workflows
 ```
 
-After that PR merges, use `main`. Match test/APK evidence to its recorded commit rather than assuming every branch contains the same product.
+After the repair merges, use `main`. Match test/APK evidence to its recorded commit; the 26 November baseline tests do not verify the later local/phone source changes.
 
 ## Toolchain
 
@@ -25,6 +26,7 @@ Use the [Gradle Wrapper configuration](../gradle/wrapper/gradle-wrapper.properti
 | Kotlin JVM / Compose compiler plugin | 2.4.21 |
 | Android SDK | Compile API 37.1; target 37; minimum 26 |
 | SDK Build Tools | 36.0.0 |
+| Native local helper | NDK 28.2.13676358 / CMake 3.22.1 |
 | Compose BOM | 2026.11.01 |
 | Room / KSP | 2.8.5 / 2.3.14 |
 | Terminal / SSH | ConnectBot termlib 0.3.15 / mwiede JSch 2.28.8 |
@@ -35,7 +37,7 @@ AGP 9 uses built-in Kotlin for Android modules; do not also apply `org.jetbrains
 ## Install and build
 
 1. Install an Android Studio version compatible with the pinned AGP, or JDK 17 and Google's SDK command-line tools. Configure `JAVA_HOME` for that JDK.
-2. Install `platforms;android-37.1`, `build-tools;36.0.0` and `platform-tools` with SDK Manager, and accept the applicable SDK terms there.
+2. Install `platforms;android-37.1`, `build-tools;36.0.0`, `platform-tools`, `ndk;28.2.13676358` and `cmake;3.22.1` with SDK Manager, and accept the applicable SDK terms there.
 3. Configure SDK discovery through `ANDROID_HOME` or an untracked `local.properties` file containing `sdk.dir=/absolute/path/to/sdk`.
 4. Open the repository root in Android Studio, or run the checks below. Initial dependency resolution needs access to Google Maven, Maven Central, Gradle plugins and the Gradle distribution.
 
@@ -59,6 +61,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Debug builds from different machines or CI runs may use different signing keys, so Android can reject an update with a signature mismatch. Check the installed build and signer first. Do not automatically uninstall to bypass it: uninstall removes private saved history and trusted host pins, and v1 has no export/restore feature. Retain anything you need before deliberately replacing an installation.
 
+Local mode invokes `/system/bin/sh -i` through the pinned native PTY helper. Its HOME/cwd is `files/local-home`, but commands share the app UID and can access the app’s other private files and network permissions. There is no root, Linux distro or Termux package bootstrap. Local output is not captured by the app. The shell’s `HISTFILE=/dev/null` setting is not protection against files/logs created by executed commands.
+
 Use a compatible disposable SSH host and verify its fingerprint independently before approving it. This v1 supports password authentication, strict key exchange and ECDSA/RSA-SHA2 host signatures; it does not implement key/MFA authentication, SFTP, Mosh or forwarding. Do not weaken a production server or the client policy to make a test connect. The app requests internet access and the target's local-network permission for LAN hosts; grant/denial/revocation behavior needs its own device checks. Read [SECURITY.md](../SECURITY.md) before collecting or sharing diagnostic output.
 
 ## Tests and reports
@@ -71,8 +75,8 @@ Use a compatible disposable SSH host and verify its fingerprint independently be
 | `:core:data:testDebugUnitTest` | Real loopback SSH trust/authentication/cancellation tests and host-input validation on the JVM; no Android crypto-provider proof |
 | `:app:assembleDebug` / `:app:lintDebug` | APK compilation/packaging and static Android checks |
 | `:app:assembleDebugAndroidTest` / `:core:data:assembleDebugAndroidTest` | Instrumentation APK compilation, not execution |
-| `:core:data:connectedDebugAndroidTest` | Room persistence, retention, deletion, recovery and migration on an attached device/emulator |
-| `:app:connectedDebugAndroidTest` | Activity launch/recreation and packaged JNI terminal smoke tests; no full parser safety or SSH usability certification |
+| `:core:data:connectedDebugAndroidTest` | Room persistence plus real local PTY input, resize, exit/cancellation and startup-failure behavior on an attached device/emulator |
+| `:app:connectedDebugAndroidTest` | Activity/native smoke tests, actual local input/output, keyboard open/hide/reopen and controls above the unobscured frame before/after rotation, plus notices/form interaction |
 
 Run both connected suites with an API 26+ emulator/device available to `adb`:
 
@@ -81,7 +85,15 @@ adb devices
 ./gradlew :core:data:connectedDebugAndroidTest :app:connectedDebugAndroidTest --console=plain
 ```
 
-The recorded passing revision is linked from [implementation status](implementation-status.md): 30 JVM tests and seven API 26 emulator tests are distinct evidence, with the exact split and limits recorded there. They do not establish a physical-phone SSH session, TalkBack/braille support, other ABIs or API 37 LAN-permission behavior. Record the commit, device/API, test route and failures for new results.
+The opt-in `SshAndroidInteropTest` needs the test-only [MINA host fixture](../scripts/testing/SshLoopbackFixture.java) running on the host’s loopback ports **22222** (SSH) and **22223** (counters). The emulator accesses that host through `10.0.2.2`. Its source documents the exact pinned test JAR classpath and public fixture-only credentials. It echoes bytes and never executes OS commands; it is not packaged into the app. With that fixture ready, opt in with:
+
+```sh
+./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.sshFixture=true --console=plain
+```
+
+Without the fixture flag those interop cases are skipped, not counted as passes. CI’s workflow and recorded result must show whether the fixture route actually ran. JVM-only MINA tests cannot prove Android SSH provider behavior.
+
+The current verified application source is `d19aac2f5208830070bd261bc979acb61fcb6499`, linked from [implementation status](implementation-status.md). It passed 40 JVM tests and 15 instrumented cases on each API 26/API 35 x86_64 emulator, with no skipped device cases. Each API ran nine data and six app tests; the controlled Android SSH fixture was enabled. Keyboard tests check actual IME opening/hide/reopen and control bounds above the unobscured frame on both APIs. These checks do not establish every physical-phone/server/IME route, TalkBack/braille support, other executing ABIs or API 37 LAN-permission behavior. Record exact commits and coverage for new results; the 26 November evidence remains historical.
 
 JVM reports are under `core/domain/build/reports/tests/test/` and `core/data/build/reports/tests/testDebugUnitTest/`. Lint reports are under `app/build/reports/`; connected-test reports are under each Android module's `build/reports/androidTests/`. CI artifacts expire; preserve important sanitized results with their provenance.
 
@@ -104,16 +116,18 @@ With `ANDROID_HOME` configured, inspect the built APK as CI does:
 "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 -v 4 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The CI workflow also checks packaged notice bytes against source assets. ZIP alignment is separate from ELF alignment and running on a physical 16 KiB-page device. Repeat the appropriate native, ABI and notice checks after changing terminal/native dependencies; keep the result's coverage explicit.
+The CI workflow also checks packaged notice bytes against source assets. ZIP alignment is separate from ELF alignment and running on a physical 16 KiB-page device. The local helper is built from adapted source rather than a Maven artifact, so the runtime TSV/OSV query does not enumerate it. Review its [source provenance and changes](../core/data/src/main/cpp/local/UPSTREAM.md), include its attribution and inspect `libterminal_local.so` in each packaged ABI. Repeat the appropriate native, ABI and notice checks after changing terminal/native dependencies; keep the result's coverage explicit.
 
 ## Module and data contracts
 
 - `core:model`: immutable workspace/task/session values.
 - `core:domain`: deterministic policies, bounded output capture and repository contracts.
-- `core:data`: Room storage plus the JSch connection and private host-key adapter.
+- `core:data`: Room storage, JSch/host-key adapter and native Android local-shell PTY.
 - `app`: Compose screens, terminal adapter, connection ownership and dependency composition.
 
-One `SshClient` owns one connection attempt. Collect its bounded output once and bind it to that attempt's immutable history identity; stop/join the old producer before resetting the terminal. Keep blocking SSH/socket work off the main thread, and retire native terminal resources only after their UI generation detaches. A PTY is a byte stream, not verified per-command exit evidence.
+Each `SshClient` or `LocalShellClient` owns one attempt. Collect its bounded output once and bind it to that attempt's immutable history identity; stop/join the old producer before resetting the terminal. Keep blocking SSH/socket/local-process work off the main thread, and retire native terminal resources only after their UI generation detaches. A PTY is a byte stream, not verified per-command exit evidence.
+
+The app shares one retained terminal owner while switching destinations, stops the previous transport before attaching a new session identity, and never forwards queued input to a different attempt. Local sessions do not create SSH history records.
 
 The application-scoped Room repositories reconcile previously live records when reopened. Received-output capture is opt-in and bounded; it must not become a keystroke/password recorder. Current task/workspace policies remain foundations for later work, not evidence of an implemented editor or synchronization feature.
 

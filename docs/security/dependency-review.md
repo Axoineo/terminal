@@ -1,8 +1,54 @@
 # Dependency and trust-boundary review
 
-Reviewed **26 November 2026** for the fast Android SSH v1. This is a bounded review record and remaining verification plan. It is not an exhaustive audit, penetration test, proof of vulnerability absence, or a physical-device pass. Both jobs in CI run `45868354385` at commit `1ed783d` passed: debug build/inventory/OSV/notices/alignment verification, and seven instrumented tests on an Android 8 / API 26 x86_64 emulator. Final release and physical-device routes remain separate gates.
+Updated **29 November 2026** for the local/SSH phone repair. This is a bounded review record, not an exhaustive audit, penetration test, proof of vulnerability absence or physical-device pass. The current successful run is `46259233078` at app source `d19aac2`; historical 26 November evidence remains dated below. Final release and physical-device routes are separate gates.
 
-## Selected components and current evidence
+## Local/phone repair verification — 29 November 2026
+
+App source `d19aac2f5208830070bd261bc979acb61fcb6499` on
+`fix/phone-terminal-workflows` passed functional checks in
+[run 46259233078](https://github.com/Axoineo/terminal/actions/runs/46259233078):
+**40 JVM tests**, **15 instrumented cases on each API 26 and API 35 x86_64 emulator**
+with zero device cases skipped, and **100** external runtime artifacts queried
+through OSV with zero mapped findings. The keyboard test now checks actual IME
+open/hide/reopen and control bounds above the unobscured window on both APIs,
+including the legacy resize behavior that an earlier screenshot exposed. The local route reuses a
+small Termux terminal-emulator PTY helper pinned to
+`8629e632fcb95da272221be327db653fb24befe9`, with the Apache-2.0 library exception,
+complete license and modifications documented in
+[UPSTREAM.md](../../core/data/src/main/cpp/local/UPSTREAM.md). The added attribution
+is included in the [notice inventory](THIRD_PARTY_NOTICES.md).
+
+The helper invokes `/system/bin/sh -i` and device-provided commands with this app's
+UID and permissions, using an app-private HOME/cwd. That path is not isolation from
+other app-private files: local commands can access saved SSH output and trusted
+host pins and can use the app's network permission. There is no root, Termux
+package/bootstrap or Linux distro. The app does not record local output, and
+`HISTFILE=/dev/null` prevents its separate shell-history file; executed programs can
+still write files or logs. Process-group/PTY cleanup cannot promise that every
+background or daemonized descendant ends. These are documented limitations, not
+new containment guarantees.
+
+Current source adds safe SSH error categories, a visible connection form while
+setup is pending, explicit keyboard retry and contrasting dialog surfaces. It does
+not weaken host trust or the crypto policy. The Android cases now exercise real
+PTY commands/resize/Ctrl-C/exit/cancellation, actual input and rotation, explicit
+keyboard retry, notices/form interactions, and a controlled Android SSH fixture.
+That fixture verifies no authentication before approval, successful raw byte
+exchange, wrong-password diagnostics and rejected trust on both APIs.
+
+[Preserved reports and screenshots](evidence/2026-11-29/README.md) identify the
+revision and coverage. The APK permission and 16 KiB ZIP checks passed; all **16**
+notice assets and **14** license/attribution fingerprints match source. The native
+inventory has **12** ELF files across four ABIs, including `libterminal_local.so`.
+The [final APK ELF report](evidence/2026-11-29/apk-native-elf-checks.txt) records
+all 12 LOAD alignments at least 16 KiB and RW/non-executable stack flags, separately
+from the passed [ZIP alignment check](evidence/2026-11-29/apk-alignment.txt).
+A Maven-only 100-artifact OSV report cannot assess the adapted C source. These
+results establish the controlled emulator routes, not every physical phone,
+keyboard, server, authentication method or malicious parser input. The final APK
+SHA-256 is `640b65b3a657b7d310063b9907840b872b153ca2f09f53e083b773efca1087bd`.
+
+## Earlier SSH/runtime component evidence — 26 November 2026
 
 | Component | Selected version / source | Evidence obtained | Still required |
 | --- | --- | --- | --- |
@@ -57,13 +103,13 @@ Apache MINA SSHD is a `testImplementation` peer for loopback tests in `core:data
 
 The preserved [runtime dependency graph](evidence/2026-11-26/runtime-dependencies.txt) and [binary artifact inventory](evidence/2026-11-26/runtime-artifacts.tsv) confirm MINA is absent. They select termlib 0.3.15, JSch 2.28.8, Kotlin standard library/parcelize 2.4.21, coroutines core JVM/Android 1.10.2, serialization core JVM 1.7.3, SLF4J API 2.0.20 and AndroidX graphics-path 1.1.0. No Bouncy Castle, Conscrypt, Logback, Log4j or SLF4J simple provider appears. Compose BOM 2026.11.01 resolves Compose runtime/UI/foundation to 1.13.0 and Material3 to 1.5.0; do not assume termlib's requested Compose version is the effective version. The exporter records external resolved binary artifacts and excludes local project artifacts; platforms/constraints in the text graph are not extra shipped binaries.
 
-The final debug [OSV report](evidence/2026-11-26/runtime-osv-report.json), generated at `2026-11-26T17:31:38.097423+00:00`, records **99 external binary artifacts, 99 queried Maven packages and zero mapped findings** (`no_known_findings`). The report's inventory SHA-256 matches the preserved TSV: `f3b0535778ed682d9d745ae229b4ec9df1ea4154078a4d3e80ae429c1600697a`. This supersedes the preliminary 139-coordinate text-graph query as the debug binary result. It does not cover the package-unmapped JSch advisory or vendored native source; the manual dispositions above remain necessary. Report SHA-256: `c95b5e3eff50bd0977aa32d2d065a0b021712f3af2aaf0c16eedfdabd108ee99`.
+The 26 November debug [OSV report](evidence/2026-11-26/runtime-osv-report.json), generated at `2026-11-26T17:31:38.097423+00:00`, records **99 external binary artifacts, 99 queried Maven packages and zero mapped findings** (`no_known_findings`). The report's inventory SHA-256 matches the preserved TSV: `f3b0535778ed682d9d745ae229b4ec9df1ea4154078a4d3e80ae429c1600697a`. This supersedes the preliminary 139-coordinate text-graph query as the debug binary result. It does not cover the package-unmapped JSch advisory or vendored native source; the manual dispositions above remain necessary. Report SHA-256: `c95b5e3eff50bd0977aa32d2d065a0b021712f3af2aaf0c16eedfdabd108ee99`.
 
 ## Runtime and native artifact gate
 
 Capture the actual debug/release runtime graph, including selected variants and dependency substitutions. Distinguish shipped libraries, optional upstream dependencies not present, bundled code inside JARs/AARs, and build/test-only tools. Review crypto/logging additions explicitly. JSch contains JZlib/jBCrypt license notices even without adding separate dependencies; termlib statically embeds libvterm, which a Maven-only graph will not enumerate.
 
-The debug [native file inventory](evidence/2026-11-26/apk-native-files.txt) contains **eight native files**: `libjni_cb_term.so` and `libandroidx.graphics.path.so` for each of `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`. Earlier `readelf` inspection of these selected library binaries found all three LOAD segments of each file aligned to `0x4000`, with RW/non-executable GNU_STACK flags; all four packaged terminal native files matched the inspected Maven AAR. The final debug CI also passed the APK 16 KiB ZIP-alignment check. These are artifact checks, not an Android memory-safety/ABI certification or a 16 KiB device execution pass. [Android 16 KiB guidance](https://developer.android.com/guide/practices/page-sizes).
+The earlier 26 November [native file inventory](evidence/2026-11-26/apk-native-files.txt) contains **eight native files**: `libjni_cb_term.so` and `libandroidx.graphics.path.so` for each of `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`. Earlier `readelf` inspection of these selected library binaries found all three LOAD segments of each file aligned to `0x4000`, with RW/non-executable GNU_STACK flags; all four packaged terminal native files matched the inspected Maven AAR. The final debug CI also passed the APK 16 KiB ZIP-alignment check. These are artifact checks, not an Android memory-safety/ABI certification or a 16 KiB device execution pass. [Android 16 KiB guidance](https://developer.android.com/guide/practices/page-sizes).
 
 | Inspected integration evidence | SHA-256 / scope |
 | --- | --- |
@@ -89,19 +135,19 @@ Pinned termlib source also bounds unterminated OSC accumulation: `TerminalTextDe
 | Cancellation/lifetime | Cancel auth/connect, drop network, resize and close; cleanup sockets/native handles; restored state does not auto-replay input or invent a successful result |
 | Backup/export | Verify final manifest/extraction behavior for retained output/host metadata; no implicit cloud synchronization or credential backup claim |
 
-These are acceptance conditions; only the recorded checks are established. CI passed 20 domain tests and ten backend security/configuration tests, including a real loopback MINA peer for host approval before authentication, changed-key refusal and cancellation. The API 26 x86_64 emulator then passed **seven instrumented tests**: five core-data tests (two journal and three session-history) and two app tests (native terminal CSI/split-UTF-8/reset, and Activity launch/recreation). This is actual emulator execution, with a narrower scope than a complete mobile SSH workflow. Physical-device SSH, IME, API 37 local-network permission, TalkBack, other ABIs and OEM lifecycle behavior have not been exercised.
+These are acceptance conditions; only recorded checks are established. The 26 November baseline passed 20 domain tests and ten backend security/configuration tests, including a real loopback MINA peer for host approval before authentication, changed-key refusal and cancellation. The API 26 x86_64 emulator then passed **seven instrumented tests**: five core-data tests (two journal and three session-history) and two app tests (native terminal CSI/split-UTF-8/reset, and Activity launch/recreation). This is actual emulator execution, with a narrower scope than a complete mobile SSH workflow. Physical-device SSH, IME, API 37 local-network permission, TalkBack, other ABIs and OEM lifecycle behavior have not been exercised.
 
 CI annotations also identified action-maintenance work: Node 20 actions were forced onto Node 24, and setup-java v4 is deprecated. These are tracked build-action migration concerns, not newly established vulnerabilities in the APK. Review the upstream action upgrade and its immutable commit pin separately; no app dependency or behavior was changed in response to those annotations.
 
 ## Remaining review record
 
-| Evidence | Status at initial document creation |
+| Evidence | Current bounded status — 29 November 2026 |
 | --- | --- |
 | Selected direct-library source/license and named upstream-fix triage | Reviewed as described above |
-| Resolved debug runtime graph and binary inventory | Preserved graph plus 99-artifact hash TSV reviewed; final release/build-plugin graph remains pending. |
+| Resolved debug runtime graph and binary inventory | Current preserved graph plus 100-artifact hash TSV reviewed; final release/build-plugin graph remains pending. |
 | Runtime JAR/AAR publisher signature verification and trusted fingerprints | Pending; hashes above are not a substitute |
-| Applicable-advisory screening | Completed debug resolved-artifact OSV query: 99 packages, zero mapped findings. Named and vendored-native findings manually reviewed as described, not an exhaustive native audit. |
-| Engine and reviewed runtime license assets | All 15 assets match source bytes in final debug APK; 13 recorded text hashes verified. Final release/resource obligations still require reconciliation: [notices manifest](THIRD_PARTY_NOTICES.md). |
-| Android execution | Seven API 26 x86_64 emulator tests passed as scoped above. Physical SSH/IME/TalkBack/API 37 LAN-permission routes, other ABIs and OEM lifecycle checks remain unrun. |
+| Applicable-advisory screening | Current debug OSV query: 100 packages, zero mapped findings. Named/vendor-source findings remain separate manual review, not an exhaustive native audit. |
+| Engine and reviewed runtime license assets | All 16 assets match source bytes in the current debug APK; 14 recorded text hashes verified. Final release/resource obligations still require reconciliation: [notices manifest](THIRD_PARTY_NOTICES.md). |
+| Android execution | 15 cases passed on each API 26/API 35 x86_64 emulator, zero skipped; includes actual input/keyboard bounds and controlled Android SSH. Physical phone/IME/server/TalkBack/API 37 routes, other executing ABIs and OEM checks remain. |
 
 Recheck on any dependency/engine upgrade and before release. Maintain a dated finding/disposition log with exact artifact versions and reproducible checks. For newly discovered vulnerabilities use the upstream project's private security-report mechanism if offered, or its maintainer-published security contact. Do not invent an email address or send exploit/credential details to a public issue tracker. At review, [JSch](https://github.com/mwiede/jsch/security) and [termlib](https://github.com/connectbot/termlib/security) security pages did not provide a SECURITY.md policy; check current reporting options before disclosure. This document sends no external report.

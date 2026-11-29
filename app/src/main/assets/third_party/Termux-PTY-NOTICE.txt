@@ -1,0 +1,32 @@
+Termux terminal-emulator PTY helper — adapted for Terminal Workspace
+
+Source project: https://github.com/termux/termux-app
+Pinned source commit: 8629e632fcb95da272221be327db653fb24befe9
+Original file: terminal-emulator/src/main/jni/termux.c
+Original file SHA-256: a60a2654ee85de607748135997ebd50ec00c52343ba06612dc7487e93cb239da
+
+The terminal-emulator library is covered by the Apache License 2.0 exception
+in that commit's LICENSE.md. The complete license is Apache-2.0.txt in this
+bundle. This does not apply the repository's default GPL license to the
+separately excepted helper, or include the Termux application/package engine.
+
+The terminal library derives from Android Open Source Project / Jack
+Palevich's Android Terminal Emulator, with subsequent Termux contributions.
+The selected upstream C and Java JNI bridge files contain no per-file
+copyright header; this notice preserves the identified project lineage.
+
+Modified for Terminal Workspace: narrowed OS-provided shell launch API;
+renamed JNI/library; checked startup error reporting; JNI/descriptor cleanup;
+async-signal-safe child path; explicit environment and terminal sizing;
+nonblocking PTY I/O, interrupted-operation handling and synchronized child
+termination/reaping. These changes are maintained in this project and are
+not an unmodified upstream Termux binary.
+
+Modification record and licensing evidence:
+core/data/src/main/cpp/local/UPSTREAM.md in the Terminal Workspace repository.
+https://github.com/termux/termux-app/blob/8629e632fcb95da272221be327db653fb24befe9/LICENSE.md
+https://github.com/termux/termux-app/discussions/4642
+
+The local shell runs with the app UID and permissions. Its HOME is not a
+separate security sandbox. No root, Linux distribution or Termux package
+manager is included.

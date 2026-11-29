@@ -3,3 +3,4 @@
 *.jar binary
 app/src/main/assets/third_party/** -text whitespace=cr-at-eol,-blank-at-eof
 docs/security/evidence/**/android-*/*.html -text whitespace=-blank-at-eol
+docs/security/evidence/**/jvm-*/**/*.html -text whitespace=-blank-at-eol

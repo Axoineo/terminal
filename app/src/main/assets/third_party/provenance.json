@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-11-26",
-  "scope": "Selected terminal/SSH and reviewed resolved Kotlin/coroutines/serialization/logging/native runtime components; final release graph reconciliation remains required.",
+  "reviewed": "2026-11-29",
+  "scope": "Earlier reviewed terminal/SSH/runtime snapshot plus the 29 November local PTY source addition; new APK/native packaging and final release reconciliation remain required.",
   "components": [
     {
       "coordinate": "org.connectbot:termlib:0.3.15",
@@ -78,12 +78,18 @@
       "file": "Runtime-Apache-NOTICES.txt",
       "sha256": "f7357f50aaaa481ebdbceb66813e318cecfa830c685243a3a21b5cac5517d95a",
       "source": "Copyright-bearing comments extracted from exact version source JARs listed in this file; plus Kotlin v2.4.21/license/README.md"
+    },
+    {
+      "file": "Termux-PTY-NOTICE.txt",
+      "sha256": "0a2eb813e0e7eab0fe3febd72d0ad36c760785ad4ef4253a20051815f94dbe83",
+      "source": "Source-derived attribution and local modification record; core/data/src/main/cpp/local/UPSTREAM.md"
     }
   ],
   "limitations": [
     "Copied license text and local hashes do not establish publisher signature verification.",
     "Reproducible source-to-binary correspondence has not been established.",
-    "Text runtime graph and earlier debug APK inspected; exact resolved artifact TSV/live OSV output and final release native/resource/NOTICE reconciliation remain pending."
+    "Text runtime graph and earlier debug APK inspected; exact resolved artifact TSV/live OSV output and final release native/resource/NOTICE reconciliation remain pending.",
+    "The 29 November native local PTY source/notice is new. Earlier APK/runtime findings do not establish its current packaging or runtime correctness."
   ],
   "shared_license_sources": [
     {
@@ -92,6 +98,12 @@
         "https://github.com/JetBrains/kotlin/blob/v2.4.21/license/LICENSE.txt",
         "https://github.com/JetBrains/kotlin/blob/v2.4.21/license/third_party/gwt_license.txt",
         "https://github.com/JetBrains/kotlin/blob/v2.4.21/license/third_party/guava_license.txt"
+      ]
+    },
+    {
+      "file": "Apache-2.0.txt",
+      "byte_identical_sources": [
+        "core/data/src/main/cpp/local/LICENSE-APACHE-2.0.txt"
       ]
     }
   ],
@@ -278,6 +290,19 @@
       "notices": [
         "META-INF/androidx/graphics/graphics-path/LICENSE.txt"
       ]
+    }
+  ],
+  "source_components": [
+    {
+      "component": "Termux terminal-emulator PTY helper, adapted locally",
+      "upstream_commit": "8629e632fcb95da272221be327db653fb24befe9",
+      "upstream_source_url": "https://github.com/termux/termux-app/blob/8629e632fcb95da272221be327db653fb24befe9/terminal-emulator/src/main/jni/termux.c",
+      "upstream_source_sha256": "a60a2654ee85de607748135997ebd50ec00c52343ba06612dc7487e93cb239da",
+      "license": "Apache-2.0 terminal-emulator library exception",
+      "license_evidence": "https://github.com/termux/termux-app/blob/8629e632fcb95da272221be327db653fb24befe9/LICENSE.md",
+      "modifications_record": "core/data/src/main/cpp/local/UPSTREAM.md",
+      "packaged_library": "libterminal_local.so",
+      "verification": "Source/licensing review only here; fresh native/APK/device tests pending. Not enumerated by a Maven-only OSV query."
     }
   ]
 }

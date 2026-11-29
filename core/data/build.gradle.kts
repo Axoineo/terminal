@@ -5,12 +5,20 @@ plugins {
 
 android {
     namespace = "dev.terminalworkspace.core.data"
+    ndkVersion = "28.2.13676358"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
     defaultConfig {
         minSdk = 26
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles("consumer-rules.pro")
+    }
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -30,6 +38,8 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     testImplementation(libs.junit)
     testImplementation(libs.sshd.core.test)
+    // The standalone Android-interoperability fixture uses this exact test-only classpath.
+    testImplementation("org.slf4j:slf4j-api:2.0.20")
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
 }

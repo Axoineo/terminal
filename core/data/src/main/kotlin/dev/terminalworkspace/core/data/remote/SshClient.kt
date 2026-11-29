@@ -13,6 +13,7 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.net.InetSocketAddress
 import java.net.Socket
+import java.net.SocketTimeoutException
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
@@ -43,6 +44,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Password-only SSH PTY adapter around pinned mwiede/JSch. No command parsing, credentials store,
@@ -77,7 +79,7 @@ class SshClient(knownHostsFile: File) : Closeable {
                 active.set(connection)
                 mutableState.value = SshConnectionState.Connecting
                 try {
-                    withTimeout(CONNECT_TOTAL_MS) {
+                    withTimeoutOrNull(CONNECT_TOTAL_MS) {
                         blocking(connection) { context ->
                             val host = config.host.lowercase(Locale.ROOT)
                             val binding = "[$host]:${config.port}"
@@ -89,7 +91,8 @@ class SshClient(knownHostsFile: File) : Closeable {
                                     binding, host, config.port, key,
                                 ) { prompt ->
                                     runBlocking(context) {
-                                        withTimeout(HOST_APPROVAL_MS) { approveUnknownHost(prompt) }
+                                        withTimeoutOrNull(HOST_APPROVAL_MS) { approveUnknownHost(prompt) }
+                                            ?: throw HostTrustException("Host-key approval timed out. Verify the server fingerprint independently, then connect again. No authentication was sent.")
                                     }
                                 }
                                 override fun getHostKey(host: String?, type: String?): Array<HostKey> = hosts.keys(host, type)
@@ -129,7 +132,8 @@ class SshClient(knownHostsFile: File) : Closeable {
                             connection.writer = shell.outputStream
                             context.ensureActive()
                         }
-                    }
+                        true
+                    } ?: throw SocketTimeoutException("SSH setup deadline exceeded")
                     if (active.get() !== connection || connection.stopped.get()) throw CancellationException("Connection stopped")
                     mutableState.value = SshConnectionState.Connected
                     connection.reader = lifetime.launch { readOutput(connection) }
@@ -137,10 +141,10 @@ class SshClient(knownHostsFile: File) : Closeable {
                     connection.stop()
                     if (active.compareAndSet(connection, null)) {
                         mutableState.value = if (error is CancellationException) SshConnectionState.Disconnected
-                            else SshConnectionState.Failed(safeMessage(error))
+                            else SshConnectionState.Failed(SshFailureMessages.describe(error))
                     }
                     if (error is CancellationException) throw error
-                    throw SshConnectionException(safeMessage(error), error)
+                    throw SshConnectionException(SshFailureMessages.describe(error), error)
                 }
             }
         } finally {
@@ -251,13 +255,6 @@ class SshClient(knownHostsFile: File) : Closeable {
         session.setDaemonThread(true)
         session.setServerAliveInterval(15_000)
         session.setServerAliveCountMax(2)
-    }
-
-    private fun safeMessage(error: Throwable): String {
-        generateSequence(error) { it.cause }.filterIsInstance<HostTrustException>().firstOrNull()?.let { return it.message!! }
-        return if (error.message?.contains("Auth fail", ignoreCase = true) == true)
-            "Password authentication failed. Keyboard-interactive and key authentication are not supported yet."
-        else "SSH could not connect. Check the address, password and network. This version requires strict key exchange and an ECDSA or RSA-SHA2 host key."
     }
 
     private class Connection {
