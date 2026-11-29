@@ -1,8 +1,55 @@
 # Dependency and trust-boundary review
 
-Updated **29 November 2026** for the local/SSH phone repair. This is a bounded review record, not an exhaustive audit, penetration test, proof of vulnerability absence or physical-device pass. The current successful run is `46259233078` at app source `d19aac2`; historical 26 November evidence remains dated below. Final release and physical-device routes are separate gates.
+Updated **29 November 2026** for Terminal 0.1.2 release packaging. This is a bounded review record, not an exhaustive audit, penetration test, proof of vulnerability absence or physical-device pass. Source functional, release build/security and exact signed-APK emulator installation checks passed. The successful `0.1.1-dev` run and earlier component evidence remain dated below.
 
-## Local/phone repair verification — 29 November 2026
+## Terminal 0.1.2 identity, signing and installation
+
+App source is frozen at `cfa57eaef16fe7ac32f6a6c46b2be2f9bf22747a`.
+[Source run 46263322033](https://github.com/Axoineo/terminal/actions/runs/46263322033)
+has passed its build/security job: 40 JVM tests, nine Python contracts and separate
+OSV queries covering 100 debug and 99 release artifacts, with zero mapped findings.
+Its functional-device jobs also passed: 15 cases on each API 26/API 35 emulator,
+with zero skipped device cases. The [signed-candidate installation workflow](https://github.com/Axoineo/terminal/actions/runs/46264257588)
+passed both API jobs. The [current evidence record](evidence/2026-11-29-v0.1.2/README.md)
+tracks their separate results; no source/debug pass is promoted to an installation pass.
+
+The product name is **Terminal** and the permanent release application ID is
+`io.github.axoineo.terminal`. A dedicated retained RSA-4096 key signs the
+non-debuggable release; debug builds use the `.debug` app ID. Missing signing
+configuration fails the release build instead of producing an unsigned or
+debug-signed distributable. The expected certificate SHA-256 is pinned in
+[release-certificate.sha256](release-certificate.sha256):
+
+```text
+65396c6ad5a71b663481226cd60b661b7f9741a18cf67e52fef9d7c2f96235c3
+```
+
+The new identity does not replace an earlier app or migrate its SSH output/pins.
+The release build and release lint completed; SDK `apksigner` verified the accepted
+APK against the expected certificate and its manifest identifies the non-debuggable
+Terminal release. The APK passed 16 KiB ZIP alignment and contains 12 native files.
+All 12 native ELF files have at least 16 KiB LOAD alignment and RW/non-executable
+stacks; four termlib binaries match earlier inspected bytes. All 16 notice assets
+and 14 attribution/license fingerprints match source; no private keystore is
+packaged. APK SHA-256:
+`950739c7420dca363572416e6c27ef4a6fdd4f474af28883266c24911ed63496`.
+
+The signed-candidate route passed installation beside the legacy package,
+launch and same-key reinstall preserving both apps’ `firstInstallTime` on
+API 26/API 35. Both reports retain the legacy package, with non-debuggable and
+non-test-only release flags. Timestamp checks do not prove private-data durability
+or migration. This does not identify the root cause of the
+user’s generic installation message or establish every physical/OEM installer.
+
+Debug and release runtime inventories/OSV queries were checked separately because
+their graphs differ. The exact signed release’s permissions, notice-byte/fingerprint
+and native ZIP/ELF checks were also recorded separately. The renamed owned attribution
+text does not change the complete upstream license copies. Private signing data
+is excluded from source/release assets. The public certificate pin and signature
+check establish an expected signer and integrity; they do not establish independent
+publisher identity or reproducible source-to-binary correspondence.
+
+## Historical local/phone repair verification — 29 November 2026
 
 App source `d19aac2f5208830070bd261bc979acb61fcb6499` on
 `fix/phone-terminal-workflows` passed functional checks in
@@ -144,10 +191,10 @@ CI annotations also identified action-maintenance work: Node 20 actions were for
 | Evidence | Current bounded status — 29 November 2026 |
 | --- | --- |
 | Selected direct-library source/license and named upstream-fix triage | Reviewed as described above |
-| Resolved debug runtime graph and binary inventory | Current preserved graph plus 100-artifact hash TSV reviewed; final release/build-plugin graph remains pending. |
+| Resolved runtime graphs and binary inventories | Current debug/release inventories cover 100/99 artifacts separately; build-plugin/publisher provenance remains separate review work. |
 | Runtime JAR/AAR publisher signature verification and trusted fingerprints | Pending; hashes above are not a substitute |
-| Applicable-advisory screening | Current debug OSV query: 100 packages, zero mapped findings. Named/vendor-source findings remain separate manual review, not an exhaustive native audit. |
-| Engine and reviewed runtime license assets | All 16 assets match source bytes in the current debug APK; 14 recorded text hashes verified. Final release/resource obligations still require reconciliation: [notices manifest](THIRD_PARTY_NOTICES.md). |
-| Android execution | 15 cases passed on each API 26/API 35 x86_64 emulator, zero skipped; includes actual input/keyboard bounds and controlled Android SSH. Physical phone/IME/server/TalkBack/API 37 routes, other executing ABIs and OEM checks remain. |
+| Applicable-advisory screening | Current debug/release OSV queries: 100/99 packages, zero mapped findings. Named/vendor-source findings remain separate manual review, not an exhaustive native audit. |
+| Engine and reviewed runtime license assets | All 16 assets match source bytes in the signed release APK; 14 recorded text hashes verified. Final resource/license obligations still require reconciliation: [notices manifest](THIRD_PARTY_NOTICES.md). |
+| Android execution | 15 functional cases passed on each API 26/API 35 x86_64 emulator, zero skipped; the exact signed APK separately passed install/launch/same-key reinstall beside legacy. Physical phone/IME/server/TalkBack/API 37 routes, other executing ABIs and OEM checks remain. |
 
 Recheck on any dependency/engine upgrade and before release. Maintain a dated finding/disposition log with exact artifact versions and reproducible checks. For newly discovered vulnerabilities use the upstream project's private security-report mechanism if offered, or its maintainer-published security contact. Do not invent an email address or send exploit/credential details to a public issue tracker. At review, [JSch](https://github.com/mwiede/jsch/security) and [termlib](https://github.com/connectbot/termlib/security) security pages did not provide a SECURITY.md policy; check current reporting options before disclosure. This document sends no external report.

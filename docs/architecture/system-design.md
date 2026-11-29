@@ -1,6 +1,6 @@
 # System design
 
-Working name: **Terminal Workspace** (`dev.terminalworkspace`). Revised **26 November 2026** for the user's preferred fast v1: reuse existing terminal/SSH libraries and deliver a small remote terminal with optional saved received-output history. Advanced project editing, SAF, sync and managed local Linux are later gates. This design does not imply a passing device route; see [implementation status](../implementation-status.md).
+Product: **Terminal** (`io.github.axoineo.terminal`). Revised **29 November 2026** for the user's preferred fast v1: reuse existing terminal/SSH libraries and deliver a small local/SSH terminal with optional saved SSH received-output history. Advanced project editing, SAF, sync and managed local Linux are later gates. This design does not imply a passing device route; see [implementation status](../implementation-status.md).
 
 ## V1 boundary and adopted components
 

@@ -4,6 +4,19 @@ Runtime baseline prepared **26 November 2026**; local PTY addition reviewed **29
 
 Complete text copies for the selected terminal/SSH engines, reviewed Kotlin/coroutines/serialization/SLF4J runtime components and identified bundled notices are under [app assets](../../app/src/main/assets/third_party/THIRD_PARTY_NOTICES.txt). [Provenance metadata](../../app/src/main/assets/third_party/provenance.json) records exact source/artifact origins and copied-file SHA-256 values. CI run `45868354385` at commit `1ed783d` verified all **15 notice assets match source bytes** in the debug APK, including all 13 provenance-recorded text hashes. APK SHA-256: `779dfc1546843991a8b559f853ff100b57d062b0065b28bdeb5ab979b75a348f`. Final release/resource reconciliation remains required.
 
+## Terminal 0.1.2 branding and distribution
+
+The product is **Terminal**, application ID `io.github.axoineo.terminal`. Its owned
+`THIRD_PARTY_NOTICES.txt` and `Termux-PTY-NOTICE.txt` attribution text uses that
+product name; complete upstream license copies are unchanged. The corresponding
+Termux attribution SHA-256 is updated in `provenance.json`.
+
+The [29 November baseline evidence](evidence/2026-11-29/README.md) records all
+**16** assets and **14** text fingerprints matching the earlier debug APK. That
+result does not verify the renamed, signed 0.1.2 variant. Fresh packaging and
+runtime results belong in the [implementation status](../implementation-status.md)
+and the current release record.
+
 ## Local PTY addition — 29 November 2026
 
 The current repair adds `libterminal_local.so`, adapted from the Termux
@@ -18,8 +31,9 @@ This source component is not a Maven coordinate and will not appear as a separat
 entry in the runtime TSV or OSV Maven query. Its native build, packaged ABIs,
 license bytes and device behavior need new verification. The 26 November **15-asset**
 pass below predates this addition; the source bundle now has **16 files**, including
-**14** provenance-recorded license/attribution texts. No new passing APK check is
-claimed until the current repair's results are recorded.
+**14** provenance-recorded license/attribution texts. The later 29 November baseline
+verified that bundle as recorded above; subsequent 0.1.2 attribution changes need
+their own exact-APK inclusion check.
 
 ## Selected direct and embedded components
 

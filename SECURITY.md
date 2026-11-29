@@ -30,8 +30,29 @@ Ordinary bugs and feature requests belong in
 
 Best-effort security maintenance targets the current development source on `main`,
 including the local-shell and phone-UI repair merged in
-[PR #2](https://github.com/Axoineo/terminal/pull/2). Version `0.1.1-dev` is a debug
-prerelease for testing, not a production release.
+[PR #2](https://github.com/Axoineo/terminal/pull/2). Version `0.1.2` is a prerelease for testing.
+Its release notes identify the build, signer and verification scope.
+
+Terminal 0.1.2 uses application ID `io.github.axoineo.terminal` and a dedicated
+release signing key, with debugging disabled in the distributed APK. This is a
+separate Android app identity from earlier prototypes. It can install alongside
+them; previous saved output and host-key pins are not migrated. Verify host
+fingerprints again in Terminal before approving new pins.
+
+Development builds use `io.github.axoineo.terminal.debug` and cannot update the
+release package. A distributable release requires explicit private signing
+configuration; missing signing material is a build failure. The retained release
+certificate is [pinned publicly](docs/security/release-certificate.sha256):
+
+```text
+65396c6ad5a71b663481226cd60b661b7f9741a18cf67e52fef9d7c2f96235c3
+```
+
+The pin identifies the expected signing certificate, not an independently verified
+publisher identity. Keep the private key and passwords out of Git, release assets,
+logs and issue attachments. Future updates must retain the release app ID and
+signing key to update its existing private data.
+
 Historical commits and CI APKs do not have a separate maintenance, backport or
 response-time commitment. Include the exact branch, commit and APK source in a report.
 
@@ -97,27 +118,38 @@ command audit, proof of remote execution, or a way to resume a remote process.
 
 ## Verification and remaining limits
 
-The [dependency and trust-boundary review](docs/security/dependency-review.md) and
-[preserved 29 November evidence](docs/security/evidence/2026-11-29/README.md) record
-functional checks for app source `d19aac2f5208830070bd261bc979acb61fcb6499`: 40 JVM tests, 15 instrumented tests on
-each API 26 and API 35 x86_64 emulator, and 100 resolved runtime artifacts queried
-through OSV with zero mapped findings. Device cases were not skipped. The Android
-SSH tests use a controlled host and verify approval before authentication, real
-byte exchange, wrong-password failure and rejected trust. Local tests exercise a
-real PTY and actual input/commands, not a fake echo screen. On both tested APIs the
-UI test opens, hides and reopens the software keyboard and checks that the Keyboard
-control remains inside the unobscured window before/after rotation.
+The [0.1.2 verification record](docs/security/evidence/2026-11-29-v0.1.2/README.md)
+tracks app source `cfa57eaef16fe7ac32f6a6c46b2be2f9bf22747a`. Its source build job
+passed 40 JVM tests and nine Python contracts; separate debug/release OSV queries
+covered 100/99 resolved external artifacts with zero mapped findings. The release
+build/lint completed, and the exact APK’s signature matched the pinned signer,
+with the expected name/package/version, debugging disabled and 16 KiB ZIP alignment.
+The source workflow also passed 15 instrumented tests on each API 26/API 35
+emulator, with zero skipped device cases. A separate workflow installed the exact
+signed APK beside the legacy app on both APIs, launched it and reinstalled it with
+the same key. The release and legacy installation timestamps remained unchanged;
+the legacy app stayed installed. These metadata checks are not private-data
+durability or migration tests. All 12 native files passed ELF alignment/stack
+checks; all 16 notice assets and 14 text hashes
+match source. The release excludes private signing material.
 
-The APK's permissions, 16 KiB ZIP alignment and all 16 notice assets were checked;
-14 recorded license/attribution text fingerprints match. A 12-file native library inventory covers three libraries across four ABIs.
-The evidence record keeps exact runtime/native inspection results and emulator
-captures separate from broad security or physical-device claims.
+The signed-candidate workflow verifies the APK hash before installation and checks
+that the installed package is non-debuggable and not test-only. Source functional
+tests exercise the debug/test variants separately. These checks distinguish source
+behavior from the downloadable release APK’s installation path.
+
+The [earlier 29 November baseline](docs/security/evidence/2026-11-29/README.md)
+records 40 JVM tests, 15 instrumented tests on each API 26/API 35 emulator with no
+skipped cases, and a 100-artifact OSV query with zero mapped findings, for source
+`d19aac2`. It also records the earlier APK’s native/notices checks. Those results
+remain historical; the [dependency review](docs/security/dependency-review.md)
+separates them from the new release checks.
 
 These checks do not establish arbitrary physical-phone/server/IME behavior, API 37
 local-network permission handling, TalkBack, other running ABIs or OEM lifecycle
 behavior. Scanner results do not cover every advisory, vendored component or app
-integration flaw. Publisher-signature verification and reproducible source-to-binary
-correspondence are not established. This remains a debug prototype, not a security
+integration flaw. Independently trusted publisher identity and reproducible source-to-binary
+correspondence are not established. This remains an early prototype, not a security
 certification or completed production audit.
 
 Third-party license texts and attributions are available from the app's Notices

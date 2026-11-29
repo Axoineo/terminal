@@ -111,6 +111,9 @@ def build(properties: Path, destination: Path) -> None:
         raise RuntimeError("Signing properties must be private: chmod 600 the file.")
     environment = os.environ.copy()
     environment["TERMINAL_SIGNING_PROPERTIES"] = str(properties.resolve())
+    if environment.get("JAVA_HOME"):
+        # SDK launchers such as apksigner invoke java through PATH.
+        environment["PATH"] = str(Path(environment["JAVA_HOME"]) / "bin") + os.pathsep + environment.get("PATH", "")
     command = str(ROOT / ("gradlew.bat" if os.name == "nt" else "gradlew"))
     subprocess.run([
         command, "--no-daemon", "--no-parallel", "--no-configuration-cache", "--max-workers=1",

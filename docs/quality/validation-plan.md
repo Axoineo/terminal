@@ -1,4 +1,4 @@
-# Terminal Workspace: validation plan
+# Terminal: validation plan
 
 For the API 37 transport gate, include LAN permission denied/granted/revoked cases alongside a public-internet host. Test direct sockets, local hostname resolution and VPN routing against the [documented LAN contract](../architecture/system-design.md#local-network-access-on-the-selected-target-sdk). The SSH preview implements a permission route; its API 37 behavior remains to be verified on device.
 

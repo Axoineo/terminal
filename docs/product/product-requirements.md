@@ -1,4 +1,4 @@
-# Terminal Workspace: product requirements
+# Terminal: product requirements
 
 Status: proposed product requirements, with a limited Android scaffold. Last reviewed: 2026-11-25. Research findings describe documented capabilities or reports; switching behavior and willingness to pay remain hypotheses. Revalidate competitor capabilities, Android policy, and library choices before each release gate.
 

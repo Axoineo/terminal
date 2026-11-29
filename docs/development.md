@@ -1,5 +1,9 @@
 # Development setup
 
+Development APKs use `io.github.axoineo.terminal.debug`; the signed prerelease uses
+`io.github.axoineo.terminal`. This keeps temporary debug signing keys from
+conflicting with installed releases.
+
 The app has two destinations: Android’s built-in local shell through a real PTY, and a JSch password-authenticated SSH terminal. Compose/termlib provide the interface and rendering; explicit SSH host trust and optional bounded SSH received-output history remain. The [implementation status](implementation-status.md) records the exact verified revision and what remains untested. The larger editor, file-sync and managed-Linux-distribution designs are future work.
 
 ## Choose the v1 source
@@ -13,8 +17,8 @@ cd terminal
 git switch main
 ```
 
-The [0.1.1-dev GitHub prerelease](https://github.com/Axoineo/terminal/releases/tag/v0.1.1-dev)
-provides the verified debug APK and its checksum. Match test/APK evidence to its
+The [0.1.2 GitHub prerelease](https://github.com/Axoineo/terminal/releases/tag/v0.1.2)
+provides the signed Terminal release APK and its checksum. Match test/APK evidence to its
 recorded commit; the 26 November baseline tests do not verify the later local/phone
 source changes.
 
@@ -64,6 +68,48 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 Debug builds from different machines or CI runs may use different signing keys, so Android can reject an update with a signature mismatch. Check the installed build and signer first. Do not automatically uninstall to bypass it: uninstall removes private saved history and trusted host pins, and v1 has no export/restore feature. Retain anything you need before deliberately replacing an installation.
+
+## Build a signed distribution APK
+
+Terminal `0.1.2` uses application ID **`io.github.axoineo.terminal`** and a persistent
+private release key. It installs separately from the earlier `dev.terminalworkspace`
+prototype, leaving that prototype's history and host pins untouched. Data is not
+automatically migrated; verify SSH fingerprints again in Terminal. The Kotlin
+namespace remains an internal source detail and does not control the launcher name.
+
+Configure `JAVA_HOME` for JDK 17 and `ANDROID_HOME` for the SDK above, then:
+
+```sh
+# Once only, if no release key exists. Never regenerate an existing published key.
+python3 scripts/release/release.py init-signing
+python3 scripts/release/release.py build
+```
+
+The helper creates a private `.secrets/terminal-release.jks` and
+`.secrets/signing.properties`, with directory/file permissions `700`/`600`. It uses
+JDK `keytool`, a random password and an RSA-4096 signing key; secrets are not printed
+or supplied as command-line password arguments. Back up both private files securely
+outside the checkout. Losing this key prevents signing compatible future updates.
+Never commit them or include them in CI artifacts, logs or a GitHub Release.
+The public certificate digest is recorded in `docs/security/release-certificate.sha256`.
+Once that pin exists, initialization refuses to generate another key: restore the
+original private files instead. Builds compare the verified APK signer with the
+pin and reject a different certificate. The pin contains a single 64-character
+SHA-256 hex digest of the signing certificate, not the APK or private key.
+
+To use an existing signing configuration, set `TERMINAL_SIGNING_PROPERTIES` to a
+private Java properties file containing `storeFile`, `storePassword`, `keyAlias`
+and `keyPassword`. `storeFile` resolves relative to that properties file. Release
+tasks fail if configuration is missing instead of silently producing an unsigned
+APK. Debug builds remain available without release credentials.
+
+The helper runs `assembleRelease` and `lintRelease` with one worker and a 768 MiB
+Gradle heap, verifies the APK with SDK `apksigner`, and writes `dist/terminal-0.1.2.apk`,
+`SHA256SUMS` and public signature-verification output. Release builds are
+non-debuggable and currently skip minification to preserve reviewed JNI behavior.
+This signing setup makes future updates consistent; it does not establish arbitrary
+phone/OEM compatibility or independent publisher identity. See Android's
+[app-signing guidance](https://developer.android.com/studio/publish/app-signing).
 
 Local mode invokes `/system/bin/sh -i` through the pinned native PTY helper. Its HOME/cwd is `files/local-home`, but commands share the app UID and can access the app’s other private files and network permissions. There is no root, Linux distro or Termux package bootstrap. Local output is not captured by the app. The shell’s `HISTFILE=/dev/null` setting is not protection against files/logs created by executed commands.
 

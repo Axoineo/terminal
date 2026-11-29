@@ -1,0 +1,5 @@
+package: io.github.axoineo.terminal
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_LOCAL_NETWORK'
+permission: io.github.axoineo.terminal.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='io.github.axoineo.terminal.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'

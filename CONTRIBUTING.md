@@ -1,8 +1,8 @@
 # Contributing
 
-Terminal Workspace is an early Android SSH terminal built around existing terminal and SSH libraries. Useful contributions make that small workflow dependable: connect securely, use the terminal, disconnect, and reopen deliberately recorded output.
+Terminal is an early Android SSH terminal built around existing terminal and SSH libraries. Useful contributions make that small workflow dependable: connect securely, use the terminal, disconnect, and reopen deliberately recorded output.
 
-Read the [current implementation status](docs/implementation-status.md) and [development setup](docs/development.md) before changing code. The [roadmap](docs/product/roadmap.md) also contains broader workspace ideas; they are not all v1 requirements.
+Read the [current implementation status](docs/implementation-status.md) and [development setup](docs/development.md) before changing code. The [roadmap](docs/product/roadmap.md) also contains broader project-management ideas; they are not all v1 requirements.
 
 ## Where help is useful
 

@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/terminal-workspace-dark.svg">
-    <img src="docs/brand/terminal-workspace-light.svg" alt="Terminal Workspace" width="520">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/terminal-dark.svg">
+    <img src="docs/brand/terminal-light.svg" alt="Terminal" width="520">
   </picture>
 </h1>
 
@@ -14,14 +14,14 @@
   <a href="#project-status"><img src="https://img.shields.io/badge/status-early_preview-0F766E" alt="Status: early preview"></a>
   <a href="#what-you-need"><img src="https://img.shields.io/badge/Android-8.0%2B-34A853?logo=android&amp;logoColor=white" alt="Android 8.0 or newer"></a>
   <a href="gradle/libs.versions.toml"><img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21"></a>
-  <a href="https://github.com/Axoineo/terminal/actions/runs/46259233078"><img src="https://img.shields.io/badge/tested_app-d19aac2-0F766E?logo=github" alt="Functional verification for app source revision d19aac2"></a>
+  <a href="https://github.com/Axoineo/terminal/actions/runs/46263322033"><img src="https://img.shields.io/badge/source_checks-cfa57ea-0F766E?logo=github" alt="Terminal 0.1.2 source checks passed"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/terminal-workspace-0.1.1-dev.apk"><img src="https://img.shields.io/badge/Download_APK-0.1.1--dev-0F766E?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Android APK — 0.1.1-dev preview"></a>
+  <a href="https://github.com/Axoineo/terminal/releases/download/v0.1.2/terminal-0.1.2.apk"><img src="https://img.shields.io/badge/Download_APK-0.1.2-0F766E?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Android APK — 0.1.2 preview"></a>
   <br>
-  <a href="https://github.com/Axoineo/terminal/releases/tag/v0.1.1-dev">Release notes</a> ·
-  <a href="https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/SHA256SUMS">SHA-256 checksums</a>
+  <a href="https://github.com/Axoineo/terminal/releases/tag/v0.1.2">Release notes</a> ·
+  <a href="https://github.com/Axoineo/terminal/releases/download/v0.1.2/SHA256SUMS">SHA-256 checksums</a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 
 ## About
 
-Terminal Workspace separates two destinations: **Local shell** runs Android’s
+Terminal separates two destinations: **Local shell** runs Android’s
 built-in shell under the app’s permissions; **SSH** connects to a
 server you can access. You can choose optional saved received output for SSH.
 Local mode does not need a server or a network connection.
@@ -47,7 +47,6 @@ emulation and rendering, and [mwiede JSch](https://github.com/mwiede/jsch) for S
 A small [Termux-derived PTY helper](core/data/src/main/cpp/local/UPSTREAM.md) connects
 the local Android shell to that terminal. Kotlin, Jetpack Compose and Room provide
 the interface and optional SSH history.
-Terminal Workspace is a working name.
 
 | Available in the preview | What it does |
 | --- | --- |
@@ -61,35 +60,39 @@ Terminal Workspace is a working name.
 ## Project status
 
 > [!NOTE]
-> **Early preview — `0.1.1-dev`.** The local shell and phone-UI fixes are merged
-> into `main` and available in the [GitHub prerelease](https://github.com/Axoineo/terminal/releases/tag/v0.1.1-dev).
-> The local/SSH repair has passed functional checks on Android 8 and Android 15
-> emulators. Physical-phone testing and broader server compatibility remain.
+> **Early preview — `0.1.2`.** The app is named Terminal and uses a signed,
+> non-debuggable release package. The exact APK passed installation, launch and
+> same-key reinstall checks on Android 8 and Android 15 emulators. Physical-phone
+> and broader server compatibility remain separate acceptance work.
 
-[App revision `d19aac2`](https://github.com/Axoineo/terminal/actions/runs/46259233078)
-passed **40 JVM tests** and **15 instrumented tests on each API 26 and API 35 emulator**,
-with zero skipped device cases. Those tests exercise actual local commands,
-keyboard open/hide/reopen with controls above the keyboard, rotation, readable
-notices, and Android SSH authentication/byte exchange with a controlled server.
-All **100** resolved runtime artifacts were queried through OSV with zero mapped
-findings. The [verification record](docs/security/evidence/2026-11-29/README.md)
-keeps the reports and captures with the exact build.
-These are emulator/controlled-server results, not a physical-phone guarantee or
+[App source `cfa57ea`](https://github.com/Axoineo/terminal/actions/runs/46263322033)
+passed **40 JVM tests**, **nine Python contracts**, and **15 instrumented tests on
+each Android 8/API 26 and Android 15/API 35 emulator**, with no skipped device cases.
+Separate OSV queries covered **100 debug** and **99 release** runtime artifacts
+with zero mapped findings. The signed release APK passed build/lint, signature,
+identity, native alignment and notice checks.
+
+The [exact signed-APK installation workflow](https://github.com/Axoineo/terminal/actions/runs/46264257588)
+also passed on both APIs: fresh install alongside the legacy app, launch and
+same-key reinstall, with both apps’ original installation times retained.
+The [0.1.2 verification record](docs/security/evidence/2026-11-29-v0.1.2/README.md)
+keeps the results distinct from the [earlier debug baseline](docs/security/evidence/2026-11-29/README.md).
+These are emulator/controlled-server checks, not a physical-phone guarantee or a
 security certification. See [implementation status](docs/implementation-status.md)
-for the remaining limits.
+for the exact artifact and remaining limits.
+
+## Phone preview
+
+Actual API 26 emulator captures of the signed Terminal 0.1.2 release:
+
+<p align="center">
+  <img src="docs/security/evidence/2026-11-29-v0.1.2/api26/screenshots/terminal-keyboard.png" alt="Terminal local shell with shortcuts above the software keyboard" width="240">
+  <img src="docs/security/evidence/2026-11-29-v0.1.2/api26/screenshots/notices.png" alt="Readable Terminal third-party notices" width="240">
+</p>
 
 **Next:** physical-phone and server testing, then key authentication. Mosh, SFTP,
 project editing, synchronization and a managed Linux distribution remain later work in the
 [roadmap](docs/product/roadmap.md).
-
-## Phone preview
-
-Captured from the API 26 emulator; these are app screenshots, not design mockups.
-
-<p align="center">
-  <img src="docs/security/evidence/2026-11-29/api26/screenshots/terminal-keyboard.png" alt="Local Android shell with the software keyboard open" width="240">
-  <img src="docs/security/evidence/2026-11-29/api26/screenshots/notices.png" alt="Readable third-party notices with a visible Close action" width="240">
-</p>
 
 ## What you need
 
@@ -109,20 +112,22 @@ server's existing security policy intact.
 
 ### Get the APK
 
-1. Download [**Terminal Workspace 0.1.1-dev APK**](https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/terminal-workspace-0.1.1-dev.apk).
+1. Download [**Terminal 0.1.2 APK**](https://github.com/Axoineo/terminal/releases/download/v0.1.2/terminal-0.1.2.apk).
 2. Open the downloaded APK on an Android 8.0+ device and approve installation from
    your browser or file manager when Android asks.
-3. Open **Terminal Workspace** and follow the local-shell or SSH steps below.
+3. Open **Terminal** and follow the local-shell or SSH steps below.
 
-This is a **debug prerelease**. Read the [release notes](https://github.com/Axoineo/terminal/releases/tag/v0.1.1-dev)
-and download [SHA256SUMS](https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/SHA256SUMS)
+This is a **prerelease**. Read the [release notes](https://github.com/Axoineo/terminal/releases/tag/v0.1.2)
+and download [SHA256SUMS](https://github.com/Axoineo/terminal/releases/download/v0.1.2/SHA256SUMS)
 to verify the APK with `sha256sum -c SHA256SUMS`. The
 [verification record](docs/security/evidence/2026-11-29/README.md) identifies the
-exact tested bytes and test coverage.
+historical baseline. The [current release record](docs/security/evidence/2026-11-29-v0.1.2/README.md)
+identifies the accepted signed APK and its recorded checks.
 
-An older debug install may have a different signing key. See the
-[installation notes](docs/development.md#install-and-build) before replacing it;
-uninstalling clears saved output and trusted host pins.
+The app ID is **`io.github.axoineo.terminal`**. This non-debuggable preview uses a
+dedicated release signing key and installs alongside earlier debug builds. Saved
+SSH output and trusted host pins from the earlier app are **not migrated**; they
+remain in that app. See the [installation notes](docs/development.md#install-and-build).
 
 For newer development snapshots, use the [CI artifacts](https://github.com/Axoineo/terminal/actions/workflows/ci.yml)
 (GitHub sign-in required; seven-day retention), or [build from source](#build-from-source).
@@ -190,6 +195,10 @@ connected development device:
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
+
+Development builds use `io.github.axoineo.terminal.debug` and do not replace the
+installed release. See the [release build instructions](docs/development.md) to
+build a signed, non-debuggable APK with the retained release key.
 
 Run the lightweight repository check with `python3 scripts/validate_repository.py`.
 The [contribution guide](CONTRIBUTING.md#run-checks-that-match-the-change) gives the check commands

@@ -1,4 +1,4 @@
-# Terminal Workspace: implementation roadmap
+# Terminal: implementation roadmap
 
 Revised **26 November 2026**: prioritize a small Android SSH terminal built from existing terminal/SSH libraries. The broader workspace/editor/sync proposal is subsequent work, not a prerequisite for v1. The [delivery estimate](delivery-estimate.md) targets **3–7 focused development days** for fast v1, conditional on dependency fit, security checks and a real-device route; it separates the **6–10 week hardening horizon**.
 
