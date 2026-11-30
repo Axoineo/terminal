@@ -133,7 +133,8 @@ The package recipes and builder image are pinned in
 actual app ID; debug and release prefixes cannot share an archive. Python's
 optional Tkinter GUI package is excluded. Containers use one compiler worker,
 a 2 GiB memory limit and no additional swap. A local build is available when
-resources permit:
+resources permit. The Linux builder needs `/dev/fuse` and loads the pinned
+upstream restricted AppArmor profile when AppArmor is enabled:
 
 ```sh
 python3 scripts/runtime/build_bootstrap.py --variant debug --arch aarch64

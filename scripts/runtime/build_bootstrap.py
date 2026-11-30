@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -63,7 +64,20 @@ def main() -> None:
     configure_sources(sources, application_id)
     for directory in ("cache", "data", "home"):
         (work / directory).mkdir(exist_ok=True)
-    run("docker", "run", "--rm", "--name", f"terminal-runtime-{args.variant}-{args.arch}",
+    if not Path("/dev/fuse").exists():
+        raise SystemExit("The native builder needs /dev/fuse. Use the isolated runtime CI workflow.")
+    container_name = f"terminal-runtime-{args.variant}-{args.arch}"
+    security = ["--cap-add", "SYS_ADMIN", "--device", "/dev/fuse",
+        "--security-opt", f"seccomp={sources / 'scripts/profile.json'}"]
+    apparmor = Path("/sys/module/apparmor/parameters/enabled")
+    if apparmor.exists() and apparmor.read_text().strip() == "Y":
+        parser = shutil.which("apparmor_parser")
+        if not parser:
+            raise SystemExit("The native builder needs apparmor_parser to load its restricted mount profile")
+        profile = (sources / "scripts/profile-restricted.apparmor").read_text().replace("{{CONTAINER_NAME}}", container_name)
+        run("sudo", "-n", parser, "-r", input=profile, text=True)
+        security += ["--security-opt", f"apparmor=_custom-termux-package-builder-{container_name}"]
+    run("docker", "run", "--rm", "--name", container_name, *security,
         "--cpus", "2", "--memory", "2g", "--memory-swap", "2g", "--pids-limit", "256",
         "--user", f"{os.getuid()}:{os.getgid()}",
         "--env", "HOME=/home/terminal-builder",
