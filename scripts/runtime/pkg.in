@@ -1,0 +1,22 @@
+#!@PREFIX@/bin/bash
+# Original Terminal package frontend. APT and dpkg perform dependency resolution and installation.
+set -e
+if [ "$#" -eq 0 ]; then
+    printf '%s\n' 'Usage: pkg update | install PACKAGE | uninstall PACKAGE | search QUERY | list-installed | upgrade'
+    exit 0
+fi
+action="$1"
+shift
+case "$action" in
+    update) exec apt update "$@" ;;
+    install|add) exec apt install "$@" ;;
+    uninstall|remove) exec apt remove "$@" ;;
+    reinstall) exec apt install --reinstall "$@" ;;
+    search) exec apt search "$@" ;;
+    show) exec apt show "$@" ;;
+    list-installed) exec apt list --installed "$@" ;;
+    list-all) exec apt list "$@" ;;
+    upgrade) apt update; exec apt full-upgrade "$@" ;;
+    clean) exec apt clean "$@" ;;
+    *) printf 'Unknown package action: %s\n' "$action" >&2; exit 2 ;;
+esac

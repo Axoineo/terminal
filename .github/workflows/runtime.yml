@@ -1,0 +1,124 @@
+name: Build command environment
+
+on:
+  push:
+    branches: [runtime-bootstrap]
+  workflow_dispatch:
+    inputs:
+      android_api:
+        description: Android API for the runtime device test (31 is Android 12)
+        type: choice
+        default: '31'
+        options: ['28', '29', '31', '35', '37']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runtime-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, x86_64]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Build app-specific packages within a 2 GiB memory limit
+        run: python3 scripts/runtime/build_bootstrap.py --variant debug --arch ${{ matrix.arch }} --jobs 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: runtime-${{ matrix.arch }}
+          retention-days: 7
+          if-no-files-found: error
+          include-hidden-files: true
+          path: .tools/runtime-assets/debug/runtime/
+
+  apk:
+    needs: packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: runtime-*
+          path: .tools/downloaded-runtime
+      - name: Verify and merge the ABI manifests
+        run: python3 scripts/runtime/merge_bootstraps.py --source .tools/downloaded-runtime --output .tools/runtime-assets/debug/runtime
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          cmdline-tools-version: '15859902'
+          packages: 'platforms;android-37.1 build-tools;36.0.0 platform-tools ndk;28.2.13676358 cmake;3.22.1'
+      - name: Build and check the bundled APK
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          ./gradlew :core:data:testDebugUnitTest :app:assembleDebug :app:lintDebug :app:assembleDebugAndroidTest --no-daemon --console=plain
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: terminal-runtime-debug
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+
+  device:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      RUNTIME_ANDROID_API: ${{ inputs.android_api || '31' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: terminal-runtime-debug
+          path: .tools/runtime-apks
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          cmdline-tools-version: '15859902'
+          packages: 'platform-tools emulator system-images;android-${{ env.RUNTIME_ANDROID_API }};google_apis;x86_64'
+      - name: Test native execution and real APT installation of Python
+        run: |
+          sudo chmod 666 /dev/kvm
+          echo no | avdmanager create avd --force --name terminal-runtime --package "system-images;android-$RUNTIME_ANDROID_API;google_apis;x86_64"
+          "$ANDROID_HOME/emulator/emulator" -avd terminal-runtime -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 1536 -cores 2 -no-snapshot > /tmp/runtime-emulator.log 2>&1 &
+          adb wait-for-device
+          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 2; done'
+          adb shell input keyevent 82
+          adb install -r .tools/runtime-apks/debug/app-debug.apk
+          adb install -r .tools/runtime-apks/androidTest/debug/app-debug-androidTest.apk
+          adb shell am instrument -w -r -e class dev.terminalworkspace.RuntimeExecutionTest -e runtimeFixture true io.github.axoineo.terminal.debug.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/runtime-test.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          result = Path('/tmp/runtime-test.txt').read_text()
+          if 'OK (2 tests)' not in result or 'FAILURES' in result or 'INSTRUMENTATION_FAILED' in result:
+              raise SystemExit('The real runtime acceptance test did not pass')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: runtime-device-api${{ env.RUNTIME_ANDROID_API }}
+          retention-days: 7
+          path: |
+            /tmp/runtime-emulator.log
+            /tmp/runtime-test.txt

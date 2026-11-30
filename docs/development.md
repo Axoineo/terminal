@@ -59,7 +59,7 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
   :app:assembleDebugAndroidTest :core:data:assembleDebugAndroidTest --console=plain
 ```
 
-Use `./gradlew.bat` on Windows. The wrapper pins the distribution checksum; do not substitute an arbitrary global Gradle installation. Run Gradle invocations sequentially in a shared checkout. Parallel builds can collide on generated outputs and multiply memory use. The repository allows two workers and compiles Kotlin in-process; add `--max-workers=1` on a constrained machine.
+Use `./gradlew.bat` on Windows. The wrapper pins the distribution checksum; do not substitute an arbitrary global Gradle installation. Run Gradle invocations sequentially in a shared checkout. The repository defaults to one worker, a 768 MiB Gradle heap and in-process Kotlin compilation. Use `--no-daemon` on a constrained desktop so the build JVM exits after the checks. Run an emulator separately from compilation: overlapping these workloads exhausted the local 8 GiB machine's RAM and swap.
 
 The APK is `app/build/outputs/apk/debug/app-debug.apk`. Install it through Android Studio or:
 
@@ -114,6 +114,45 @@ phone/OEM compatibility or independent publisher identity. See Android's
 Local mode invokes `/system/bin/sh -i` through the pinned native PTY helper. Its HOME/cwd is `files/local-home`, but commands share the app UID and can access the app’s other private files and network permissions. There is no root, Linux distro or Termux package bootstrap. Local output is not captured by the app. The shell’s `HISTFILE=/dev/null` setting is not protection against files/logs created by executed commands.
 
 Use a compatible disposable SSH host and verify its fingerprint independently before approving it. This v1 supports password authentication, strict key exchange and ECDSA/RSA-SHA2 host signatures; it does not implement key/MFA authentication, SFTP, Mosh or forwarding. Do not weaken a production server or the client policy to make a test connect. The app requests internet access and the target's local-network permission for LAN hosts; grant/denial/revocation behavior needs its own device checks. Read [SECURITY.md](../SECURITY.md) before collecting or sharing diagnostic output.
+
+## App-owned command environment (development)
+
+The development source can prepare an APK-bundled command environment before
+starting the PTY. The published 0.1.2 APK still uses Android's system shell. A build
+without bootstrap assets also uses that system shell and does not claim package
+or Python support.
+
+[The runtime build workflow](../.github/workflows/runtime.yml) builds ARM64 and
+x86_64 packages on separate CI runners, assembles a development APK, and checks
+native execution plus `pkg update`, `pkg install python`, Python imports and a
+Python child process. Its default device is Android 12/API 31; manual runs can
+select APIs 28, 29, 35 or 37. These are test targets, not passing results.
+
+The package recipes and builder image are pinned in
+[upstream.json](../scripts/runtime/upstream.json). Packages are compiled for the
+actual app ID; debug and release prefixes cannot share an archive. Python's
+optional Tkinter GUI package is excluded. Containers use one compiler worker,
+a 2 GiB memory limit and no additional swap. A local build is available when
+resources permit:
+
+```sh
+python3 scripts/runtime/build_bootstrap.py --variant debug --arch aarch64
+./gradlew :app:assembleDebug --no-daemon --console=plain
+```
+
+Generated assets live in `.tools/runtime-assets/debug/runtime`; the release
+variant uses its own `release/runtime` directory. `TERMINAL_RUNTIME_ASSETS` can
+select a different parent directory. The installer verifies the archive digest,
+app identity and process architecture, rejects escaping paths, and stages a new
+prefix before activation. It preserves existing installed packages and keeps
+`files/local-home` outside the replaceable `files/usr` prefix.
+
+The initial APT repository is bundled with the verified environment and contains
+the packages built in that job. Its `trusted=yes` setting applies only to that
+local file repository. No official Termux mirror is configured for this app.
+Package licenses remain in the prefix's `share/doc` directories. A public runtime
+release needs its own artifact, source/license and device verification record;
+the old Maven-only dependency scan does not cover these native packages.
 
 ## Tests and reports
 

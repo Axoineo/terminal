@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/termux/termux-packages.git",
+  "commit": "bcb22f9b5b8ff34c1dc3840acc7e12d1341da613",
+  "builder_image": "ghcr.io/termux/package-builder@sha256:8ccc8295d548427a202f81e798badf4a2b55193f91887c0cfa06ef5542da80aa",
+  "python_optional_tkinter": false
+}

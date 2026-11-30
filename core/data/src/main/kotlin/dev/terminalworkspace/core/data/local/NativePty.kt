@@ -1,6 +1,6 @@
 package dev.terminalworkspace.core.data.local
 
-/** Small JNI bridge to the pinned Apache-2.0 Termux PTY helper; not a package/runtime installer. */
+/** Small JNI bridge to the pinned Apache-2.0 Termux PTY helper. argv[0] selects the executable. */
 internal object NativePty {
     init {
         System.loadLibrary("terminal_local")

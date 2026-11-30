@@ -62,6 +62,14 @@ packages, file synchronization, imported-key storage and a production release ar
 outside the current scope. Proposed features
 in design documents do not establish a security guarantee for the app.
 
+Unreleased development builds can also include an app-specific command bootstrap.
+It is verified against APK-bundled digest metadata and installed through a staging
+directory. Existing packages and the separate user HOME are preserved. The initial
+APT repository is a local collection inside that verified environment; its explicit
+trust setting must not be applied to arbitrary network repositories. Native runtime
+packages have separate source/license and device-review requirements and are not
+covered by the historical Maven-only vulnerability inventory.
+
 ## Trust and privacy boundaries
 
 **Local commands have the app’s permissions.** The local shell runs as the app UID,

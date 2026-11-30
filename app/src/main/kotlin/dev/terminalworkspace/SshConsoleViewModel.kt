@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.terminalworkspace.core.data.local.LocalShellClient
 import dev.terminalworkspace.core.data.local.LocalShellState
+import dev.terminalworkspace.core.data.local.ShellEnvironment
 import dev.terminalworkspace.core.data.remote.HostKeyPrompt
 import dev.terminalworkspace.core.data.remote.SshClient
 import dev.terminalworkspace.core.data.remote.SshConnectionConfig
@@ -51,6 +52,7 @@ class SshConsoleViewModel(
     private val history: SessionHistoryRepository,
     private val knownHostsFile: File,
     private val localHome: File,
+    private val prepareLocalEnvironment: suspend () -> ShellEnvironment = { ShellEnvironment.Android },
 ) : ViewModel() {
     var destination by mutableStateOf(ConsoleDestination.LOCAL)
         private set
@@ -73,6 +75,8 @@ class SshConsoleViewModel(
     var recordingMessage by mutableStateOf("")
         private set
     var connectionAttemptId by mutableStateOf(0L)
+        private set
+    var hasCommandEnvironment by mutableStateOf(false)
         private set
 
     val savedSessions = history.observeRecent().catch {
@@ -315,7 +319,7 @@ class SshConsoleViewModel(
         else message = if (value == ConsoleDestination.LOCAL) "Ready for a local shell" else "Enter your SSH connection details"
     }
 
-    /** Android's existing shell/tools under this app UID; no root, Linux distro or package bootstrap. */
+    /** Prepare a bundled command environment when present, then start a PTY under this app UID. */
     fun startLocal() {
         if (busy || destination != ConsoleDestination.LOCAL) return
         val generation = ++lifecycleGeneration
@@ -332,7 +336,11 @@ class SshConsoleViewModel(
                 stopPrevious()
                 if (lifecycleGeneration != generation) return@launch
                 terminal.reset()
-                val localClient = LocalShellClient(localHome)
+                val environment = prepareLocalEnvironment()
+                currentCoroutineContext().ensureActive()
+                if (lifecycleGeneration != generation) return@launch
+                hasCommandEnvironment = environment.variables.containsKey("PREFIX")
+                val localClient = LocalShellClient(localHome, environment)
                 val attempt = Attempt(UUID.randomUUID().toString(), generation, LocalSession(localClient), null)
                 owned = attempt
                 active.set(attempt)
@@ -360,7 +368,7 @@ class SshConsoleViewModel(
                             LocalShellState.Running -> {
                                 attempt.everConnected = true
                                 connected = true
-                                message = "Local Android shell"
+                                message = environment.displayName
                                 sizes.trySend(latestSize.get())
                             }
                             is LocalShellState.Exited -> {
@@ -384,7 +392,8 @@ class SshConsoleViewModel(
                 if (lifecycleGeneration == generation) {
                     connected = false
                     busy = false
-                    message = "The local Android shell could not start. Try a new session."
+                    message = if (error is java.io.IOException) error.message ?: "The local shell could not start."
+                        else "The local shell could not start. Try a new session."
                 }
             }
         }

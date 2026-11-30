@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Build an app-specific bootstrap using pinned Termux recipes in an isolated container."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+PIN = json.loads(Path(__file__).with_name("upstream.json").read_text())
+
+
+def run(*arguments: str | Path, **kwargs: object) -> None:
+    subprocess.run([str(argument) for argument in arguments], check=True, **kwargs)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--variant", choices=("debug", "release"), required=True)
+    parser.add_argument("--arch", choices=("aarch64", "arm", "x86_64", "i686"), required=True)
+    parser.add_argument("--jobs", type=int, default=1, choices=range(1, 3))
+    parser.add_argument("--add", action="append", choices=("curl", "git"), default=[])
+    args = parser.parse_args()
+    application_id = "io.github.axoineo.terminal" + (".debug" if args.variant == "debug" else "")
+    work = ROOT / ".tools/runtime-build" / args.variant / args.arch
+    sources = work / "sources"
+    work.mkdir(parents=True, exist_ok=True)
+    if not sources.exists():
+        cached = ROOT / ".tools/termux-packages"
+        if (cached / ".git").exists() and subprocess.run(
+            ["git", "-C", str(cached), "cat-file", "-e", PIN["commit"] + "^{commit}"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        ).returncode == 0:
+            run("git", "clone", "--shared", "--dissociate", "--no-checkout", cached, sources)
+        else:
+            run("git", "init", sources)
+            run("git", "-C", sources, "remote", "add", "origin", PIN["repository"])
+            run("git", "-C", sources, "fetch", "--depth=1", "origin", PIN["commit"])
+        run("git", "-C", sources, "checkout", "--detach", PIN["commit"])
+    if subprocess.check_output(["git", "-C", str(sources), "rev-parse", "HEAD"], text=True).strip() != PIN["commit"]:
+        raise SystemExit("The runtime recipes do not match their pinned revision")
+    properties = sources / "scripts/properties.sh"
+    content = subprocess.check_output(["git", "-C", str(sources), "show", "HEAD:scripts/properties.sh"], text=True)
+    old = 'TERMUX_APP__PACKAGE_NAME="com.termux"'
+    if content.count(old) != 1:
+        raise SystemExit("Upstream app-package configuration changed; review the pin")
+    properties.write_text(content.replace(old, f'TERMUX_APP__PACKAGE_NAME="{application_id}"'))
+    # Tkinter needs an X server and is not part of the initial command-line Python package.
+    python_recipe = sources / "packages/python/build.sh"
+    content = subprocess.check_output(["git", "-C", str(sources), "show", "HEAD:packages/python/build.sh"], text=True)
+    content = content.replace('TERMUX_PKG_BUILD_DEPENDS="tk"', 'TERMUX_PKG_BUILD_DEPENDS=""')
+    python_recipe.write_text(content.replace("_ssl _tkinter zlib", "_ssl zlib"))
+    (sources / "packages/python/python-tkinter.subpackage.sh").unlink(missing_ok=True)
+    for directory in ("cache", "data", "home"):
+        (work / directory).mkdir(exist_ok=True)
+    run("docker", "run", "--rm", "--name", f"terminal-runtime-{args.variant}-{args.arch}",
+        "--cpus", "2", "--memory", "2g", "--memory-swap", "2g", "--pids-limit", "256",
+        "--user", f"{os.getuid()}:{os.getgid()}",
+        "--env", "HOME=/home/terminal-builder",
+        "--env", "NDK=/home/builder/lib/android-ndk-r30",
+        "--env", "ANDROID_HOME=/home/builder/lib/android-sdk-9123335",
+        "--env", "TERMUX_TOPDIR=/home/builder/.termux-build",
+        "--mount", f"type=bind,source={sources},target=/home/builder/termux-packages",
+        "--mount", f"type=bind,source={work / 'cache'},target=/home/builder/.termux-build",
+        "--mount", f"type=bind,source={work / 'data'},target=/data",
+        "--mount", f"type=bind,source={work / 'home'},target=/home/terminal-builder",
+        "--workdir", "/home/builder/termux-packages", PIN["builder_image"],
+        "./build-package.sh", "-a", args.arch, "-j", str(args.jobs),
+        "apt", "bash", "coreutils", "termux-exec", "python", *args.add)
+    staging = work / "prefix"
+    # A completed prefix is preserved as a build artifact; choose a fresh directory for a rebuild.
+    if staging.exists():
+        raise SystemExit(f"Packages built. Move the previous staging prefix before assembling again: {staging}")
+    run(sys.executable, Path(__file__).with_name("prepare_bootstrap.py"),
+        "--debs", sources / "output", "--staging", staging,
+        "--application-id", application_id, "--arch", args.arch,
+        "--revision", PIN["commit"][:12] + ".1",
+        "--output", ROOT / ".tools/runtime-assets" / args.variant / "runtime")
+
+
+if __name__ == "__main__":
+    main()

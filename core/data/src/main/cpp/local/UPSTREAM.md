@@ -13,7 +13,7 @@ the `terminal-emulator` and `terminal-view` libraries in the pinned
 [`LICENSE.md`](https://github.com/termux/termux-app/blob/8629e632fcb95da272221be327db653fb24befe9/LICENSE.md).
 [The maintainer confirmed this exception](https://github.com/termux/termux-app/discussions/4642)
 on July 7, 2025. Only the helper from `terminal-emulator` is reused; no Termux app,
-`termux-shared`, package bootstrap, or package manager is included. The upstream
+`termux-shared`, package bootstrap, or package manager is included in this helper. The upstream
 C and JNI Java files contain no per-file copyright statement. Attribution is
 retained here and in the adapted source; the complete Apache license is adjacent.
 The original terminal library derives from Android Open Source Project / Jack
@@ -21,8 +21,10 @@ Palevich's Android Terminal Emulator, with subsequent Termux contributions.
 
 ## Local changes
 
-- Rename JNI entry points/library; execute only `/system/bin/sh`, using explicit
-  argv, cwd, initial dimensions, and a small caller-owned environment.
+- Rename JNI entry points/library; execute an explicitly supplied absolute
+  `argv[0]`, with caller-owned argv, cwd, dimensions and environment. System mode
+  supplies `/system/bin/sh`; managed mode supplies its shell directly on older
+  Android or the system linker on Android 10+.
 - Set a compact explicit `PS1`/`PS2` and `ENV=/dev/null` so the device's mkshrc
   does not replace the prompt with a long app-private path during initial resize.
 - Close native descriptors and JNI allocations on every checked failure path;
@@ -56,11 +58,12 @@ and run PTY instrumentation tests on the supported Android/ABI matrix.
 
 The shell runs as this app's UID with this app's permissions. Its home directory
 does **not** isolate it from the app's other private files or protect those files
-from commands the user executes. It has no root privileges, Termux packages,
-Linux distro, or promise of background survival. Commands vary by device/Android
-version. Android's [app-home native execution restriction](https://developer.android.com/about/versions/10/behavior-changes-10#execute-permission)
-still applies: the helper loads from the APK and invokes the OS-provided shell;
-it does not download or execute native binaries from a writable app directory.
+from commands the user executes. There is no root, Linux distro, or promise of
+background survival. System-mode commands vary by device/Android version.
+Android's [app-home native execution restriction](https://developer.android.com/about/versions/10/behavior-changes-10#execute-permission)
+still applies. Optional managed builds use a separately pinned APK bootstrap and
+the Termux execution library's system-linker path on Android 10+; see the
+[runtime build configuration](../../../../../../scripts/runtime/upstream.json).
 Terminal output may itself contain secrets. `HISTFILE=/dev/null` avoids a separate
 on-disk shell input history, but interactive echo can appear in received output.
 
