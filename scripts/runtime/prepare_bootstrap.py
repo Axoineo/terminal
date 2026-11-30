@@ -159,7 +159,7 @@ def prepare(debs: Path, destination: Path, application_id: str, arch: str) -> No
     packages: dict[str, Package] = {}
     for path in sorted(debs.glob("*.deb")):
         package = Package.read(path)
-        if package.metadata["Architecture"] in ("all", arch):
+        if package.metadata["Architecture"] in ("all", arch) and package.metadata["Package"] != "python-tkinter":
             name = package.metadata["Package"]
             if name in packages:
                 raise ValueError(f"Multiple versions of {name}; use a clean package output directory")

@@ -18,6 +18,23 @@ def run(*arguments: str | Path, **kwargs: object) -> None:
     subprocess.run([str(argument) for argument in arguments], check=True, **kwargs)
 
 
+def configure_sources(sources: Path, application_id: str) -> None:
+    properties = sources / "scripts/properties.sh"
+    content = subprocess.check_output(["git", "-C", str(sources), "show", "HEAD:scripts/properties.sh"], text=True)
+    old = 'TERMUX_APP__PACKAGE_NAME="com.termux"'
+    if content.count(old) != 1:
+        raise SystemExit("Upstream app-package configuration changed; review the pin")
+    properties.write_text(content.replace(old, f'TERMUX_APP__PACKAGE_NAME="{application_id}"'))
+    # Preserve the global package catalog while excluding GUI dependencies from this build.
+    python_recipe = sources / "packages/python/build.sh"
+    content = subprocess.check_output(["git", "-C", str(sources), "show", "HEAD:packages/python/build.sh"], text=True)
+    content = content.replace('TERMUX_PKG_BUILD_DEPENDS="tk"',
+        'TERMUX_PKG_BUILD_DEPENDS=""\nTERMUX_PKG_ANTI_BUILD_DEPENDS="tcl, tk"')
+    python_recipe.write_text(content.replace("_ssl _tkinter zlib", "_ssl zlib"))
+    tkinter = sources / "packages/python/python-tkinter.subpackage.sh"
+    tkinter.write_text(subprocess.check_output(["git", "-C", str(sources), "show", "HEAD:packages/python/python-tkinter.subpackage.sh"], text=True))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variant", choices=("debug", "release"), required=True)
@@ -43,18 +60,7 @@ def main() -> None:
         run("git", "-C", sources, "checkout", "--detach", PIN["commit"])
     if subprocess.check_output(["git", "-C", str(sources), "rev-parse", "HEAD"], text=True).strip() != PIN["commit"]:
         raise SystemExit("The runtime recipes do not match their pinned revision")
-    properties = sources / "scripts/properties.sh"
-    content = subprocess.check_output(["git", "-C", str(sources), "show", "HEAD:scripts/properties.sh"], text=True)
-    old = 'TERMUX_APP__PACKAGE_NAME="com.termux"'
-    if content.count(old) != 1:
-        raise SystemExit("Upstream app-package configuration changed; review the pin")
-    properties.write_text(content.replace(old, f'TERMUX_APP__PACKAGE_NAME="{application_id}"'))
-    # Tkinter needs an X server and is not part of the initial command-line Python package.
-    python_recipe = sources / "packages/python/build.sh"
-    content = subprocess.check_output(["git", "-C", str(sources), "show", "HEAD:packages/python/build.sh"], text=True)
-    content = content.replace('TERMUX_PKG_BUILD_DEPENDS="tk"', 'TERMUX_PKG_BUILD_DEPENDS=""')
-    python_recipe.write_text(content.replace("_ssl _tkinter zlib", "_ssl zlib"))
-    (sources / "packages/python/python-tkinter.subpackage.sh").unlink(missing_ok=True)
+    configure_sources(sources, application_id)
     for directory in ("cache", "data", "home"):
         (work / directory).mkdir(exist_ok=True)
     run("docker", "run", "--rm", "--name", f"terminal-runtime-{args.variant}-{args.arch}",
