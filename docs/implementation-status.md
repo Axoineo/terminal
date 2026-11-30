@@ -9,6 +9,16 @@ also passed on API 26 and API 35.
 
 ## Current behavior
 
+Development work on 30 November adds an optional app-owned command bootstrap,
+configurable PTY executable, package-build tooling and a separate
+[runtime CI workflow](../.github/workflows/runtime.yml). Installer and packaging
+unit tests pass, and the development APK compiles with lint passing. The package
+bootstrap itself and the Android execution/Python acceptance tests have not yet
+passed. Local emulator attempts were killed by host memory exhaustion; local
+builds now use one worker and a 768 MiB heap. Android 9–17 runtime compatibility
+remains an acceptance target. The verified release behavior below still describes
+the published 0.1.2 artifact.
+
 | Area | Implemented behavior | Boundary |
 | --- | --- | --- |
 | Product identity | Launcher/header/notices say Terminal; release app ID `io.github.axoineo.terminal` | Separate from earlier prototypes; their history and host pins are not migrated |

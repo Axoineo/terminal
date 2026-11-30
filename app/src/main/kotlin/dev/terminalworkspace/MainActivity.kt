@@ -97,7 +97,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             TerminalWorkspaceTheme {
                 val model: SshConsoleViewModel = viewModel(factory = viewModelFactory {
-                    initializer { SshConsoleViewModel(container.sessionHistory, container.knownHostsFile, container.localHome) }
+                    initializer { SshConsoleViewModel(container.sessionHistory, container.knownHostsFile, container.localHome, container::prepareLocalEnvironment) }
                 })
                 ConsoleScreen(model)
             }
@@ -252,7 +252,7 @@ private fun ConsoleScreen(model: SshConsoleViewModel) {
                                 TerminalKey("Enter", "Enter key", "input_key_enter") { model.terminal.sendKey(VTermKey.ENTER) }
                             }
                         }
-                        Text(if (model.destination == ConsoleDestination.LOCAL) "Local Android shell · output is not recorded" else model.recordingMessage,
+                        Text(if (model.destination == ConsoleDestination.LOCAL) "Local session · output is not recorded" else model.recordingMessage,
                             style = MaterialTheme.typography.labelSmall, color = TerminalPalette.Muted,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
                     }
@@ -290,10 +290,16 @@ private fun ConsoleScreen(model: SshConsoleViewModel) {
             }) { Text(if (review.destination == ConsoleDestination.LOCAL) "Paste to shell" else "Paste to server") } },
             dismissButton = { TextButton(onClick = { pastePreview = null }) { Text("Cancel") } })
     }
-    if (showLocalHelp) AlertDialog(onDismissRequest = { showLocalHelp = false }, title = { Text("Local Android shell") },
+    if (showLocalHelp) AlertDialog(onDismissRequest = { showLocalHelp = false }, title = { Text("Local terminal") },
         text = { Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Run Android shell commands such as pwd, ls, echo, and toybox on this device. No SSH server is needed.")
-            Text("The shell uses this app’s private files and Android permissions. It is not Ubuntu, root, or a Termux package environment.")
+            if (model.hasCommandEnvironment) {
+                Text("Run commands on this device. Use pkg list-all to see available packages and pkg install python to install Python.")
+                Text("The packages included with this build are available offline. Your files stay in HOME, separate from the installed tools.")
+            } else {
+                Text("Run Android shell commands such as pwd, ls, echo, and toybox on this device. No SSH server is needed.")
+                Text("This build uses Android’s existing tools. A package installer and Python are not included.")
+            }
+            Text("Commands use this app’s private files and Android permissions. Root access is not provided.")
             Text("Local sessions are not recorded. Stopping the shell or Android stopping the app ends the local process.")
         } }, confirmButton = { TextButton(onClick = { showLocalHelp = false }) { Text("Close") } })
     if (showHistory) AlertDialog(onDismissRequest = { showHistory = false }, title = { Text("Saved SSH output") },
@@ -372,7 +378,7 @@ private fun LabeledCheckbox(title: String, detail: String, checked: Boolean, ena
 @Composable
 private fun LocalStartScreen(busy: Boolean, start: () -> Unit, stop: () -> Unit, help: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(if (busy) "Starting local terminal…" else "Local Android shell", style = MaterialTheme.typography.titleLarge)
+        Text(if (busy) "Starting local terminal…" else "Local terminal", style = MaterialTheme.typography.titleLarge)
         Text("Run commands on this device. No server needed.", color = TerminalPalette.Muted, modifier = Modifier.padding(vertical = 12.dp))
         if (busy) {
             CircularProgressIndicator(Modifier.padding(12.dp))

@@ -75,6 +75,12 @@ android {
             if (releaseSigningReady) signingConfig = signingConfigs.getByName("terminalRelease")
         }
     }
+
+    // Bootstrap artifacts are built for each application ID, not fetched from Termux's repository.
+    val runtimeAssets = providers.environmentVariable("TERMINAL_RUNTIME_ASSETS")
+        .orElse(rootProject.file(".tools/runtime-assets").absolutePath).get()
+    sourceSets.getByName("debug").assets.directories.add("$runtimeAssets/debug")
+    sourceSets.getByName("release").assets.directories.add("$runtimeAssets/release")
 }
 
 // An unsigned assembleRelease must fail rather than quietly produce a distributable-looking APK.

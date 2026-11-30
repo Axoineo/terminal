@@ -44,12 +44,15 @@ sealed interface LocalShellState {
 }
 
 /**
- * Real Android system-shell PTY. Commands run with the application's UID and permissions, including
- * access to its private files. HOME/cwd are conveniences, not a second sandbox. No packages, root,
- * downloaded executable code, command parser, automatic command replay, or input recording.
+ * Real local PTY for the system shell or an explicitly prepared app-owned environment. Commands run
+ * with the application's UID and permissions, including access to its private files. HOME/cwd are
+ * conveniences, not a second sandbox. No root, command parser, automatic replay, or input recording.
  * Collect [output] once before [start], then fan out at the caller.
  */
-class LocalShellClient(private val privateHome: File) : Closeable {
+class LocalShellClient(
+    private val privateHome: File,
+    private val environment: ShellEnvironment = ShellEnvironment.Android,
+) : Closeable {
     private val lifetime = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val attempted = AtomicBoolean(false)
     private val stopped = AtomicBoolean(false)
@@ -86,23 +89,23 @@ class LocalShellClient(private val privateHome: File) : Closeable {
                 val processId = IntArray(1)
                 val fd = NativePty.createSubprocess(
                     home.path,
-                    arrayOf("/system/bin/sh", "-i"),
-                    arrayOf(
-                        "HOME=${home.path}",
-                        "TMPDIR=${temporary.path}",
-                        "PATH=/system/bin:/system/xbin",
-                        "TERM=xterm-256color",
-                        "LANG=C.UTF-8",
-                        "ANDROID_ROOT=/system",
-                        "ANDROID_DATA=/data",
+                    environment.arguments.toTypedArray(),
+                    (linkedMapOf(
+                        "HOME" to home.path,
+                        "TMPDIR" to temporary.path,
+                        "PATH" to "/system/bin:/system/xbin",
+                        "TERM" to "xterm-256color",
+                        "LANG" to "C.UTF-8",
+                        "ANDROID_ROOT" to "/system",
+                        "ANDROID_DATA" to "/data",
                         // The system mkshrc can replace PS1 with a full app-private HOME path.
                         // A compact prompt stays readable when the initial 80-column PTY narrows.
-                        "ENV=/dev/null",
-                        "PS1=\$ ",
-                        "PS2=> ",
+                        "ENV" to "/dev/null",
+                        "PS1" to "\$ ",
+                        "PS2" to "> ",
                         // Keep an in-memory shell history; no input/credential history file is written.
-                        "HISTFILE=/dev/null",
-                    ),
+                        "HISTFILE" to "/dev/null",
+                    ) + environment.variables).map { (key, value) -> "$key=$value" }.toTypedArray(),
                     processId,
                     rows,
                     columns,

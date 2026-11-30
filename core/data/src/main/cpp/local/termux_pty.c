@@ -189,7 +189,7 @@ static int create_subprocess(JNIEnv *env, const char *cwd, char *const argv[],
             if (fd != error_pipe[1]) close(fd);
         }
         if (chdir(cwd) != 0) child_failure(error_pipe[1], 5);
-        execve("/system/bin/sh", argv, envp);
+        execve(argv[0], argv, envp);
         child_failure(error_pipe[1], 6);
     }
 
@@ -212,7 +212,7 @@ static int create_subprocess(JNIEnv *env, const char *cwd, char *const argv[],
         errno = startup.error;
         const char *stages[] = { "Local shell startup failed", "Cannot unblock shell signals",
             "Cannot create shell session", "Cannot open PTY slave", "Cannot attach PTY streams",
-            "Cannot enter local shell home", "Cannot execute Android system shell" };
+            "Cannot enter local shell home", "Cannot execute local shell" };
         operation = startup.stage >= 1 && startup.stage <= 6 ? stages[startup.stage] : stages[0];
         goto failed;
     }
@@ -238,6 +238,10 @@ JNIEXPORT jint JNICALL Java_dev_terminalworkspace_core_data_local_NativePty_crea
     }
     char **argv = copy_strings(env, args);
     if (!argv) return -1;
+    if (argv[0][0] != '/') {
+        free_strings(argv);
+        return throw_io(env, "Local shell executable must have an absolute path");
+    }
     char **envp = copy_strings(env, env_vars);
     if (!envp) { free_strings(argv); return -1; }
     const char *cwd_utf8 = (*env)->GetStringUTFChars(env, cwd, NULL);
