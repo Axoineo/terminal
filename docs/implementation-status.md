@@ -22,6 +22,12 @@ Android 9–17 compatibility remains a qualification target. Local builds use on
 worker and a 768 MiB heap; device tests run in CI after local emulators exhausted
 host memory. The tables below describe the published 0.1.2 artifact only.
 
+The new workspace UI/source route at `3932313` passed fresh checks on API 26 and
+API 35 in [run 48124395334](https://github.com/Axoineo/terminal/actions/runs/48124395334).
+The [candidate evidence](security/evidence/2026-12-08-v0.2.0-candidate/README.md)
+includes actual captures and the explicit bundled-runtime skip. It does not
+replace the outstanding expanded-runtime/signed-APK qualification.
+
 | Area | Implemented behavior | Boundary |
 | --- | --- | --- |
 | Product identity | Launcher/header/notices say Terminal; release app ID `io.github.axoineo.terminal` | Separate from earlier prototypes; their history and host pins are not migrated |

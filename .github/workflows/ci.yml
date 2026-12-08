@@ -168,8 +168,10 @@ jobs:
           name: android-device-reports-api${{ matrix.api }}
           retention-days: 30
           path: |
-            app/build/reports/androidTests/
-            core/data/build/reports/androidTests/
+            app/build/reports/
+            core/data/build/reports/
+            app/build/outputs/androidTest-results/
+            core/data/build/outputs/androidTest-results/
             /tmp/emulator.log
             /tmp/ssh-fixture.log
             /tmp/phone-screenshots/

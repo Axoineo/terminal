@@ -11,6 +11,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.util.UUID
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import dev.terminalworkspace.core.model.ExecutionStatus
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,5 +44,25 @@ class WorkspaceInteractionTest {
         compose.activityRule.scenario.recreate()
         compose.onNodeWithTag("project_title").assertIsDisplayed()
         assertEquals(name, ViewModelProvider(compose.activity)[WorkspaceViewModel::class.java].project?.name)
+    }
+
+    @Test fun optedInTaskSavesRealFailureOutputAndCanBeDeleted() {
+        val model = ViewModelProvider(compose.activity)[WorkspaceViewModel::class.java]
+        val name = "Evidence-${UUID.randomUUID().toString().take(8)}"
+        compose.runOnIdle { model.create(name) }
+        compose.waitUntil(15_000) { model.project?.name == name && !model.busy }
+        val marker = "persisted-${UUID.randomUUID()}"
+        compose.runOnIdle { model.run("printf '%s\\n' '$marker'; exit 7", true) }
+        compose.waitUntil(90_000) { model.task.value?.let { !it.running && it.message.startsWith("Exited 7") } == true }
+        val id = model.task.value!!.id
+        compose.waitUntil(15_000) { model.tasks.value.any { it.id == id && it.status == ExecutionStatus.FAILED && it.exitCode == 7 } }
+        compose.runOnIdle { model.output(id) }
+        compose.waitUntil(15_000) { model.savedOutput?.contains(marker) == true && !model.busy }
+        compose.activityRule.scenario.recreate()
+        assertEquals(7, ViewModelProvider(compose.activity)[WorkspaceViewModel::class.java].tasks.value.first { it.id == id }.exitCode)
+        compose.runOnIdle { model.closeOutput(); model.deleteTask(id) }
+        compose.waitUntil(15_000) { model.tasks.value.none { it.id == id } && !model.busy }
+        val app = compose.activity.application as TerminalWorkspaceApplication
+        assertFalse(app.filesDir.resolve("task-output/${id.value}").exists())
     }
 }

@@ -122,7 +122,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           result = Path('/tmp/runtime-test.txt').read_text()
-          if 'OK (2 tests)' not in result or 'FAILURES' in result or 'INSTRUMENTATION_FAILED' in result:
+          if 'OK (3 tests)' not in result or 'FAILURES' in result or 'INSTRUMENTATION_FAILED' in result or 'INSTRUMENTATION_STATUS_CODE: -3' in result:
               raise SystemExit('The real runtime acceptance test did not pass')
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -25,6 +26,31 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class RuntimeExecutionTest {
+    @Test fun bundledRepairAndRollbackPreserveProjectsAndInstalledTools() = runBlocking {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("runtimeFixture") == "true")
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TerminalWorkspaceApplication
+        val container = app.container
+        val environment = container.prepareLocalEnvironment()
+        val prefix = File(requireNotNull(environment.variables["PREFIX"]))
+        val token = UUID.randomUUID().toString()
+        val installed = File(prefix, "share/repair-probe-$token").apply { writeText("installed tool state") }
+        val project = File(container.localHome, "projects/repair-$token/keep.txt").apply { parentFile!!.mkdirs(); writeText("project state") }
+        var restored = false
+        try {
+            assertTrue(container.runtimeAction("repair").contains("Tools are ready"))
+            assertFalse(installed.exists())
+            assertEquals("installed tool state", File(app.filesDir, "usr.previous/share/${installed.name}").readText())
+            assertEquals("project state", project.readText())
+            assertTrue(container.runtimeAction("restore").contains("Tools are ready"))
+            restored = true
+            assertEquals("installed tool state", installed.readText())
+            assertEquals("project state", project.readText())
+        } finally {
+            if (restored) container.runtimeAction("discard")
+            installed.delete(); project.parentFile!!.deleteRecursively()
+        }
+    }
+
     /** Executes private ELF files as the actual target-37 application, never through adb's UID. */
     @Test fun privateShellAndNativeChildExecuteThroughTheLocalPty() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -76,13 +102,16 @@ class RuntimeExecutionTest {
         val reader = launch(Dispatchers.IO) { client.output.collect { synchronized(bytes) { bytes.write(it) } } }
         try {
             client.start()
-            client.send(("pkg update && pkg install -y python && " +
+            client.send(("pkg update && pkg install -y python python-pip git curl openssh nano tmux make && " +
+                "pip --version && git --version && curl --version >/dev/null && ssh -V && " +
+                "nano --version >/dev/null && tmux -V && make --version >/dev/null && " +
                 "python -c \"import json, sqlite3, ssl, subprocess; print('__PYTHON:' + str(2 + 2)); " +
-                "print('__CHILD:' + subprocess.check_output(['uname', '-s'], text=True).strip())\"\r").toByteArray())
-            withTimeout(180_000) {
+                "print('__CHILD:' + subprocess.check_output(['uname', '-s'], text=True).strip())\" && " +
+                "printf '__TOOLS:%s\\n' ready\r").toByteArray())
+            withTimeout(240_000) {
                 while (true) {
                     val text = synchronized(bytes) { bytes.toString(Charsets.UTF_8.name()) }
-                    if (text.contains("\r\n__PYTHON:4\r\n") && text.contains("\r\n__CHILD:Linux\r\n")) break
+                    if (text.contains("\r\n__PYTHON:4\r\n") && text.contains("\r\n__CHILD:Linux\r\n") && text.contains("\r\n__TOOLS:ready\r\n")) break
                     if (client.state.value !is LocalShellState.Running) error("Runtime exited: $text")
                     delay(100)
                 }
