@@ -41,7 +41,7 @@ def main() -> None:
     parser.add_argument("--variant", choices=("debug", "release"), required=True)
     parser.add_argument("--arch", choices=("aarch64", "arm", "x86_64", "i686"), required=True)
     parser.add_argument("--jobs", type=int, default=1, choices=range(1, 3))
-    parser.add_argument("--add", action="append", choices=("curl", "git"), default=[])
+    parser.add_argument("--add", action="append", choices=("curl", "git", "python-pip", "openssh", "nano", "tmux", "make"), default=[])
     args = parser.parse_args()
     application_id = "io.github.axoineo.terminal" + (".debug" if args.variant == "debug" else "")
     work = ROOT / ".tools/runtime-build" / args.variant / args.arch
@@ -90,7 +90,8 @@ def main() -> None:
         "--mount", f"type=bind,source={work / 'home'},target=/home/terminal-builder",
         "--workdir", "/home/builder/termux-packages", PIN["builder_image"],
         "./build-package.sh", "-a", args.arch, "-j", str(args.jobs),
-        "apt", "bash", "coreutils", "termux-exec", "python", *args.add)
+        "apt", "bash", "coreutils", "termux-exec", "python",
+        *["libcurl" if name == "curl" else name for name in args.add])
     staging = work / "prefix"
     # A completed prefix is preserved as a build artifact; choose a fresh directory for a rebuild.
     if staging.exists():
@@ -98,7 +99,7 @@ def main() -> None:
     run(sys.executable, Path(__file__).with_name("prepare_bootstrap.py"),
         "--debs", sources / "output", "--staging", staging,
         "--application-id", application_id, "--arch", args.arch,
-        "--revision", PIN["commit"][:12] + ".1",
+        "--revision", PIN["commit"][:12] + ".2",
         "--output", ROOT / ".tools/runtime-assets" / args.variant / "runtime")
 
 
