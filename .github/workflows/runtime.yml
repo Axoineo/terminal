@@ -127,6 +127,7 @@ jobs:
     timeout-minutes: 25
     env:
       RUNTIME_ANDROID_API: ${{ inputs.android_api || '31' }}
+      RUNTIME_SYSTEM_IMAGE_API: ${{ inputs.android_api == '37' && '37.0' || inputs.android_api || '31' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
@@ -140,11 +141,11 @@ jobs:
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
         with:
           cmdline-tools-version: '15859902'
-          packages: 'platform-tools emulator system-images;android-${{ env.RUNTIME_ANDROID_API }};google_apis;x86_64'
+          packages: 'platform-tools emulator system-images;android-${{ env.RUNTIME_SYSTEM_IMAGE_API }};google_apis;x86_64'
       - name: Test native execution and real APT installation of Python
         run: |
           sudo chmod 666 /dev/kvm
-          echo no | avdmanager create avd --force --name terminal-runtime --package "system-images;android-$RUNTIME_ANDROID_API;google_apis;x86_64"
+          echo no | avdmanager create avd --force --name terminal-runtime --package "system-images;android-$RUNTIME_SYSTEM_IMAGE_API;google_apis;x86_64"
           "$ANDROID_HOME/emulator/emulator" -avd terminal-runtime -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 1536 -cores 2 -no-snapshot > /tmp/runtime-emulator.log 2>&1 &
           adb wait-for-device
           timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 2; done'
