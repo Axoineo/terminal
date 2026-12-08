@@ -37,6 +37,13 @@
 
 ## About
 
+**0.2.0 candidate in preparation:** `runtime-bootstrap` resumes the workspace
+purpose: an app-specific package environment, shared project editing/execution,
+optional task evidence, project backups and runtime recovery. Its native Home,
+Projects, Terminal, Activity and Tools interface follows the owner's Apple-inspired
+design direction. See [candidate scope and qualification](docs/releases/0.2.0-rc.1.md).
+Downloads and verified evidence below still describe the published **0.1.2** APK.
+
 Terminal separates two destinations: **Local shell** runs Android’s
 built-in shell under the app’s permissions; **SSH** connects to a
 server you can access. You can choose optional saved received output for SSH.

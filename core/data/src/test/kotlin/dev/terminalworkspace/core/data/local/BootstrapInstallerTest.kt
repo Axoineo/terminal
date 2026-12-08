@@ -40,6 +40,28 @@ class BootstrapInstallerTest {
         assertEquals("keep", project.readText())
     }
 
+    @Test fun repairRetainsPackagesAndRestoringSwapsTheRuntimeWithoutChangingProjects() {
+        val files = temporary.newFolder(); val installer = installer(files, assets(files))
+        val current = installer.prepare().prefix
+        File(current, "bin/python").writeText("my installed Python")
+        val project = File(files, "local-home/projects/work.txt").apply { parentFile!!.mkdirs(); writeText("my work") }
+        installer.repair { assertTrue(File(it.prefix, "bin/bash").isFile) }
+        assertFalse(File(current, "bin/python").exists())
+        assertTrue(File(files, "usr.previous/bin/python").isFile)
+        installer.restorePrevious { }
+        assertEquals("my installed Python", File(current, "bin/python").readText())
+        assertEquals("my work", project.readText())
+    }
+
+    @Test fun failedRepairHealthCheckRollsBackInstalledPackages() {
+        val files = temporary.newFolder(); val installer = installer(files, assets(files))
+        val current = installer.prepare().prefix
+        File(current, "bin/python").writeText("keep interpreter")
+        expectFailure { installer.repair { throw IOException("native health check failed") } }
+        assertEquals("keep interpreter", File(current, "bin/python").readText())
+        assertFalse(File(files, "usr.previous").exists())
+    }
+
     @Test fun rejectsTraversalAndEscapingSymlinksBeforeActivation() {
         for (extra in listOf(mapOf("../escaped" to "bad"), mapOf(".terminal-symlinks" to "bin/sh\t../../local-home/project.txt\n"))) {
             val files = temporary.newFolder()

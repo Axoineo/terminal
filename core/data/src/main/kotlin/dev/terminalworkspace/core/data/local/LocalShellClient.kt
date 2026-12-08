@@ -52,6 +52,7 @@ sealed interface LocalShellState {
 class LocalShellClient(
     private val privateHome: File,
     private val environment: ShellEnvironment = ShellEnvironment.Android,
+    private val workingDirectory: File = privateHome,
 ) : Closeable {
     private val lifetime = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val attempted = AtomicBoolean(false)
@@ -88,7 +89,7 @@ class LocalShellClient(
                 }
                 val processId = IntArray(1)
                 val fd = NativePty.createSubprocess(
-                    home.path,
+                    workingDirectory.canonicalFile.also { check(it.isDirectory) { "The project folder is unavailable" } }.path,
                     environment.arguments.toTypedArray(),
                     (linkedMapOf(
                         "HOME" to home.path,

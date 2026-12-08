@@ -9,15 +9,18 @@ also passed on API 26 and API 35.
 
 ## Current behavior
 
-Development work on 30 November adds an optional app-owned command bootstrap,
-configurable PTY executable, package-build tooling and a separate
-[runtime CI workflow](../.github/workflows/runtime.yml). Installer and packaging
-unit tests pass, and the development APK compiles with lint passing. The package
-bootstrap itself and the Android execution/Python acceptance tests have not yet
-passed. Local emulator attempts were killed by host memory exhaustion; local
-builds now use one worker and a 768 MiB heap. Android 9–17 runtime compatibility
-remains an acceptance target. The verified release behavior below still describes
-the published 0.1.2 artifact.
+The **0.2.0-rc.1 candidate** is in preparation on `runtime-bootstrap`: shared editor
+and execution files, opted-in task evidence, recovery, explicit project backups
+and a new native workspace interface. See the [candidate record](releases/0.2.0-rc.1.md).
+
+The initial app-specific bootstrap and real Android 12 APT/Python execution route
+passed [run 46372199402](https://github.com/Axoineo/terminal/actions/runs/46372199402)
+at source `7d79daa`. Its seven-day artifacts expired; that result does not verify
+the expanded catalog or new UI. Fresh debug/release package builds are in
+[run 48118796469](https://github.com/Axoineo/terminal/actions/runs/48118796469).
+Android 9–17 compatibility remains a qualification target. Local builds use one
+worker and a 768 MiB heap; device tests run in CI after local emulators exhausted
+host memory. The tables below describe the published 0.1.2 artifact only.
 
 | Area | Implemented behavior | Boundary |
 | --- | --- | --- |

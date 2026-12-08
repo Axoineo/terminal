@@ -320,8 +320,10 @@ class SshConsoleViewModel(
     }
 
     /** Prepare a bundled command environment when present, then start a PTY under this app UID. */
-    fun startLocal() {
+    private var localWorkingDirectory = localHome
+    fun startLocal(workingDirectory: java.io.File = localWorkingDirectory) {
         if (busy || destination != ConsoleDestination.LOCAL) return
+        localWorkingDirectory = workingDirectory
         val generation = ++lifecycleGeneration
         connectionAttemptId++
         val previousConnectionJob = connectionJob
@@ -340,7 +342,7 @@ class SshConsoleViewModel(
                 currentCoroutineContext().ensureActive()
                 if (lifecycleGeneration != generation) return@launch
                 hasCommandEnvironment = environment.variables.containsKey("PREFIX")
-                val localClient = LocalShellClient(localHome, environment)
+                val localClient = LocalShellClient(localHome, environment, workingDirectory)
                 val attempt = Attempt(UUID.randomUUID().toString(), generation, LocalSession(localClient), null)
                 owned = attempt
                 active.set(attempt)
@@ -368,7 +370,7 @@ class SshConsoleViewModel(
                             LocalShellState.Running -> {
                                 attempt.everConnected = true
                                 connected = true
-                                message = environment.displayName
+                                message = environment.displayName + if (workingDirectory != localHome) " · ${workingDirectory.name}" else ""
                                 sizes.trySend(latestSize.get())
                             }
                             is LocalShellState.Exited -> {

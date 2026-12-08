@@ -63,11 +63,11 @@ def aapt2_path(explicit):
     raise CheckFailure("aapt2 is required; pass --aapt2 or configure ANDROID_HOME with Build Tools 36.0.0.")
 
 
-def inspect_apk(path, aapt2):
+def inspect_apk(path, aapt2, version_name, version_code):
     badging = execute([aapt2, "dump", "badging", str(path)], "Read release APK metadata")
     package = re.search(r"^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging, re.M)
-    if not package or package.groups() != (PACKAGE, "3", "0.1.2"):
-        raise CheckFailure("Expected release package io.github.axoineo.terminal, version 0.1.2/code 3.")
+    if not package or package.groups() != (PACKAGE, str(version_code), version_name):
+        raise CheckFailure(f"Expected release package {PACKAGE}, version {version_name}/code {version_code}.")
     if not re.search(r"^application-label:'Terminal'$", badging, re.M):
         raise CheckFailure("The compiled application label must be Terminal.")
     if re.search(r"^application-debuggable\b", badging, re.M):
@@ -123,7 +123,7 @@ def check(args):
     legacy = args.legacy_apk.resolve(strict=True)
     if fingerprint(legacy) != LEGACY_SHA256:
         raise CheckFailure("The legacy fixture must be the unchanged published v0.1.1-dev APK (SHA-256 640b65b3…1087bd).")
-    inspect_apk(apk, aapt2_path(args.aapt2))
+    inspect_apk(apk, aapt2_path(args.aapt2), args.version_name, args.version_code)
     emulator = Emulator(args.serial)
     report = {
         "schema_version": 1,
@@ -135,8 +135,8 @@ def check(args):
         "legacy_apk_sha256": LEGACY_SHA256,
         "package": PACKAGE,
         "label": "Terminal",
-        "version_name": "0.1.2",
-        "version_code": 3,
+        "version_name": args.version_name,
+        "version_code": args.version_code,
     }
     emulator.install(legacy, replace=True)
     legacy_time, _ = emulator.first_install_time(LEGACY_PACKAGE)
@@ -147,8 +147,8 @@ def check(args):
     first_time, dump = emulator.first_install_time(PACKAGE)
     if re.search(r"\b(DEBUGGABLE|TEST_ONLY)\b", dump):
         raise CheckFailure("Installed release unexpectedly has DEBUGGABLE or TEST_ONLY flags.")
-    if not re.search(r"\bversionCode=3\b", dump) or not re.search(r"\bversionName=0\.1\.2\s*$", dump, re.M):
-        raise CheckFailure("Installed release version does not match 0.1.2/code 3.")
+    if not re.search(r"\bversionCode=" + str(args.version_code) + r"\b", dump) or not re.search(r"\bversionName=" + re.escape(args.version_name) + r"\s*$", dump, re.M):
+        raise CheckFailure("Installed release version does not match the expected candidate.")
     emulator.require_disposable_emulator()
     launch = emulator.adb("shell", "am", "start", "-W", "-n", PACKAGE + "/" + ACTIVITY)
     if not re.search(r"^Status:\s*ok\s*$", launch, re.M) or re.search(r"^Error", launch, re.M):
@@ -178,6 +178,8 @@ def check(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apk", required=True, type=Path)
+    parser.add_argument("--version-name", required=True)
+    parser.add_argument("--version-code", required=True, type=int)
     parser.add_argument("--legacy-apk", required=True, type=Path)
     parser.add_argument("--serial", help="Exact disposable emulator adb serial")
     parser.add_argument("--aapt2", help="Path to Android SDK aapt2 (defaults to PATH or SDK Build Tools 36.0.0)")

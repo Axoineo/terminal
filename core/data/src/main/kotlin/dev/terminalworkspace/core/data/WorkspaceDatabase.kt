@@ -67,6 +67,12 @@ interface WorkspaceDao {
 
 @Dao
 interface TaskDao {
+    @Query("DELETE FROM tasks WHERE id = :id AND status != 'RUNNING'")
+    suspend fun delete(id: String)
+
+    @Query("SELECT id FROM tasks ORDER BY updatedAtMillis DESC, id LIMIT -1 OFFSET 100")
+    suspend fun expiredIds(): List<String>
+
     @Query("SELECT * FROM tasks ORDER BY updatedAtMillis DESC, id LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<TaskEntity>>
 

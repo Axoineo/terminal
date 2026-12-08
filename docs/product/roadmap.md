@@ -1,5 +1,12 @@
 # Terminal: implementation roadmap
 
+**8 December 2026 scope update:** the owner requested the original workspace purpose
+alongside a Termux-like command environment and a polished native interface.
+The [0.2.0 candidate](../releases/0.2.0-rc.1.md) includes local projects, editing,
+explicit task execution/journaling, project backup/restore and runtime rollback.
+The older narrow-v1 ordering below is historical; its deferrals do not override
+this direction. Implementation and device qualification remain separate gates.
+
 Revised **26 November 2026**: prioritize a small Android SSH terminal built from existing terminal/SSH libraries. The broader workspace/editor/sync proposal is subsequent work, not a prerequisite for v1. The [delivery estimate](delivery-estimate.md) targets **3–7 focused development days** for fast v1, conditional on dependency fit, security checks and a real-device route; it separates the **6–10 week hardening horizon**.
 
 This is a scope/order decision, not a passing gate or delivery guarantee. See [implementation status](../implementation-status.md) for actual implemented and tested behavior. The foundation contains Android/Compose modules, domain policies and Room records. Experimental workspace work does not imply a working terminal, complete editor/sync product or validated device behavior.

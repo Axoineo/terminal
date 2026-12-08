@@ -219,7 +219,7 @@ Each `SshClient` or `LocalShellClient` owns one attempt. Collect its bounded out
 
 The app shares one retained terminal owner while switching destinations, stops the previous transport before attaching a new session identity, and never forwards queued input to a different attempt. Local sessions do not create SSH history records.
 
-The application-scoped Room repositories reconcile previously live records when reopened. Received-output capture is opt-in and bounded; it must not become a keystroke/password recorder. Current task/workspace policies remain foundations for later work, not evidence of an implemented editor or synchronization feature.
+The application-scoped Room repositories reconcile previously live records when reopened. Received-output capture is opt-in and bounded; it must not become a keystroke/password recorder. The 0.2.0 candidate connects the local editor and task runner to a shared project root. SAF import copies files rather than implementing provider synchronization. See the [candidate record](releases/0.2.0-rc.1.md) for qualification and runtime-asset preparation before a signed release build.
 
 The current Room schema is version 2, with an explicit v1→v2 migration. Commit generated schema JSON in `core/data/schemas/`. For a schema change, add a migration and exercise it with nonempty existing data through connected tests; never replace that work with destructive fallback. Preserve old schema files and evidence needed to verify the upgrade.
 

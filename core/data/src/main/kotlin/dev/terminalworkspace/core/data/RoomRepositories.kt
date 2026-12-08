@@ -41,6 +41,13 @@ class RoomJournalRepository(
         database.taskDao().insert(task.toEntity())
     }
 
+    suspend fun delete(id: TaskId) {
+        initializeOnce()
+        database.taskDao().delete(id.value)
+    }
+
+    suspend fun expiredIds(): List<String> { initializeOnce(); return database.taskDao().expiredIds() }
+
     override suspend fun applyEvent(id: TaskId, event: TaskEvent, nowMillis: Long) {
         initializeOnce()
         database.withTransaction {
