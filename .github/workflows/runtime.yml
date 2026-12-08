@@ -8,6 +8,16 @@ on:
       - .github/workflows/runtime.yml
   workflow_dispatch:
     inputs:
+      architecture:
+        description: Build all supported architectures or retry one
+        type: choice
+        default: all
+        options: [all, aarch64, x86_64]
+      variant:
+        description: Build both application identities or retry one
+        type: choice
+        default: all
+        options: [all, debug, release]
       android_api:
         description: Android API for the runtime device test (31 is Android 12)
         type: choice
@@ -18,7 +28,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: runtime-${{ github.ref }}
+  group: runtime-${{ github.ref }}-${{ inputs.architecture || 'all' }}-${{ inputs.variant || 'all' }}
   cancel-in-progress: false
 
 jobs:
@@ -28,13 +38,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch: [aarch64, x86_64]
-        variant: [debug, release]
+        arch: ${{ fromJSON(inputs.architecture == 'aarch64' && '["aarch64"]' || inputs.architecture == 'x86_64' && '["x86_64"]' || '["aarch64","x86_64"]') }}
+        variant: ${{ fromJSON(inputs.variant == 'debug' && '["debug"]' || inputs.variant == 'release' && '["release"]' || '["debug","release"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
+      - name: Prepare pinned sources and the exact native cache identity
+        id: native-cache
+        run: python3 scripts/runtime/build_bootstrap.py --variant ${{ matrix.variant }} --arch ${{ matrix.arch }} --prepare-only
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          key: ${{ steps.native-cache.outputs.cache_key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.native-cache.outputs.cache_key }}-
+          path: |
+            .tools/runtime-build/${{ matrix.variant }}/${{ matrix.arch }}/cache
+            .tools/runtime-build/${{ matrix.variant }}/${{ matrix.arch }}/data
+            .tools/runtime-build/${{ matrix.variant }}/${{ matrix.arch }}/home
+            .tools/runtime-build/${{ matrix.variant }}/${{ matrix.arch }}/sources/output
       - name: Prepare the native builder filesystem
         run: |
           if [ ! -c /dev/fuse ]; then sudo modprobe fuse; fi
@@ -43,7 +65,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends apparmor
           fi
       - name: Build app-specific packages within a 2 GiB memory limit
-        run: python3 scripts/runtime/build_bootstrap.py --variant ${{ matrix.variant }} --arch ${{ matrix.arch }} --jobs 1 --add python-pip --add git --add curl --add openssh --add nano --add tmux --add make
+        run: python3 scripts/runtime/build_bootstrap.py --variant ${{ matrix.variant }} --arch ${{ matrix.arch }} --jobs 2 --add python-pip --add git --add curl --add openssh --add nano --add tmux --add make
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: runtime-${{ matrix.variant }}-${{ matrix.arch }}
@@ -51,9 +73,20 @@ jobs:
           if-no-files-found: error
           include-hidden-files: true
           path: .tools/runtime-assets/${{ matrix.variant }}/runtime/
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: ${{ always() && steps.native-cache.outputs.cache_key != '' }}
+        continue-on-error: true
+        with:
+          key: ${{ steps.native-cache.outputs.cache_key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .tools/runtime-build/${{ matrix.variant }}/${{ matrix.arch }}/cache
+            .tools/runtime-build/${{ matrix.variant }}/${{ matrix.arch }}/data
+            .tools/runtime-build/${{ matrix.variant }}/${{ matrix.arch }}/home
+            .tools/runtime-build/${{ matrix.variant }}/${{ matrix.arch }}/sources/output
 
   apk:
     needs: packages
+    if: ${{ (inputs.architecture || 'all') == 'all' && (inputs.variant || 'all') != 'release' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

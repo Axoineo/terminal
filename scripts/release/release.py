@@ -137,7 +137,11 @@ def build(properties: Path, destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     target = destination / f"terminal-{match[1]}.apk"
     shutil.copy2(source, target)
-    digest = hashlib.sha256(target.read_bytes()).hexdigest()
+    fingerprint = hashlib.sha256()
+    with target.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            fingerprint.update(block)
+    digest = fingerprint.hexdigest()
     (destination / "SHA256SUMS").write_text(f"{digest}  {target.name}\n")
     (destination / "apksigner-verification.txt").write_text(verified.stdout + verified.stderr)
     print(f"Verified signed APK: {target}")

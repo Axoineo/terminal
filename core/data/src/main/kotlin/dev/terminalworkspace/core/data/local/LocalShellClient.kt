@@ -93,6 +93,7 @@ class LocalShellClient(
                     environment.arguments.toTypedArray(),
                     (linkedMapOf(
                         "HOME" to home.path,
+                        "TERMUX__HOME" to home.path,
                         "TMPDIR" to temporary.path,
                         "PATH" to "/system/bin:/system/xbin",
                         "TERM" to "xterm-256color",

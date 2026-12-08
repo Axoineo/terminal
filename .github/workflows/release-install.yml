@@ -11,6 +11,10 @@ on:
         description: 'Expected SHA-256 of the privately signed release APK'
         required: true
         type: string
+      test_apk_sha256:
+        description: 'SHA-256 of the privately signed, draft-only release instrumentation APK'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -42,13 +46,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_ID: ${{ inputs.release_id }}
           EXPECTED_APK_SHA256: ${{ inputs.apk_sha256 }}
+          EXPECTED_TEST_APK_SHA256: ${{ inputs.test_apk_sha256 }}
         run: |
           python3 - <<'PY'
           import hashlib, json, os, pathlib, re, subprocess, urllib.request
           release_id = os.environ['RELEASE_ID']
           expected = os.environ['EXPECTED_APK_SHA256']
+          expected_test = os.environ['EXPECTED_TEST_APK_SHA256']
           assert re.fullmatch(r'[0-9]+', release_id), 'Invalid release ID'
           assert re.fullmatch(r'[0-9a-f]{64}', expected), 'Invalid SHA-256'
+          assert re.fullmatch(r'[0-9a-f]{64}', expected_test), 'Invalid test SHA-256'
           repository = os.environ['GITHUB_REPOSITORY']
           release = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repository}/releases/{release_id}']))
           assert release['tag_name'] == 'v0.2.0-rc.1' and release['prerelease'], 'Unexpected release'
@@ -63,6 +70,12 @@ jobs:
               subprocess.run(['gh', 'api', f'repos/{repository}/releases/assets/{asset["id"]}',
                               '-H', 'Accept: application/octet-stream'], stdout=destination, check=True)
           assert hashlib.sha256(apk.read_bytes()).hexdigest() == expected, 'Release APK hash mismatch'
+          tests = [asset for asset in release['assets'] if asset['name'] == 'terminal-0.2.0-rc.1-androidTest.apk']
+          assert len(tests) == 1 and tests[0]['digest'] == 'sha256:' + expected_test, 'Unexpected test APK'
+          with (output / 'terminal-0.2.0-rc.1-androidTest.apk').open('wb') as destination:
+              subprocess.run(['gh', 'api', f'repos/{repository}/releases/assets/{tests[0]["id"]}',
+                              '-H', 'Accept: application/octet-stream'], stdout=destination, check=True)
+          assert hashlib.sha256((output / 'terminal-0.2.0-rc.1-androidTest.apk').read_bytes()).hexdigest() == expected_test
           legacy = output / 'legacy-preview.apk'
           request = urllib.request.Request(
               'https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/terminal-workspace-0.1.1-dev.apk',
@@ -87,7 +100,24 @@ jobs:
             --legacy-apk /tmp/release-candidate/legacy-preview.apk \
             --aapt2 "$ANDROID_HOME/build-tools/36.0.0/aapt2" \
             --output /tmp/release-candidate/install-report.json
-      - name: Capture the installed release app
+      - name: Test packages and repair under the exact signed release UID
+        run: |
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs /tmp/release-candidate/terminal-0.2.0-rc.1-androidTest.apk > /tmp/release-test-signer.txt
+          python3 - <<'PY'
+          import pathlib, re
+          text = pathlib.Path('/tmp/release-test-signer.txt').read_text()
+          expected = pathlib.Path('docs/security/release-certificate.sha256').read_text().strip()
+          assert re.findall(r'Signer #\d+ certificate SHA-256 digest: ([0-9a-f]{64})', text) == [expected]
+          PY
+          # Only the test-only instrumentation APK uses -t; the distributed APK passed normal install above.
+          adb install -r -t /tmp/release-candidate/terminal-0.2.0-rc.1-androidTest.apk
+          adb shell am instrument -w -r -e class dev.terminalworkspace.RuntimeExecutionTest -e runtimeFixture true io.github.axoineo.terminal.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/release-runtime-test.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          result = Path('/tmp/release-runtime-test.txt').read_text()
+          assert 'OK (3 tests)' in result and 'FAILURES' not in result and 'INSTRUMENTATION_FAILED' not in result and 'INSTRUMENTATION_STATUS_CODE: -3' not in result
+          PY
+      - name: Capture the package-enabled installed release app
         run: python3 scripts/testing/capture_phone_screens.py --apk /tmp/release-candidate/terminal-0.2.0-rc.1.apk --package io.github.axoineo.terminal --output /tmp/release-screenshots
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
@@ -98,3 +128,5 @@ jobs:
             /tmp/release-candidate/install-report.json
             /tmp/release-screenshots/
             /tmp/install-emulator.log
+            /tmp/release-runtime-test.txt
+            /tmp/release-test-signer.txt

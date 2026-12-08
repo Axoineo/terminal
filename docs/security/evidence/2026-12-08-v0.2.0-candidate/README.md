@@ -31,3 +31,13 @@ repair/rollback and the full advertised tool catalog. Their source compilation
 and their device execution must be recorded separately. The expanded native
 build and API 28–37 runtime qualification remain pending in the
 [candidate record](../../../releases/0.2.0-rc.1.md).
+
+The follow-up source `b9b9905` passed
+[run 48127800213](https://github.com/Axoineo/terminal/actions/runs/48127800213)
+on API 26 and API 35. Its saved-task case confirms actual exit 7, persisted
+output, retained activity after rotation, and deletion of the record/output file.
+Preserved API 35 [app XML](followup-api35/app-tests.xml) reports 11 cases,
+zero failures/errors and two explicit bundled-runtime skips;
+[data XML](followup-api35/data-tests.xml) reports nine cases with no skips/failures.
+Thus 18 cases passed and two were skipped on that route. The skipped catalog and
+repair tests still require the real bundled environment and are not called passes.

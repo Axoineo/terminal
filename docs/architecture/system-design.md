@@ -8,6 +8,11 @@ the editor, task shell and project terminal use that same directory. HOME remain
 `files/local-home`, independent of runtime packages in `files/usr`. Per-file drafts,
 previous versions, task output and SSH pins are outside project exports.
 
+When absent, `files/home` becomes a compatibility link to `files/local-home` for
+native tools that compile in a user-home path. Existing alternate home directories
+are preserved rather than merged or overwritten. Runtime repair leaves both paths
+outside the replaceable tool prefix.
+
 Editor saves check the opened digest, stage/sync a replacement and retain previous
 text. Shell writers do not take the editor lock: this is a conflict check and
 recovery copy, not filesystem compare-and-swap. Drafts persist after a 400 ms debounce;

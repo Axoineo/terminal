@@ -60,6 +60,10 @@ val validateReleaseRuntime = tasks.register("validateReleaseRuntime") {
 
 android {
     namespace = "dev.terminalworkspace"
+    // Build a separately signed test APK for exact release-UID runtime checks when requested.
+    testBuildType = providers.gradleProperty("terminalTestBuildType").orElse("debug").get().also {
+        require(it == "debug" || it == "release") { "terminalTestBuildType must be debug or release" }
+    }
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }

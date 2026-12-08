@@ -4,15 +4,20 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import time
+import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
 PIN = json.loads(Path(__file__).with_name("upstream.json").read_text())
+DIALOG_SOURCE = "https://invisible-island.net/archives/dialog/dialog-1.3-20260721.tgz"
+DIALOG_SHA256 = "62bdf59057d4f760a1cc2217827f07887b4a3eebf694c25eacd4803d2171cdc6"
 
 
 def run(*arguments: str | Path, **kwargs: object) -> None:
@@ -34,6 +39,57 @@ def configure_sources(sources: Path, application_id: str) -> None:
     python_recipe.write_text(content.replace("_ssl _tkinter zlib", "_ssl zlib"))
     tkinter = sources / "packages/python/python-tkinter.subpackage.sh"
     tkinter.write_text(subprocess.check_output(["git", "-C", str(sources), "show", "HEAD:packages/python/python-tkinter.subpackage.sh"], text=True))
+    # The mirror timed out in CI. The official host serves the identical pinned archive.
+    dialog = sources / "packages/dialog/build.sh"
+    content = subprocess.check_output(["git", "-C", str(sources), "show", "HEAD:packages/dialog/build.sh"], text=True)
+    if DIALOG_SHA256 not in content or 'TERMUX_PKG_VERSION="1.3-20260721"' not in content:
+        raise SystemExit("Review the dialog source pin before changing its download host")
+    dialog.write_text(content.replace("https://invisible-mirror.net/archives/dialog/", "https://invisible-island.net/archives/dialog/"))
+
+
+def fetch_verified(url: str, digest: str, destination: Path, maximum: int = 8 * 1024 * 1024) -> None:
+    if destination.is_file() and destination.stat().st_size <= maximum:
+        with destination.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() == digest:
+                return
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    pending = destination.with_suffix(destination.suffix + ".pending")
+    fingerprint = hashlib.sha256()
+    deadline = time.monotonic() + 60
+    try:
+        with urllib.request.urlopen(url, timeout=15) as response, pending.open("wb") as output:
+            total = 0
+            while True:
+                data = response.read(64 * 1024)
+                if not data:
+                    break
+                total += len(data)
+                if total > maximum or time.monotonic() > deadline:
+                    raise RuntimeError("Pinned source download exceeded its size/time limit")
+                fingerprint.update(data)
+                output.write(data)
+        if fingerprint.hexdigest() != digest:
+            raise RuntimeError("Pinned source download failed SHA-256 verification")
+        pending.replace(destination)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+def cache_identity(sources: Path, application_id: str, arch: str) -> str:
+    import re
+    # Download-host relocation cannot change a checksum-pinned source. Native flags,
+    # source digests, app prefix, architecture, recipe pin and builder image MUST match.
+    def normalized(text: str) -> str:
+        return re.sub(r"https?://[^\s'\"<>]+", "<source-url>", text)
+    changes = subprocess.check_output(["git", "-C", str(sources), "diff", "--name-only", "HEAD"], text=True).splitlines()
+    overrides = {}
+    for name in sorted(changes):
+        before = normalized(subprocess.check_output(["git", "-C", str(sources), "show", f"HEAD:{name}"], text=True))
+        after = normalized((sources / name).read_text())
+        if before != after:
+            overrides[name] = hashlib.sha256(after.encode()).hexdigest()
+    identity = {"format": 1, "pin": PIN, "applicationId": application_id, "arch": arch, "overrides": overrides}
+    return "terminal-native-v1-" + hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
 
 
 def main() -> None:
@@ -41,15 +97,17 @@ def main() -> None:
     parser.add_argument("--variant", choices=("debug", "release"), required=True)
     parser.add_argument("--arch", choices=("aarch64", "arm", "x86_64", "i686"), required=True)
     parser.add_argument("--jobs", type=int, default=1, choices=range(1, 3))
+    parser.add_argument("--prepare-only", action="store_true", help="Prepare pinned sources and emit a safe CI cache identity without building")
+    parser.add_argument("--prefetch-only", action="store_true", help="Verify the problematic source download before any native compilation")
     parser.add_argument("--add", action="append", choices=("curl", "git", "python-pip", "openssh", "nano", "tmux", "make"), default=[])
     args = parser.parse_args()
     application_id = "io.github.axoineo.terminal" + (".debug" if args.variant == "debug" else "")
     work = ROOT / ".tools/runtime-build" / args.variant / args.arch
     sources = work / "sources"
     work.mkdir(parents=True, exist_ok=True)
-    if not sources.exists():
+    if not (sources / ".git").exists():
         cached = ROOT / ".tools/termux-packages"
-        if (cached / ".git").exists() and subprocess.run(
+        if not (sources.exists() and any(sources.iterdir())) and (cached / ".git").exists() and subprocess.run(
             ["git", "-C", str(cached), "cat-file", "-e", PIN["commit"] + "^{commit}"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         ).returncode == 0:
@@ -64,6 +122,17 @@ def main() -> None:
     configure_sources(sources, application_id)
     for directory in ("cache", "data", "home"):
         (work / directory).mkdir(exist_ok=True)
+    key = cache_identity(sources, application_id, args.arch)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            output.write(f"cache_key={key}\n")
+    if args.prepare_only:
+        print(f"Prepared pinned sources: {key}")
+        return
+    fetch_verified(DIALOG_SOURCE, DIALOG_SHA256, work / "cache/dialog/cache/dialog-1.3-20260721.tgz")
+    if args.prefetch_only:
+        print("Pinned dialog source verified; native compilation was not started")
+        return
     if not Path("/dev/fuse").exists():
         raise SystemExit("The native builder needs /dev/fuse. Use the isolated runtime CI workflow.")
     container_name = f"terminal-runtime-{args.variant}-{args.arch}"

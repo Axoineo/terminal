@@ -94,9 +94,11 @@ class RuntimeExecutionTest {
         assumeTrue(InstrumentationRegistry.getArguments().getString("runtimeFixture") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         assertTrue("runtimeFixture requires bundled assets", context.assets.list("runtime")?.contains("bootstrap.properties") == true)
-        val environment = AppContainer(context.applicationContext as android.app.Application).prepareLocalEnvironment()
+        val container = (context.applicationContext as TerminalWorkspaceApplication).container
+        val environment = container.prepareLocalEnvironment()
         assertEquals("Local command environment", environment.displayName)
-        val home = File(context.filesDir, "runtime-python-test").apply { mkdirs() }
+        val home = container.localHome.apply { mkdirs() }
+        assertEquals(home.canonicalFile, File(context.filesDir, "home").canonicalFile)
         val client = LocalShellClient(home, environment)
         val bytes = ByteArrayOutputStream()
         val reader = launch(Dispatchers.IO) { client.output.collect { synchronized(bytes) { bytes.write(it) } } }

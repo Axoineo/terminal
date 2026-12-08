@@ -62,6 +62,25 @@ class BootstrapInstallerTest {
         assertFalse(File(files, "usr.previous").exists())
     }
 
+    @Test fun compiledToolHomeResolvesToExistingUserHomeAndSurvivesRepair() {
+        val files = temporary.newFolder()
+        val userFile = File(files, "local-home/.ssh/keep").apply { parentFile!!.mkdirs(); writeText("user state") }
+        val installer = installer(files, assets(files))
+        installer.prepare()
+        assertTrue(Files.isSymbolicLink(File(files, "home").toPath()))
+        assertEquals(File(files, "local-home").canonicalFile, File(files, "home").canonicalFile)
+        installer.repair { }
+        assertEquals("user state", userFile.readText())
+    }
+
+    @Test fun anExistingAlternateToolHomeIsPreserved() {
+        val files = temporary.newFolder()
+        val existing = File(files, "home/keep").apply { parentFile!!.mkdirs(); writeText("existing home") }
+        installer(files, assets(files)).prepare()
+        assertFalse(Files.isSymbolicLink(File(files, "home").toPath()))
+        assertEquals("existing home", existing.readText())
+    }
+
     @Test fun rejectsTraversalAndEscapingSymlinksBeforeActivation() {
         for (extra in listOf(mapOf("../escaped" to "bad"), mapOf(".terminal-symlinks" to "bin/sh\t../../local-home/project.txt\n"))) {
             val files = temporary.newFolder()

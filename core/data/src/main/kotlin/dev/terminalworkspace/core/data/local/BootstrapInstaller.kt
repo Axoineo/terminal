@@ -82,6 +82,14 @@ class BootstrapInstaller(
         if (!digest.matches(Regex("[a-f0-9]{64}"))) throw IOException("Invalid bootstrap digest")
         val revision = manifest.getProperty("revision")?.takeIf { it.matches(Regex("[A-Za-z0-9._+-]{1,128}")) }
             ?: throw IOException("Invalid bootstrap revision")
+        // Some native tools (including termux-auth/OpenSSH) compile in files/home.
+        // Keep that path compatible with our existing HOME without moving user files.
+        val toolHome = File(filesDirectory, "home")
+        if (!Files.exists(toolHome.toPath(), NOFOLLOW_LINKS)) {
+            val localHome = File(filesDirectory, "local-home")
+            if (!localHome.isDirectory && !localHome.mkdirs()) throw IOException("Cannot prepare the local home directory")
+            Files.createSymbolicLink(toolHome.toPath(), java.nio.file.Paths.get("local-home"))
+        }
         val marker = File(prefix, MARKER)
         if (prefix.exists() && !replace) {
             if (!marker.isFile) throw IOException("An existing command directory needs repair; its files were preserved")
