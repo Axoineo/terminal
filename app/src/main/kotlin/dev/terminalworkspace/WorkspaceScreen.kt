@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
@@ -40,6 +41,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.Lifecycle
 import androidx.core.view.WindowCompat
 import dev.terminalworkspace.core.model.BackendKind
 import dev.terminalworkspace.core.model.ExecutionStatus
@@ -62,6 +65,12 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
     val tasks by model.tasks.collectAsStateWithLifecycle()
     val task by model.task.collectAsStateWithLifecycle()
     val savedSessions by console.savedSessions.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    fun hasLocalNetworkPermission() = android.os.Build.VERSION.SDK_INT < 37 || context.checkSelfPermission(
+        android.Manifest.permission.ACCESS_LOCAL_NETWORK) == android.content.pm.PackageManager.PERMISSION_GRANTED
+    var localNetworkGranted by remember { mutableStateOf(hasLocalNetworkPermission()) }
+    val localNetworkPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { localNetworkGranted = it }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { localNetworkGranted = hasLocalNetworkPermission() }
     val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { it?.let(model::importTree) }
     val restore = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(model::restore) }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { it?.let(model::export) }
@@ -88,7 +97,7 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
             console.startLocal(directory); startShell = null; tab = WorkspaceTab.TERMINAL
         }
     }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background,
+    Scaffold(containerColor = if (tab == WorkspaceTab.TERMINAL) dev.terminalworkspace.theme.TerminalPalette.Background else MaterialTheme.colorScheme.background,
         bottomBar = {
             if (!imeVisible) Surface(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
                 shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 2.dp, shadowElevation = 3.dp) {
@@ -196,6 +205,17 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
                         Text("Install included packages offline with pkg. Try pkg list-all, then pkg install python git curl.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                         SelectionContainer { Text(model.runtimeReport, fontFamily = FontFamily.Monospace, fontSize = 13.sp) }
                         Button(onClick = { model.runtime("check") }, enabled = !model.busy, modifier = Modifier.fillMaxWidth()) { Text("Check tools") }
+                    } }
+                    if (android.os.Build.VERSION.SDK_INT >= 37) item { WorkspaceCard {
+                        Text("Local network", style = MaterialTheme.typography.titleLarge)
+                        Text("Allow your command tools and SSH to reach devices on your Wi-Fi or VPN.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(if (localNetworkGranted) "Local network access is allowed" else "Local network access is off")
+                        if (!localNetworkGranted) Button(onClick = { localNetworkPermission.launch(android.Manifest.permission.ACCESS_LOCAL_NETWORK) },
+                            modifier = Modifier.fillMaxWidth()) { Text("Allow local network access") }
+                        TextButton(onClick = {
+                            context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.fromParts("package", context.packageName, null)))
+                        }) { Text("App permission settings") }
                     } }
                     item { WorkspaceCard {
                         Text("Repair without losing projects", style = MaterialTheme.typography.titleLarge)
