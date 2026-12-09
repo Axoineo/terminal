@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Axoineo/terminal/releases/tag/v0.2.0">0.2.0 public preview</a> ·
-  <a href="docs/releases/0.2.0.md">Release record</a> ·
+  <a href="https://github.com/Axoineo/terminal/releases/tag/v0.2.1-design.1">0.2.1 design preview</a> ·
+  <a href="docs/releases/0.2.1-design.1.md">Release record</a> ·
   <a href="SECURITY.md">Security</a> ·
   <a href="docs/development.md">Build</a>
 </p>
@@ -21,8 +21,8 @@
 
 | Device | APK |
 | --- | --- |
-| Most current Android phones and tablets, ARM64 | [Download ARM64 APK](https://github.com/Axoineo/terminal/releases/download/v0.2.0/terminal-0.2.0-arm64-v8a.apk) |
-| Intel/AMD Android devices and x86_64 emulators | [Download x86_64 APK](https://github.com/Axoineo/terminal/releases/download/v0.2.0/terminal-0.2.0-x86_64.apk) |
+| Most current Android phones and tablets, ARM64 | [Download 0.2.1-design.1 ARM64 APK](https://github.com/Axoineo/terminal/releases/download/v0.2.1-design.1/terminal-0.2.1-design.1-arm64-v8a.apk) |
+| Intel/AMD Android devices and x86_64 emulators, previous 0.2.0 interface | [Download 0.2.0 x86_64 APK](https://github.com/Axoineo/terminal/releases/download/v0.2.0/terminal-0.2.0-x86_64.apk) |
 
 The installers are about **38.4 MB each**. Bash, basic commands and APT work
 offline. Python/pip, Git, curl, OpenSSH, nano, tmux and make download when you
@@ -30,23 +30,26 @@ request them. Downloaded tools use additional device storage.
 
 This preview targets **Android 9–17 on ARM64 or x86_64**. There is no 32-bit APK.
 Physical phone/OEM testing is still limited; emulator results are recorded in the
-[release record](docs/releases/0.2.0.md). The APK minimum is API 26, but Android 8
+[release record](docs/releases/0.2.1-design.1.md). The new design is distributed for
+ARM64 and source-tested on Android 12/17 emulators; the unchanged 0.2.0 runtime
+baseline passed the Android 9–17 matrix. The APK minimum is API 26, but Android 8
 is outside this preview's command-runtime test matrix.
 
-Download from the [GitHub release](https://github.com/Axoineo/terminal/releases/tag/v0.2.0).
+Download from the [GitHub release](https://github.com/Axoineo/terminal/releases/tag/v0.2.1-design.1).
 Open the APK and allow installation from your browser/file manager when Android
 asks. Install over an existing signed Terminal release to retain its data.
 **Uninstalling removes app-private projects and history.** The app ID is
 `io.github.axoineo.terminal`; development builds use a separate `.debug` ID.
 
-The release includes [SHA256SUMS](https://github.com/Axoineo/terminal/releases/download/v0.2.0/SHA256SUMS).
+The release includes [SHA256SUMS](https://github.com/Axoineo/terminal/releases/download/v0.2.1-design.1/SHA256SUMS).
 The retained signer is [pinned here](docs/security/release-certificate.sha256).
 Package feeds and the app must both be available for a fresh optional-tool install.
 
 ## One working copy
 
 Terminal brings the project, editor, command environment and selected task results
-together. Its native light/dark interface has five destinations:
+together. Its forest-green workspace has automatic light/dark themes; the
+terminal uses white with dark green text in both modes. It has five destinations:
 
 | Destination | What you can do |
 | --- | --- |
@@ -66,8 +69,8 @@ than silently replacing a newer saved file.
 Actual Android 12 captures of the final preview source:
 
 <p>
-  <img src="docs/security/evidence/2026-12-09-v0.2.0/source-api31/screenshots/workspace-home.png" alt="Terminal project workspace in light mode" width="240">
-  <img src="docs/security/evidence/2026-12-09-v0.2.0/source-api31/screenshots/terminal-keyboard.png" alt="Local terminal with blue controls and Android keyboard" width="240">
+  <img src="docs/design/white-green/api31/workspace-home.png" alt="Terminal project workspace in light mode" width="240">
+  <img src="docs/design/white-green/api31/terminal-theme-preview.png" alt="White terminal with green command output and Android keyboard" width="240">
 </p>
 
 ## Try the terminal

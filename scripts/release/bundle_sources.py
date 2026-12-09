@@ -5,6 +5,7 @@ import argparse
 import io
 import json
 from pathlib import Path
+import re
 import subprocess
 import tarfile
 import tempfile
@@ -20,6 +21,11 @@ def bundle(recipes, application_commit, repository_commit, output):
     pin = json.loads((ROOT / "scripts/runtime/upstream.json").read_text())
     application_commit = git("rev-parse", application_commit + "^{commit}")
     repository_commit = git("rev-parse", repository_commit + "^{commit}")
+    version_match = re.search(r'versionName\s*=\s*"([A-Za-z0-9.+-]+)"',
+                              git("show", application_commit + ":app/build.gradle.kts"))
+    if not version_match:
+        raise ValueError("Could not identify the application source version")
+    version = version_match[1]
     # The bundle may include newer release documentation but must match the APK's
     # application, library, build and asset bytes.
     changed = git("diff", "--name-only", application_commit, repository_commit,
@@ -50,12 +56,12 @@ def bundle(recipes, application_commit, repository_commit, output):
         if len(records) != 92:
             raise ValueError("Unexpected public snapshot package count")
         catalogs[abi] = records
-    manifest = {"format": 1, "version": "0.2.0", "applicationSourceCommit": application_commit,
+    manifest = {"format": 1, "version": version, "applicationSourceCommit": application_commit,
                 "bundleRepositoryCommit": repository_commit, "nativeProducer": pin, "packages": catalogs,
                 "nativeConfiguration": "terminal/scripts/runtime/build_bootstrap.py configure_sources: app prefix, Python GUI exclusion and checksum-preserving source-host relocation",
                 "packageTransform": "terminal/scripts/runtime/patch_python_package.py: Python/pip control metadata only; original native/data members unchanged",
                 "externalInputs": "Original source archives and pinned compiler image are separate downloads at the locations recorded in the included recipes/upstream.json."}
-    directions = """Terminal 0.2.0 source and build materials
+    directions = f"""Terminal {version} source and build materials
 
 terminal/ contains the application, native PTY helper, build/runtime scripts,
 public inventories and release documentation. termux-packages/ contains the exact
@@ -77,7 +83,7 @@ repository signing material is intentionally absent. This archive does not claim
 bit-for-bit reproducibility or grant a license over separately owned components.
 Preserve each component's own source notices and license terms.
 
-See terminal/docs/development.md and terminal/docs/releases/0.2.0.md for commands,
+See terminal/docs/development.md and terminal/docs/releases/{version}.md for commands,
 limits, source directions and verification scope. GNU runtime licenses and
 package-specific copyright files also ship in the binary packages' share/doc and
 share/LICENSES directories, and common GNU texts are in the app Notices screen.

@@ -21,7 +21,7 @@
     "errors": 0,
     "skipped": 0
   },
-  "distribution": "Unpublished design review draft; existing v0.2.0 remains unchanged.",
+  "distribution": "Public design preview v0.2.1-design.1, approved for publication; ARM64 review APK bytes preserved.",
   "captureQualification": {
     "run": "https://github.com/Axoineo/terminal/actions/runs/48274061335",
     "androidApi": 31,

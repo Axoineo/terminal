@@ -6,7 +6,8 @@ Research reviewed **25 November 2026**. The repository separates observed compet
 
 | Document | Purpose |
 | --- | --- |
-| [0.2.0 release record](releases/0.2.0.md) | Current preview scope, source access and qualification. |
+| [0.2.1 design preview release record](releases/0.2.1-design.1.md) | Current ARM64 preview, source access and qualification. |
+| [0.2.0 release record](releases/0.2.0.md) | Previous interface and unchanged runtime baseline. |
 | [White and forest-green design](design/white-green.md) | Review build, logo assets, actual captures and renderer validation. |
 | [Security policy](../SECURITY.md) | Report a vulnerability and understand the current trust/privacy boundaries. |
 | [Contribution guide](../CONTRIBUTING.md) | Choose a focused change, reproduce a bug, and run relevant checks. |

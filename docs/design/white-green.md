@@ -1,7 +1,8 @@
 # White and forest-green design preview
 
 Design build **0.2.1-design.1**, version code 8, branch `ui-white-green`.
-This is a separate review build; the published 0.2.0 release is unchanged.
+The approved review APK is published as the [0.2.1 design public preview](../releases/0.2.1-design.1.md).
+Its application bytes are unchanged from the review build.
 
 ## Direction
 

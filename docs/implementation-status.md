@@ -1,6 +1,15 @@
 # Implementation status
 
-Current preview: **Terminal 0.2.0**, version code **7**, application ID
+Current ARM64 preview: **Terminal 0.2.1-design.1**, version code **8**. White/green
+terminal, forest workspace and new logo; [release record](releases/0.2.1-design.1.md).
+The signed APK is **38,452,281 bytes**, with source build/lint checks and 23
+instrumented cases per API31/37 passed, including native rendered-pixel and fresh
+session checks. Physical phone acceptance remains pending. The previous x86_64
+download stays at 0.2.0. Runtime/package feeds are unchanged.
+
+## 0.2.0 runtime baseline
+
+Previous preview: **Terminal 0.2.0**, version code **7**, application ID
 `io.github.axoineo.terminal`, retained signer. Application source
 `1a37b0a3373c9912a410d61854bb808bb5bf8392`; release/source documentation snapshot
 `57b094858932c65abdad02d2dc7174eedd86ffd2`. The supporting package feeds are public;

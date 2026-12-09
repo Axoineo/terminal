@@ -8,18 +8,19 @@ The 0.2.0 preview combines app-specific Bash/APT tools, local projects/editing/t
 
 ## Choose the preview source
 
-[PR #2](https://github.com/Axoineo/terminal/pull/2) merged the local-shell and phone
-workflow repair into `main` at `ab5273b`. The preview source is on `runtime-bootstrap` until its release merge:
+The published preview source is on `main`. Version tags preserve each release's
+matching source and qualification record:
 
 ```sh
 git clone https://github.com/Axoineo/terminal.git
 cd terminal
-git switch runtime-bootstrap
+git switch main
 ```
 
-The [0.2.0 public preview](https://github.com/Axoineo/terminal/releases/tag/v0.2.0)
-provides separate signed ARM64/x86_64 APKs, checksums, source/build materials and
-provenance. Match evidence to the actual version and commit; historical
+The [0.2.1 design preview](https://github.com/Axoineo/terminal/releases/tag/v0.2.1-design.1)
+provides the signed ARM64 white/green design APK, checksums, source/build materials
+and provenance. The previous 0.2.0 retains its x86_64 download. Match evidence to
+the actual version and commit; historical
 system-shell builds do not establish package-runtime behavior.
 
 ## Toolchain
