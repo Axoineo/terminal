@@ -20,6 +20,10 @@ on:
         description: 'Use the real public HTTPS feeds instead of the private CI mirror (only after publication)'
         type: boolean
         default: false
+      android_apis:
+        description: 'Optional JSON API list for a targeted regression check, for example [31]'
+        type: string
+        default: ''
       package_snapshot_releases:
         description: 'Optional JSON ABI-to-private-release-ID mapping; prepare package snapshots only'
         type: string
@@ -136,7 +140,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [28, 31, 35, 37]
+        api: ${{ fromJSON(inputs.android_apis || '[28,31,35,37]') }}
     env:
       TERMINAL_PUBLIC_PACKAGES: ${{ inputs.public_package_check }}
       TERMINAL_ANDROID_SYSTEM_IMAGE_API: ${{ matrix.api == 37 && '37.0' || format('{0}', matrix.api) }}

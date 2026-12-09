@@ -125,8 +125,9 @@ class RuntimeExecutionTest {
             client.send(((if (fixture == null) "pkg update && " else "") + "pkg install -y python python-pip git curl openssh nano tmux make && " +
                 "pip --version && git --version && curl --version >/dev/null && ssh -V && " +
                 "nano --version >/dev/null && tmux -V && make --version >/dev/null && " +
-                "python -c \"import json, sqlite3, ssl, subprocess; " +
+                "python -c \"import os, json, sqlite3, ssl, subprocess; " +
                 "assert ssl.create_default_context().cert_store_stats()['x509_ca'] > 0, 'Missing default CA certificates'; " +
+                "assert subprocess.check_output([os.environ['PREFIX'] + '/bin/bash', '-c', 'printf PRIVATE_BASH_OK'], text=True) == 'PRIVATE_BASH_OK'; " +
                 "print('__PYTHON:' + str(2 + 2)); " +
                 "print('__CHILD:' + subprocess.check_output(['uname', '-s'], text=True).strip())\" && " +
                 "printf '__TOOLS:%s\\n' ready\r").toByteArray())
@@ -138,6 +139,9 @@ class RuntimeExecutionTest {
                     delay(100)
                 }
             }
+            val transcript = synchronized(bytes) { bytes.toString(Charsets.UTF_8.name()) }
+            assertFalse("Python installation emitted a hidden maintenance failure:\n" + transcript.takeLast(32_768),
+                transcript.contains("Traceback (most recent call last):"))
         } catch (error: Exception) {
             throw AssertionError("Runtime output:\n${synchronized(bytes) { bytes.toString(Charsets.UTF_8.name()).takeLast(32_768) }}", error)
         } finally {
