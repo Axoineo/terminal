@@ -21,5 +21,12 @@
     "errors": 0,
     "skipped": 0
   },
-  "distribution": "Unpublished design review draft; existing v0.2.0 remains unchanged."
+  "distribution": "Unpublished design review draft; existing v0.2.0 remains unchanged.",
+  "captureQualification": {
+    "run": "https://github.com/Axoineo/terminal/actions/runs/48274061335",
+    "androidApi": 31,
+    "sourceCommit": "dadf1b069c41281271c5e518e3d218e6c4ba0fdd",
+    "result": "success",
+    "visualReview": "echo Ready renders cleanly in white/green, including system dark mode with larger text."
+  }
 }

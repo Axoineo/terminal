@@ -78,6 +78,11 @@ later capture-script changes do not change the app. See the
 These are emulator/source checks; physical-phone and assistive-technology
 acceptance remain separate.
 
+The final short-command capture run
+[48274061335](https://github.com/Axoineo/terminal/actions/runs/48274061335) also
+passed on API31. Visual review confirms `echo Ready` renders correctly in green
+on white, including system dark mode with larger system text.
+
 ## Captured interface
 
 These are actual emulator captures, not mockups.
@@ -90,3 +95,6 @@ These are actual emulator captures, not mockups.
 | Terminal keyboard | [Keyboard](white-green/api31/terminal-keyboard.png) | [Keyboard](white-green/api37/terminal-keyboard.png) |
 | Project browser | [Projects](white-green/api31/workspace-projects.png) | [Projects](white-green/api37/workspace-projects.png) |
 | Tools | [Tools](white-green/api31/workspace-tools.png) | [Tools](white-green/api37/workspace-tools.png) |
+
+Final Android 12 sample: [Running a command](white-green/api31/terminal-theme-preview.png)
+and [terminal in system dark mode with larger text](white-green/api31/terminal-system-dark-large-type.png).
