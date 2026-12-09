@@ -2,6 +2,7 @@
 """Capture the actual disposable emulator UI after the instrumented tests finish."""
 
 import argparse
+import hashlib
 from pathlib import Path
 import re
 import subprocess
@@ -72,11 +73,22 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--apk", type=Path, default=Path("app/build/outputs/apk/debug/app-debug.apk"))
     parser.add_argument("--package", default="io.github.axoineo.terminal.debug")
+    parser.add_argument("--already-installed", action="store_true", help="Verify the installed APK hash and capture without reinstalling it")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_.]+", args.package):
         parser.error("Invalid Android package name")
     args.output.mkdir(parents=True, exist_ok=True)
-    adb("install", "-r", str(args.apk))
+    if args.already_installed:
+        paths = adb("shell", "pm", "path", args.package).decode().strip().splitlines()
+        if len(paths) != 1 or not paths[0].startswith("package:/data/app/") or not paths[0].endswith("/base.apk"):
+            raise RuntimeError("Expected one normally installed APK before capture")
+        installed = adb("shell", "sha256sum", paths[0].removeprefix("package:")).decode().split()[0]
+        with args.apk.open("rb") as source:
+            expected = hashlib.file_digest(source, "sha256").hexdigest()
+        if installed != expected:
+            raise RuntimeError("Installed APK differs from the qualified artifact")
+    else:
+        adb("install", "-r", str(args.apk))
     adb("shell", "am", "force-stop", args.package)
     adb("shell", "am", "start", "-W", "-n", args.package + "/dev.terminalworkspace.MainActivity")
     find("text", "ON DEVICE")

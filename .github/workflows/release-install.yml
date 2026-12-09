@@ -276,7 +276,7 @@ jobs:
           assert 'OK (4 tests)' in result and 'FAILURES' not in result and 'INSTRUMENTATION_FAILED' not in result and 'INSTRUMENTATION_STATUS_CODE: -3' not in result
           PY
       - name: Capture the package-enabled installed release app
-        run: python3 scripts/testing/capture_phone_screens.py --apk /tmp/release-candidate/terminal-0.2.0-x86_64.apk --package io.github.axoineo.terminal --output /tmp/release-screenshots
+        run: python3 scripts/testing/capture_phone_screens.py --apk /tmp/release-candidate/terminal-0.2.0-x86_64.apk --package io.github.axoineo.terminal --already-installed --output /tmp/release-screenshots
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
