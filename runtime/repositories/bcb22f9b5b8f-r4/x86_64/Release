@@ -1,8 +1,8 @@
 Origin: Terminal
 Label: Terminal packages
 Suite: terminal
-Date: Wed, 09 Dec 2026 06:10:43 +0000
+Date: Wed, 09 Dec 2026 07:03:43 +0000
 Description: Immutable app-specific Terminal package snapshot
 SHA256:
- e0e4b07c651d373866f41465db17908e9a3d726ba4a76b32783d591100191f5e 37529 Packages
- feb2126222f28a6d836e7359979a303f0a4fda2c84b07223f7c0728a50e0de1f 11835 Packages.gz
+ d7c8af29270e8126006c7c8d192a1c5969ef00a7b8a0826555297a653b3f20ae 37529 Packages
+ f45e9a8eac2ed280cb3d3764ea1179f9691e86304ac0a3a892046f5b8fe281fd 11836 Packages.gz

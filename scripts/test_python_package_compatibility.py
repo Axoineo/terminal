@@ -13,6 +13,22 @@ FIXTURE = Path(__file__).resolve().parents[1] / "core/data/src/test/resources/py
 
 
 class PythonMaintenanceTest(unittest.TestCase):
+    def test_package_hooks_preserve_the_explicit_environment_used_for_dpkg(self):
+        with tempfile.TemporaryDirectory() as directory:
+            prefix = Path(directory)
+            (prefix / "bin").mkdir()
+            (prefix / "bin/sed").symlink_to(subprocess.check_output(["sh", "-c", "command -v sed"], text=True).strip())
+            helper = prefix / "lib/python3.14/debpython/files.py"
+            helper.parent.mkdir(parents=True)
+            helper.write_text('env = environ.copy()\n    env["LD_PRELOAD"] = ""\n# retain custom text\n')
+            compiler = prefix / "bin/py3compile"
+            compiler.write_text('#!/bin/sh\nexit 0\n')
+            compiler.chmod(0o700)
+            script, count = repair_script(f'#!/bin/sh\nLD_PRELOAD=\'\' "{compiler}" -p python\nexit 0\n')
+            subprocess.run(["sh"], input=script, text=True, check=True)
+            self.assertEqual(1, count)
+            self.assertEqual('env = environ.copy()\n# retain custom text\n', helper.read_text())
+
     def test_the_original_script_hides_failures_and_the_repaired_script_propagates_them(self):
         original = '#!/bin/sh\nLD_PRELOAD=\'\' "/missing/bin/py3compile" -p python\nexit 0\n'
         fixed, count = repair_script(original)

@@ -956,8 +956,8 @@ Depends: ca-certificates, python (>= 3.11.1-1)
 Recommends: clang, make, pkg-config
 Description: The PyPA recommended tool for installing Python packages
 Filename: python-pip_26.3-1+terminal1_all.deb
-Size: 1126538
-SHA256: 04e1e5126046d50f0fca2f99c164feb6e65b73e72f61382c41411ef3e3b473a0
+Size: 1126640
+SHA256: 0e101ca1de52dad94a215c87ba222dd126afb26738f3a245d287ba6a19406dda
 
 Package: python
 Architecture: x86_64
@@ -973,8 +973,8 @@ Provides: python3
 Suggests: python-tkinter
 Description: Python 3 programming language intended to enable clear programs
 Filename: python_3.14.10-1+terminal1_x86_64.deb
-Size: 5151100
-SHA256: ec1e7c6626e8059d853390378ff6940d6c4fe0586d55851bf7215bb4478cb993
+Size: 5151190
+SHA256: 1a0c7a8c6dfc53b1e096c69cb2f5c20faa167362e9843add712cf8358539ae39
 
 Package: readline
 Architecture: x86_64

@@ -14,7 +14,16 @@ def repair_script(text):
     # These upstream commands clear the exec hook, then spawn private bash/Python.
     # Keep the hook and propagate compilation/cleanup failures to dpkg.
     pattern = r'''(?m)^([ \t]*)LD_PRELOAD=(?:''|"")[ \t]+("[^"\r\n]+/bin/py3(?:compile|clean)"[^\r\n]*)$'''
-    return re.subn(pattern, lambda m: m[1] + m[2] + " || exit $?", text)
+    def replacement(match):
+        prefix = match[2].split('/bin/py3', 1)[0].removeprefix('"')
+        # debpython also clears LD_PRELOAD in the explicit environment passed to
+        # dpkg. Repair that known line before compilation or cleanup. This keeps
+        # the package's large native/data archive unchanged.
+        return (match[1] + 'for _terminal_debpython in "' + prefix + '"/lib/python*/debpython/files.py; do\n' +
+                match[1] + '    [ -f "$_terminal_debpython" ] || continue\n' +
+                match[1] + '    "' + prefix + '/bin/sed" -i \'/^    env\\["LD_PRELOAD"\\] = ""$/d\' "$_terminal_debpython" || exit $?\n' +
+                match[1] + 'done\n' + match[1] + match[2] + ' || exit $?')
+    return re.subn(pattern, replacement, text)
 
 
 def ar_header(name, size):

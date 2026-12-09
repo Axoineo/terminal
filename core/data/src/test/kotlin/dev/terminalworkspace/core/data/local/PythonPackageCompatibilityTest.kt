@@ -63,6 +63,10 @@ class PythonPackageCompatibilityTest {
 
     @Test fun installedScriptsPreserveTheHookAndPropagateErrorsWithoutTouchingUserFiles() {
         val prefix = temporary.newFolder()
+        val helper = File(prefix, "lib/python3.14/debpython/files.py").apply {
+            parentFile!!.mkdirs()
+            writeText("env = environ.copy()\n    env[\"LD_PRELOAD\"] = \"\"\n# custom text\n")
+        }
         val script = File(prefix, "var/lib/dpkg/info/python.postinst").apply {
             parentFile!!.mkdirs()
             writeText("#!/bin/sh\nLD_PRELOAD='' \"${compiled.path}/bin/py3compile\" -p python\nexit 0\n")
@@ -72,6 +76,7 @@ class PythonPackageCompatibilityTest {
         assertFalse(script.readText().contains("LD_PRELOAD=''"))
         assertTrue(script.readText().contains("|| exit \$?"))
         assertTrue(script.canExecute())
+        assertEquals("env = environ.copy()\n# custom text\n", helper.readText())
         val project = File(prefix.parentFile, "outside-script").apply { writeText("my script") }
         val link = File(script.parentFile, "python-pip.postinst")
         Files.createSymbolicLink(link.toPath(), project.toPath())

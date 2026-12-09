@@ -14,7 +14,7 @@ import java.security.MessageDigest
 import java.util.Properties
 import java.util.zip.GZIPInputStream
 
-/** Repairs the known upstream Python maintenance bug, retaining every native/data byte. */
+/** Repairs known Python maintenance hooks; package native/data archives remain unchanged. */
 internal object PythonPackageCompatibility {
     fun repair(prefix: File, compiledPrefix: File, applicationId: String, abi: String,
                planAsset: String?, openAsset: (String) -> InputStream) {
@@ -32,6 +32,18 @@ internal object PythonPackageCompatibility {
             val before = script.readText()
             val after = command.replace(before) { it.groupValues[1] + it.groupValues[2] + " || exit \$?" }
             if (after != before) atomic(script, after.toByteArray(), script.canExecute())
+        }
+        // debpython passes an explicit environment to dpkg and clears the hook a
+        // second time there. Also repair already-installed Python before any
+        // package operation; package hooks apply the same correction on install.
+        for (directory in File(prefix, "lib").listFiles().orEmpty()) {
+            if (!directory.name.matches(Regex("python[0-9]+\\.[0-9]+"))) continue
+            val helper = File(directory, "debpython/files.py")
+            if (!Files.isRegularFile(helper.toPath(), NOFOLLOW_LINKS) || helper.length() > 64 * 1024) continue
+            contained(prefix, helper)
+            val before = helper.readText()
+            val after = before.replace(Regex("(?m)^    env\\[\"LD_PRELOAD\"\\] = \"\"\\r?\\n"), "")
+            if (after != before) atomic(helper, after.toByteArray(), helper.canExecute())
         }
         if (planAsset == null) return
         val planBytes = openAsset(planAsset).use { it.readBytes() }

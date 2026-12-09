@@ -3,7 +3,7 @@
   "abi": "x86_64",
   "baseUrl": "https://github.com/Axoineo/terminal/releases/download/packages-bcb22f9b5b8f-r4-x86_64/",
   "sourceSha256": "32d96475d7c9865c0f8d84ccfde6a7afc65b7e36498793023a76c0d56c67573e",
-  "bootstrapSha256": "3f1ce697735eef1028ebca82a9e5468448abe8a192e10f4276e601c4295750f5",
+  "bootstrapSha256": "c2ca2b3308d7c2c28353ea91f54317c3bc7482eb23987fed75c3da99c5127fc6",
   "bootstrapBytes": 24292777,
   "packages": [
     {
@@ -435,16 +435,16 @@
     {
       "name": "python-pip_26.3-1+terminal1_all.deb",
       "sourceName": "python-pip_26.3-1_all.deb",
-      "sha256": "04e1e5126046d50f0fca2f99c164feb6e65b73e72f61382c41411ef3e3b473a0",
-      "bytes": 1126538,
+      "sha256": "0e101ca1de52dad94a215c87ba222dd126afb26738f3a245d287ba6a19406dda",
+      "bytes": 1126640,
       "sourceSha256": "344eaa8fea7a8e5610c85a2939810d1fa2115553a52b4c1d510408cc12da3d24",
       "transform": "python-maintenance-v1"
     },
     {
       "name": "python_3.14.10-1+terminal1_x86_64.deb",
       "sourceName": "python_3.14.10-1_x86_64.deb",
-      "sha256": "ec1e7c6626e8059d853390378ff6940d6c4fe0586d55851bf7215bb4478cb993",
-      "bytes": 5151100,
+      "sha256": "1a0c7a8c6dfc53b1e096c69cb2f5c20faa167362e9843add712cf8358539ae39",
+      "bytes": 5151190,
       "sourceSha256": "5eed3a255e823d02588c88919613c0e1bdd60cad499c5c52b6d8057328351941",
       "transform": "python-maintenance-v1"
     },
@@ -564,9 +564,9 @@
     }
   ],
   "metadata": {
-    "Packages": "e0e4b07c651d373866f41465db17908e9a3d726ba4a76b32783d591100191f5e",
-    "Packages.gz": "feb2126222f28a6d836e7359979a303f0a4fda2c84b07223f7c0728a50e0de1f",
-    "Release": "ecd1dfaef82d20c5951d5656b99f8585567da4048589a897c1b857768058a5a8",
-    "InRelease": "7ca99426caa161c20fec93ca61bf3097a9f0aabcaf3db3195e87f8ab34831a80"
+    "Packages": "d7c8af29270e8126006c7c8d192a1c5969ef00a7b8a0826555297a653b3f20ae",
+    "Packages.gz": "f45e9a8eac2ed280cb3d3764ea1179f9691e86304ac0a3a892046f5b8fe281fd",
+    "Release": "7bea324d534f94a14de04de02787bd1d4da63a61c312a934f99f1901e29e423e",
+    "InRelease": "c254ef1fc775497ee568431c8f2bfad54b0dd75746115ff3537edcd12b6cc346"
   }
 }

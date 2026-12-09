@@ -17,6 +17,26 @@ SPEC.loader.exec_module(release)
 
 
 class ReleaseSigningGuardsTest(unittest.TestCase):
+    def test_aapt_renaming_or_corrupting_repair_assets_blocks_distribution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fixture.apk"
+            bootstrap = io.BytesIO()
+            with zipfile.ZipFile(bootstrap, "w") as nested:
+                nested.writestr("bin/bash", b"fixture")
+            with zipfile.ZipFile(path, "w") as apk:
+                apk.writestr("assets/runtime/bootstrap-x86_64.zip", bootstrap.getvalue())
+                apk.writestr("lib/x86_64/libterminal_local.so", b"fixture")
+                apk.writestr("assets/runtime/bootstrap.properties", "compat.python.x86_64=runtime_compat/plan.properties\n")
+                apk.writestr("assets/runtime_compat/plan.properties", "python.control=runtime_compat/python-control.gz\npython.controlSha256=" + "0" * 64 + "\n")
+                # Reproduce AAPT's old .gz expansion/name change.
+                apk.writestr("assets/runtime_compat/python-control", b"expanded")
+            with self.assertRaisesRegex(RuntimeError, "missing from the APK"):
+                release.check_light_apk(path, "x86_64")
+            with zipfile.ZipFile(path, "a") as apk:
+                apk.writestr("assets/runtime_compat/python-control.gz", b"corrupted")
+            with self.assertRaisesRegex(RuntimeError, "bytes changed"):
+                release.check_light_apk(path, "x86_64")
+
     def test_release_budget_rejects_oversized_apks_before_signing_checks(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "large.apk"
