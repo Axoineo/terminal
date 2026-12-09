@@ -16,11 +16,75 @@ on:
         required: true
         type: string
 
+      transfer_bundle_sha256:
+        description: 'Optional signed-apk-transfer.zip hash to restore this same APK from existing native artifacts'
+        type: string
+        default: ''
+
 permissions:
   contents: read
 
 jobs:
+  transfer:
+    if: ${{ inputs.transfer_bundle_sha256 != '' }}
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      BUNDLE_SHA256: ${{ inputs.transfer_bundle_sha256 }}
+      APK_SHA256: ${{ inputs.apk_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48118796469
+          name: runtime-release-aarch64
+          path: /tmp/transfer-runtimes/arm64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48135445334
+          name: runtime-release-x86_64
+          path: /tmp/transfer-runtimes/x86
+      - name: Verify transfer bundle and reconstruct the existing signed binary
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess
+          release_id, digest = os.environ['RELEASE_ID'], os.environ['BUNDLE_SHA256']
+          assert re.fullmatch(r'[0-9]+', release_id) and re.fullmatch(r'[0-9a-f]{64}', digest)
+          repo = os.environ['GITHUB_REPOSITORY']
+          release = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/releases/{release_id}']))
+          assert release['draft'] and release['tag_name'] == 'v0.2.0-rc.1'
+          asset, = [a for a in release['assets'] if a['name'] == 'signed-apk-transfer.zip']
+          assert asset['digest'] == 'sha256:' + digest
+          with open('/tmp/signed-apk-transfer.zip', 'wb') as output:
+              subprocess.run(['gh', 'api', f'repos/{repo}/releases/assets/{asset["id"]}', '-H', 'Accept: application/octet-stream'], stdout=output, check=True)
+          assert hashlib.sha256(pathlib.Path('/tmp/signed-apk-transfer.zip').read_bytes()).hexdigest() == digest
+          PY
+          python3 scripts/release/restore_signed_apk.py --bundle /tmp/signed-apk-transfer.zip --runtimes /tmp/transfer-runtimes --output /tmp/terminal-0.2.0-rc.1.apk --sha256 "$APK_SHA256"
+      - name: Upload only the verified identical APK to the private draft
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          repo, release_id = os.environ['GITHUB_REPOSITORY'], os.environ['RELEASE_ID']
+          release = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/releases/{release_id}']))
+          assert release['draft'] and release['tag_name'] == 'v0.2.0-rc.1'
+          existing = [a for a in release['assets'] if a['name'] == 'terminal-0.2.0-rc.1.apk']
+          if existing:
+              assert len(existing) == 1 and existing[0]['digest'] == 'sha256:' + os.environ['APK_SHA256']
+              print('Identical APK already uploaded.')
+          else:
+              subprocess.run(['gh', 'release', 'upload', 'v0.2.0-rc.1', '/tmp/terminal-0.2.0-rc.1.apk', '--repo', repo], check=True)
+          PY
+
   install:
+    needs: transfer
+    if: ${{ always() && (needs.transfer.result == 'success' || needs.transfer.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # Draft releases require push access. This dispatched job only reads assets;
