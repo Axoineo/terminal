@@ -67,6 +67,14 @@ def main():
         time.sleep(1)
         (args.output / ("workspace-" + title.lower() + ".png")).write_bytes(adb("exec-out", "screencap", "-p"))
     tap("text", "Terminal")
+    if int(adb("shell", "getprop", "ro.build.version.sdk").strip()) <= 29:
+        # Older CLI UiAutomator waits for a quiet accessibility window. The live
+        # terminal/IME can prevent that and leave its preceding Tools XML behind.
+        # Capture the actual display here; instrumentation already checks terminal
+        # input, keyboard actions and Notices on these same device images.
+        time.sleep(3)
+        (args.output / "local-terminal.png").write_bytes(adb("exec-out", "screencap", "-p"))
+        return
     find("text", "Keyboard")
     time.sleep(1)
     (args.output / "local-terminal.png").write_bytes(adb("exec-out", "screencap", "-p"))
