@@ -54,19 +54,16 @@ def tap(attribute, value):
 
 def terminal_theme_preview(output, name):
     # Disposable emulator only: real shell output demonstrates the default ink
-    # and the indexed warning/error colors, without touching project files.
+    # without touching project files.
     find("text", "Local command environment")
     tap("text", "Keyboard")
     time.sleep(1)
-    command = "printf '\\033[2J\\033[HTerminal\\n\\nYour work, in focus.\\n\\n\\033[31mErrors stay distinct.\\033[0m\\n\\033[33mWarnings stay readable.\\033[0m\\n'"
-    # Android's `input text` injects per-character key events. Pace the demo so
-    # its artificial burst cannot fill the app's bounded transport-input queue.
-    for offset in range(0, len(command), 8):
-        chunk = command[offset:offset + 8]
-        adb("shell", "input", "text", shlex.quote(chunk.replace(" ", "%s")))
-        time.sleep(.15)
+    # Keep the example smaller than the bounded per-key input queue. The native
+    # renderer regression separately verifies colored warning/error output.
+    command = "echo Ready"
+    adb("shell", "input", "text", shlex.quote(command.replace(" ", "%s")))
     adb("shell", "input", "keyevent", "66")
-    time.sleep(2)
+    time.sleep(6)
     (output / name).write_bytes(adb("exec-out", "screencap", "-p"))
 
 
