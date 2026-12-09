@@ -11,11 +11,31 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Axoineo/terminal/releases/tag/v0.2.1-design.1">0.2.1 design preview</a> ·
-  <a href="docs/releases/0.2.1-design.1.md">Release record</a> ·
-  <a href="SECURITY.md">Security</a> ·
-  <a href="docs/development.md">Build</a>
+  <a href="docs/releases/0.2.1-design.1.md"><img src="https://img.shields.io/badge/status-public_preview-176B45" alt="Status: public preview"></a>
+  <a href="#get-terminal"><img src="https://img.shields.io/badge/Android-9%E2%80%9317-34A853?logo=android&amp;logoColor=white" alt="Android 9–17 preview range"></a>
+  <a href="gradle/libs.versions.toml"><img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21"></a>
+  <a href="https://github.com/Axoineo/terminal/actions/runs/48270590241"><img src="https://img.shields.io/badge/source_checks-passed-176B45?logo=github" alt="0.2.1 design source checks passed on Android 12 and 17 emulators"></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/Axoineo/terminal/releases/download/v0.2.1-design.1/terminal-0.2.1-design.1-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-0.2.1--design.1-176B45?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Terminal 0.2.1-design.1 ARM64 APK — 38.45 MB"></a>
+  <br>
+  ARM64 · 38.45 MB<br>
+  <a href="https://github.com/Axoineo/terminal/releases/tag/v0.2.1-design.1">Release notes</a> ·
+  <a href="https://github.com/Axoineo/terminal/releases/download/v0.2.1-design.1/SHA256SUMS">SHA-256 checksums</a> ·
+  <a href="https://github.com/Axoineo/terminal/releases/download/v0.2.0/terminal-0.2.0-x86_64.apk">Previous x86_64 APK</a>
+</p>
+
+<p align="center">
+  <a href="#try-the-terminal">Quick start</a> ·
+  <a href="#build-sources-and-testing">Build</a> ·
+  <a href="docs/product/roadmap.md">Roadmap</a> ·
+  <a href="docs/README.md">Docs</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a>
+</p>
+
+---
 
 ## Get Terminal
 
@@ -145,7 +165,7 @@ from pinned Termux package recipes. Full notices are available from
 **Terminal → More options → Notices**. Native package licenses remain in
 `$PREFIX/share/doc` and `$PREFIX/share/LICENSES`.
 
-[Source access and build provenance](docs/releases/0.2.0.md#source-access) accompany
+[Source access and build provenance](docs/releases/0.2.1-design.1.md#source-and-existing-limits) accompany
 the release. The [implementation status](docs/implementation-status.md) and release
 record distinguish passing checks from remaining device limitations. Report bugs
 with the app/Android version, ABI, failing command and sanitized error text.
