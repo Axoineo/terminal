@@ -36,6 +36,20 @@ def check_light_apk(path: Path, abi: str) -> None:
         with apk.open(bootstraps[0]) as stream, zipfile.ZipFile(stream) as bootstrap:
             if any(n.endswith(".deb") or n.startswith("share/terminal/repository/pool/") for n in bootstrap.namelist()):
                 raise RuntimeError("Optional package archives must be downloaded on demand.")
+        manifest_path = "assets/runtime/bootstrap.properties"
+        if manifest_path in apk.namelist():
+            manifest = dict(line.split("=", 1) for line in apk.read(manifest_path).decode().splitlines() if line and not line.startswith("#"))
+            descriptor = manifest.get(f"compat.python.{abi}")
+            if descriptor:
+                try:
+                    plan = dict(line.split("=", 1) for line in apk.read("assets/" + descriptor).decode().splitlines() if line and not line.startswith("#"))
+                    for name in ("python", "python-pip", "index"):
+                        path = plan[f"{name}.control"] if name != "index" else plan["index.asset"]
+                        expected = plan[f"{name}.controlSha256"] if name != "index" else plan["index.gzipSha256"]
+                        if hashlib.sha256(apk.read("assets/" + path)).hexdigest() != expected:
+                            raise RuntimeError("Packaged Python repair asset bytes changed.")
+                except KeyError as error:
+                    raise RuntimeError("A Python repair asset is missing from the APK.") from error
 
 
 def java_tool(name: str) -> str:

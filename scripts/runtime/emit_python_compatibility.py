@@ -59,7 +59,10 @@ def emit(source: Path, assets: Path, abi: str, test_assets: Path | None = None):
                                 (legacy_fixture / (name + "." + item.name.removeprefix("./"))).write_bytes(control_archive.extractfile(item).read())
                 fixed = Path(temporary) / (filename + ".fixed")
                 result = patch_deb(raw, fixed)
-                control = output / f"{abi}-{name}-control.tar.gz"
+                # AAPT transparently expands assets ending in .gz and drops the suffix.
+                # Keep these digest-pinned compressed bytes opaque to the APK packager.
+                control = output / f"{abi}-{name}-control.bin"
+                (output / f"{abi}-{name}-control.tar.gz").unlink(missing_ok=True)
                 control.write_bytes(result["control"])
                 plan.update({f"{name}.file": filename, f"{name}.sourceSha256": metadata["SHA256"],
                              f"{name}.sha256": digest(fixed), f"{name}.bytes": str(fixed.stat().st_size),
@@ -71,7 +74,8 @@ def emit(source: Path, assets: Path, abi: str, test_assets: Path | None = None):
         if any(f"{name}.file" not in plan for name in ("python", "python-pip")):
             raise ValueError("Both Python packages are required for legacy compatibility")
         index = "\n\n".join(records).encode() + b"\n\n"
-        compressed = output / f"{abi}-Packages.gz"
+        compressed = output / f"{abi}-Packages.bin"
+        (output / f"{abi}-Packages.gz").unlink(missing_ok=True)
         compressed.write_bytes(gzip.compress(index, mtime=0))
         plan.update({"index.asset": "runtime_compat/" + compressed.name,
                      "index.sourceSha256": hashlib.sha256(raw_index).hexdigest(),
