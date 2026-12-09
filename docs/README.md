@@ -6,6 +6,7 @@ Research reviewed **25 November 2026**. The repository separates observed compet
 
 | Document | Purpose |
 | --- | --- |
+| [0.2.0 release record](releases/0.2.0.md) | Current preview scope, source access and qualification. |
 | [Security policy](../SECURITY.md) | Report a vulnerability and understand the current trust/privacy boundaries. |
 | [Contribution guide](../CONTRIBUTING.md) | Choose a focused change, reproduce a bug, and run relevant checks. |
 | [Competitive audit](research/competitive-audit.md) | Understand all 12 requested apps and current feature corrections. |
