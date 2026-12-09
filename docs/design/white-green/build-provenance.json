@@ -1,0 +1,25 @@
+{
+  "version": "0.2.1-design.1",
+  "versionCode": 8,
+  "appSourceCommit": "2ab9f49ba09ee1e21ce8f51743fac62533356ca1",
+  "captureSourceCommit": "dadf1b069c41281271c5e518e3d218e6c4ba0fdd",
+  "apk": {
+    "filename": "terminal-0.2.1-design.1-arm64-v8a.apk",
+    "bytes": 38452281,
+    "sha256": "aaaa54f8500e58722dd783f34777f4d95bf8388581e6cdc78227dbef49335954",
+    "certificateSha256": "65396c6ad5a71b663481226cd60b661b7f9741a18cf67e52fef9d7c2f96235c3"
+  },
+  "qualification": {
+    "run": "https://github.com/Axoineo/terminal/actions/runs/48270590241",
+    "androidApis": [
+      31,
+      37
+    ],
+    "casesPerApi": 23,
+    "deviceType": "emulator",
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "distribution": "Unpublished design review draft; existing v0.2.0 remains unchanged."
+}
