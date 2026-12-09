@@ -50,6 +50,23 @@ def tap(attribute, value):
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
 
+def capture_workspace_variants(output, package):
+    """Capture the shipped colors and larger type on the disposable device."""
+    try:
+        adb("shell", "settings", "put", "system", "font_scale", "1.3")
+        for mode in ("no", "yes"):
+            adb("shell", "cmd", "uimode", "night", mode)
+            adb("shell", "am", "force-stop", package)
+            adb("shell", "am", "start", "-W", "-n", package + "/dev.terminalworkspace.MainActivity")
+            find("text", "ON DEVICE")
+            time.sleep(1)
+            name = "dark" if mode == "yes" else "light"
+            (output / f"workspace-home-{name}-large-type.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    finally:
+        adb("shell", "settings", "put", "system", "font_scale", "1.0")
+        adb("shell", "cmd", "uimode", "night", "no")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -77,6 +94,8 @@ def main():
         # input, keyboard actions and Notices on these same device images.
         time.sleep(3)
         (args.output / "local-terminal.png").write_bytes(adb("exec-out", "screencap", "-p"))
+        if int(adb("shell", "getprop", "ro.build.version.sdk").strip()) >= 28:
+            capture_workspace_variants(args.output, args.package)
         return
     find("text", "Keyboard")
     time.sleep(1)
@@ -90,6 +109,7 @@ def main():
     tap("text", "Keyboard")
     time.sleep(2)
     (args.output / "terminal-keyboard.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    capture_workspace_variants(args.output, args.package)
 
 
 if __name__ == "__main__":

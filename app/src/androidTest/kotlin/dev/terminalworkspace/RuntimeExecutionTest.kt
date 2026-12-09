@@ -177,6 +177,7 @@ class RuntimeExecutionTest {
         try {
             client.start()
             client.send(((if (fixture == null) "pkg update && " else "") + "pkg install -y python python-pip git curl openssh nano tmux make && " +
+                "pkg reinstall -y python-pip && pkg uninstall -y python-pip && pkg install -y python-pip && " +
                 "pip --version && git --version && curl --version >/dev/null && ssh -V && " +
                 "nano --version >/dev/null && tmux -V && make --version >/dev/null && " +
                 "python -c \"import os, json, sqlite3, ssl, subprocess; " +
@@ -184,10 +185,12 @@ class RuntimeExecutionTest {
                 "assert subprocess.check_output([os.environ['PREFIX'] + '/bin/bash', '-c', 'printf PRIVATE_BASH_OK'], text=True) == 'PRIVATE_BASH_OK'; " +
                 "print('__PYTHON:' + str(2 + 2)); " +
                 "print('__CHILD:' + subprocess.check_output(['uname', '-s'], text=True).strip())\" && " +
-                "printf '__TOOLS:%s\\n' ready\r").toByteArray())
+                "printf '__TOOLS:%s\\n' ready; printf '__INSTALL_EXIT:%s\\n' \"\$?\"\r").toByteArray())
             withTimeout(240_000) {
                 while (true) {
                     val text = synchronized(bytes) { bytes.toString(Charsets.UTF_8.name()) }
+                    val result = Regex("\\r\\n__INSTALL_EXIT:([0-9]+)\\r\\n").find(text)
+                    if (result != null && result.groupValues[1] != "0") error("Package check failed: $text")
                     if (text.contains("\r\n__PYTHON:4\r\n") && text.contains("\r\n__CHILD:Linux\r\n") && text.contains("\r\n__TOOLS:ready\r\n")) break
                     if (client.state.value !is LocalShellState.Running) error("Runtime exited: $text")
                     delay(100)

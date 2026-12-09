@@ -1,0 +1,25 @@
+Terminal command environment — source and licenses
+
+The app-specific Bash, coreutils, APT/dpkg and exec compatibility runtime is built
+from Termux package recipes, not downloaded from the official Termux repository.
+Python/pip, Git, curl, OpenSSH, nano, tmux and make are optional downloads.
+
+Pinned recipes and patches:
+https://github.com/termux/termux-packages/tree/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613
+Terminal's build configuration, prefix adaptation and Python maintenance changes:
+https://github.com/Axoineo/terminal/tree/v0.2.0/scripts/runtime
+Release source/build bundle and package source directions:
+https://github.com/Axoineo/terminal/releases/tag/v0.2.0
+
+Each recipe records the original source location and SHA-256. The release source
+bundle includes the pinned recipes, patches and Terminal build scripts. The native
+builder image digest and per-ABI binary inventories are recorded alongside them.
+
+Full package-specific copyright/license files remain in $PREFIX/share/doc and
+$PREFIX/share/LICENSES, including after optional packages are installed. Native
+programs and libraries retain their own licenses (including GPL, LGPL, BSD, MIT
+and Apache); the PTY/terminal/SSH notices above do not replace those terms.
+GNU GPL 2/3 and LGPL 2.1/3 texts are also included in this notices screen.
+
+Terminal is an independent project. The bundled runtime does not grant root,
+provide a full Linux distribution, or guarantee Android background-process survival.
