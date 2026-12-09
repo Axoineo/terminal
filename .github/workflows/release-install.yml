@@ -16,6 +16,10 @@ on:
         required: true
         type: string
 
+      public_package_check:
+        description: 'Use the real public HTTPS feeds instead of the private CI mirror (only after publication)'
+        type: boolean
+        default: false
       package_snapshot_releases:
         description: 'Optional JSON ABI-to-private-release-ID mapping; prepare package snapshots only'
         type: string
@@ -134,6 +138,7 @@ jobs:
       matrix:
         api: [28, 31, 35, 37]
     env:
+      TERMINAL_PUBLIC_PACKAGES: ${{ inputs.public_package_check }}
       TERMINAL_ANDROID_SYSTEM_IMAGE_API: ${{ matrix.api == 37 && '37.0' || format('{0}', matrix.api) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -162,7 +167,7 @@ jobs:
           assert re.fullmatch(r'[0-9a-f]{64}', expected_test), 'Invalid test SHA-256'
           repository = os.environ['GITHUB_REPOSITORY']
           release = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repository}/releases/{release_id}']))
-          assert release['tag_name'] == 'v0.2.0-rc.2' and release['prerelease'], 'Unexpected release'
+          assert release['draft'] and release['tag_name'] == 'v0.2.0-rc.2' and release['prerelease'], 'Qualification requires the private candidate draft'
           assets = [asset for asset in release['assets'] if asset['name'] == 'terminal-0.2.0-rc.2-x86_64.apk']
           assert len(assets) == 1, 'Expected one release APK'
           asset = assets[0]
@@ -190,12 +195,14 @@ jobs:
           print('Candidate and legacy APK hashes verified; no signing key used by CI.')
           PY
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: ${{ !inputs.public_package_check }}
         with:
           github-token: ${{ github.token }}
           run-id: 48135445334
           name: runtime-release-x86_64
           path: /tmp/package-fixture-source
       - name: Prepare the private snapshot HTTPS fixture
+        if: ${{ !inputs.public_package_check }}
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib, shutil, zipfile
@@ -254,9 +261,13 @@ jobs:
           PY
           # Only the test-only instrumentation APK uses -t; the distributed APK passed normal install above.
           adb install -r -t /tmp/release-candidate/terminal-0.2.0-rc.2-androidTest.apk
-          if [ "$TERMINAL_ANDROID_SYSTEM_IMAGE_API" = "37.0" ]; then adb shell pm grant io.github.axoineo.terminal android.permission.ACCESS_LOCAL_NETWORK; fi
-          repository_ca=$(base64 -w0 /tmp/package-fixture.pem)
-          adb shell am instrument -w -r -e class dev.terminalworkspace.RuntimeExecutionTest -e runtimeFixture true -e repositoryFixture https://10.0.2.2:22224/ -e repositoryCa "$repository_ca" io.github.axoineo.terminal.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/release-runtime-test.txt
+          repository_arguments=()
+          if [ "$TERMINAL_PUBLIC_PACKAGES" != "true" ]; then
+            if [ "$TERMINAL_ANDROID_SYSTEM_IMAGE_API" = "37.0" ]; then adb shell pm grant io.github.axoineo.terminal android.permission.ACCESS_LOCAL_NETWORK; fi
+            repository_ca=$(base64 -w0 /tmp/package-fixture.pem)
+            repository_arguments=(-e repositoryFixture https://10.0.2.2:22224/ -e repositoryCa "$repository_ca")
+          fi
+          adb shell am instrument -w -r -e class dev.terminalworkspace.RuntimeExecutionTest -e runtimeFixture true "${repository_arguments[@]}" io.github.axoineo.terminal.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/release-runtime-test.txt
           python3 - <<'PY'
           from pathlib import Path
           result = Path('/tmp/release-runtime-test.txt').read_text()

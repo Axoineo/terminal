@@ -1,0 +1,55 @@
+{
+  "run": 48234094246,
+  "instrumentation": "all passed",
+  "overallWorkflow": "failure: API 28 debug screenshot APK installation exceeded 30 seconds after instrumentation passed",
+  "suites": [
+    {
+      "api": 28,
+      "suite": "app",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "api": 28,
+      "suite": "data",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "api": 31,
+      "suite": "app",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "api": 31,
+      "suite": "data",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "api": 37,
+      "suite": "app",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "api": 37,
+      "suite": "data",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

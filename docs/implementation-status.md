@@ -9,32 +9,31 @@ also passed on API 26 and API 35.
 
 ## Current behavior
 
-The **0.2.0-rc.1 candidate** is in preparation on `runtime-bootstrap`: shared editor
-and execution files, opted-in task evidence, recovery, explicit project backups
-and a new native workspace interface. See the [candidate record](releases/0.2.0-rc.1.md).
+The **0.2.0-rc.2 lightweight candidate** replaces the 392 MB rc.1 preparation.
+The signed APKs are **38,388,208 bytes on ARM64** and **38,214,224 bytes on x86_64**,
+about 90% smaller. Bash/coreutils/APT stay offline; optional tools download from a
+signed 92-package snapshot. Project editing/execution, saved task results,
+backup/restore, SSH and runtime recovery remain included. See the
+[candidate record](releases/0.2.0-rc.2.md).
 
-The initial app-specific bootstrap and real Android 12 APT/Python execution route
-passed [run 46372199402](https://github.com/Axoineo/terminal/actions/runs/46372199402)
-at source `7d79daa`. Its seven-day artifacts expired; that result does not verify
-the expanded catalog or new UI. Fresh debug/release package builds completed across
-[run 48118796469](https://github.com/Axoineo/terminal/actions/runs/48118796469) and
-the [x86_64 release retry](https://github.com/Axoineo/terminal/actions/runs/48135445334).
-The source at `90a1002` passed all 21 package-enabled instrumented tests on every
-API 28–37 in [run 48214728995](https://github.com/Axoineo/terminal/actions/runs/48214728995),
-with zero skips. Two later screenshot steps needed capture-tool corrections.
-The signed 392 MB candidate passed exact install/runtime/repair checks on APIs
-28/31/35/37 in [48219958304](https://github.com/Axoineo/terminal/actions/runs/48219958304).
-It remains a private draft pending phone acceptance and a publication decision.
-See the [current evidence](security/evidence/2026-12-09-v0.2.0-rc.1/README.md).
-Local builds use one
-worker and a 768 MiB heap; device tests run in CI after local emulators exhausted
-host memory. The tables below describe the published 0.1.2 artifact only.
+Both ABI builds/lint/signatures, 16 KiB ZIP alignment and 29 Python checks passed.
+The exact signed x86_64 APK passed normal install/replacement and three actual
+package/repair cases on each API 28/31/35/37 in
+[48234298034](https://github.com/Axoineo/terminal/actions/runs/48234298034).
+The package route used HTTPS and production signed metadata through a controlled
+CI mirror. Both package snapshots are prepared as private drafts; public endpoint
+and physical phone acceptance wait for publication approval. The current source
+matrix [48234094246](https://github.com/Axoineo/terminal/actions/runs/48234094246)
+passed verify and 21 instrumented cases on each API 28/31/37. Its later API 28
+capture step timed out reinstalling the large offline debug fixture; the exact
+light release captures passed on all four APIs. The [evidence](security/evidence/2026-12-09-v0.2.0-rc.2/README.md)
+records the exact artifact hashes and scope.
 
-The new workspace UI/source route at `3932313` passed fresh checks on API 26 and
-API 35 in [run 48124395334](https://github.com/Axoineo/terminal/actions/runs/48124395334).
-The [candidate evidence](security/evidence/2026-12-08-v0.2.0-candidate/README.md)
-includes actual captures and the explicit bundled-runtime skip. It does not
-replace the outstanding expanded-runtime/signed-APK qualification.
+The earlier [rc.1 record](releases/0.2.0-rc.1.md) preserves its full-offline
+candidate and its 21 instrumented cases per API 28–37. Those results apply to that
+candidate. Local Gradle uses one worker and a 768 MiB heap; native package builds
+and emulators run in CI. **The tables below describe the published 0.1.2 artifact
+only**, not the current candidate.
 
 | Area | Implemented behavior | Boundary |
 | --- | --- | --- |

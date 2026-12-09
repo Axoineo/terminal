@@ -10,7 +10,10 @@ import xml.etree.ElementTree as ET
 
 
 def adb(*args):
-    return subprocess.run(["adb", *args], check=True, capture_output=True, timeout=30).stdout
+    # Source CI can still use a large offline debug fixture, unlike the small
+    # distributed APK. Give package installation enough time on older images.
+    timeout = 120 if args and args[0] == "install" else 30
+    return subprocess.run(["adb", *args], check=True, capture_output=True, timeout=timeout).stdout
 
 
 def hierarchy():

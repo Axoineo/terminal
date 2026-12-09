@@ -1,0 +1,52 @@
+{
+  "version": "0.2.0-rc.2",
+  "versionCode": 5,
+  "applicationId": "io.github.axoineo.terminal",
+  "sourceCommit": "76a37c6f866e9c4a1cb3636fd13547b3b1200b2f",
+  "signerSha256": "65396c6ad5a71b663481226cd60b661b7f9741a18cf67e52fef9d7c2f96235c3",
+  "packageKeyFingerprint": "E9173B91A4BB1E3FB8B8EF8FF2A6D00A45609AD3",
+  "artifacts": [
+    {
+      "abi": "arm64-v8a",
+      "name": "terminal-0.2.0-rc.2-arm64-v8a.apk",
+      "bytes": 38388208,
+      "sha256": "f1481d447f796874bfcb65c4d1a63cd05e78a6b4a28ca24d5db23899e58e56ad",
+      "bootstrapBytes": 24449385,
+      "bootstrapSha256": "5fb5b657c897f3ac6f38a7dce7a0783b59acdf659d5dd2c071ce09363d657ada",
+      "packageCount": 92,
+      "packageSnapshotUrl": "https://github.com/Axoineo/terminal/releases/download/packages-bcb22f9b5b8f-r3-arm64-v8a/"
+    },
+    {
+      "abi": "x86_64",
+      "name": "terminal-0.2.0-rc.2-x86_64.apk",
+      "bytes": 38214224,
+      "sha256": "ff0760c5b96c6b83ba59e6cd8ba64b4d4484370f16b8f0b130006acc150ac3da",
+      "bootstrapBytes": 24292777,
+      "bootstrapSha256": "a1a87601af8f22ea102287796c0cf4cbb1f9e660fecebf7b60a6bd7951a72674",
+      "packageCount": 92,
+      "packageSnapshotUrl": "https://github.com/Axoineo/terminal/releases/download/packages-bcb22f9b5b8f-r3-x86_64/"
+    }
+  ],
+  "qualification": {
+    "localPython": 29,
+    "buildLintSignerAndZipAlignment": "passed for both ABIs",
+    "baseElfFiles": 585,
+    "baseElfBytesMatchEarlierInventory": true,
+    "packageSnapshotPreparationRun": 48234089973,
+    "packageSnapshotPreparationState": "passed; both snapshots remain private drafts",
+    "sourceRun": 48234094246,
+    "sourceRunState": "verify and all 21 instrumentation cases per API 28/31/37 passed; overall workflow failed only API 28 screenshot reinstallation of the large offline debug fixture at its 30-second limit",
+    "exactSignedApkRun": 48234298034,
+    "exactSignedApkState": "passed APIs 28/31/35/37; 3 native/package/repair tests on each, normal fresh/replacement install and screenshots",
+    "fixtureScope": "Actual APT HTTPS downloads and signed metadata through a controlled CI mirror; public GitHub endpoint acceptance waits for package-feed publication.",
+    "sourceInstrumentedTestsPerApi": 21,
+    "sourceSkippedPerApi": 0,
+    "sourceApis": [
+      28,
+      31,
+      37
+    ],
+    "jvmTests": 55,
+    "captureHelperAdjustment": "Install timeout increased to 120 seconds for the large source-only debug fixture; the exact light release screenshots already passed on all four APIs"
+  }
+}
