@@ -9,25 +9,33 @@ also passed on API 26 and API 35.
 
 ## Current behavior
 
-The **0.2.0-rc.2 lightweight candidate** replaces the 392 MB rc.1 preparation.
-The signed APKs are **38,388,208 bytes on ARM64** and **38,214,224 bytes on x86_64**,
-about 90% smaller. Bash/coreutils/APT stay offline; optional tools download from a
-signed 92-package snapshot. Project editing/execution, saved task results,
-backup/restore, SSH and runtime recovery remain included. See the
-[candidate record](releases/0.2.0-rc.2.md).
+The **0.2.0-rc.3 lightweight candidate** corrects Python maintenance scripts that
+cleared the Android exec compatibility hook and hid their own failures. This
+reproduced the phone's private-bash `PermissionError` on Android 12. The earlier
+rc.2 version probes did not establish that Python installation was clean.
 
-Both ABI builds/lint/signatures, 16 KiB ZIP alignment and 29 Python checks passed.
-The exact signed x86_64 APK passed normal install/replacement and three actual
-package/repair cases on each API 28/31/35/37 in
-[48234298034](https://github.com/Axoineo/terminal/actions/runs/48234298034).
-The package route used HTTPS and production signed metadata through a controlled
-CI mirror. Both package snapshots are prepared as private drafts; public endpoint
-and physical phone acceptance wait for publication approval. The current source
-matrix [48234094246](https://github.com/Axoineo/terminal/actions/runs/48234094246)
-passed verify and 21 instrumented cases on each API 28/31/37. Its later API 28
-capture step timed out reinstalling the large offline debug fixture; the exact
-light release captures passed on all four APIs. The [evidence](security/evidence/2026-12-09-v0.2.0-rc.2/README.md)
-records the exact artifact hashes and scope.
+The signed APKs are **38,418,402 bytes on ARM64** and **38,244,378 bytes on x86_64**,
+about 90% smaller than the 392 MB rc.1 preparation. Bash/coreutils/APT stay offline;
+optional tools use a signed 92-package snapshot. Existing known offline catalogs
+and installed Python hooks are repaired on startup without replacing project
+files or other tools. Project editing/execution, saved task results,
+backup/restore, SSH and runtime recovery remain included. See the
+[candidate record](releases/0.2.0-rc.3.md).
+
+Both ABI builds/lint/signatures and packaged repair-asset hash checks passed,
+along with 59 JVM and 34 Python checks. The exact signed-APK matrix
+[48249647121](https://github.com/Axoineo/terminal/actions/runs/48249647121) and source
+matrix [48248998485](https://github.com/Axoineo/terminal/actions/runs/48248998485)
+passed. Source instrumentation passed 22 cases per API 28/31/37 with zero
+failures/errors/skips; exact-APK installation, replacement, all four runtime cases
+and captures passed on API 28/31/35/37. The runtime cases reject hidden installer tracebacks,
+exercise Python explicitly launching private bash, and repair real legacy
+Python/pip archives under the app UID. Optional-package HTTPS tests use a
+controlled mirror of production-signed metadata; the r4 package feeds remain
+private. Existing offline catalogs can apply this repair without feed
+publication. Physical ARM64/OEM and public-endpoint acceptance remain separate.
+The [evidence](security/evidence/2026-12-09-v0.2.0-rc.3/README.md) records artifact
+hashes and test scope.
 
 The earlier [rc.1 record](releases/0.2.0-rc.1.md) preserves its full-offline
 candidate and its 21 instrumented cases per API 28–37. Those results apply to that

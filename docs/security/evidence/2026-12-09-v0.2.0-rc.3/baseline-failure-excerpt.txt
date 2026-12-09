@@ -1,0 +1,25 @@
+Original rc.2 on Android 12, regression run 48240856520. APT and version probes succeeded but this install-hook failure was previously ignored.
+
+Traceback (most recent call last):
+  File "/data/data/io.github.axoineo.terminal/files/usr/bin/py3compile", line 323, in <module>
+    main()
+    ~~~~^^
+  File "/data/data/io.github.axoineo.terminal/files/usr/bin/py3compile", line 284, in main
+    pkg_files = tuple(dpf.from_package(options.package))
+  File "/data/data/io.github.axoineo.terminal/files/usr/lib/python3.14/debpython/files.py", line 52, in from_package
+    process = Popen(['/data/data/io.github.axoineo.terminal/files/usr/bin/bash', '-c',
+        'source /data/data/io.github.axoineo.terminal/files/usr/bin/termux-setup-package-manager && echo ${TERMUX_APP_PACKAGE_MANAGER}'],
+        stdout=PIPE)
+  File "/data/data/io.github.axoineo.terminal/files/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/io.github.axoineo.terminal/files/usr/lib/python3.14/subprocess.py", line 1988, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 13] Permission denied: '/data/data/io.github.axoineo.terminal/files/usr/bin/bash'

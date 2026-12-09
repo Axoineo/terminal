@@ -1,0 +1,77 @@
+{
+  "version": "0.2.0-rc.3",
+  "versionCode": 6,
+  "applicationId": "io.github.axoineo.terminal",
+  "sourceCommit": "a463f84eef64dac624f8ab30cc96915d9f54e88c",
+  "signerSha256": "65396c6ad5a71b663481226cd60b661b7f9741a18cf67e52fef9d7c2f96235c3",
+  "artifacts": [
+    {
+      "abi": "arm64-v8a",
+      "name": "terminal-0.2.0-rc.3-arm64-v8a.apk",
+      "bytes": 38418402,
+      "sha256": "f3c7b596986c0d4424aee2c98da0a59c03658fa38b276fb9a48232e8a651fec5"
+    },
+    {
+      "abi": "x86_64",
+      "name": "terminal-0.2.0-rc.3-x86_64.apk",
+      "bytes": 38244378,
+      "sha256": "5b9d28d4304594079abc05c149595217d9031fcf1d1a826d86491d04285ecd43"
+    }
+  ],
+  "packageSnapshot": "bcb22f9b5b8f-r4",
+  "packageTransform": "python-maintenance-v1; control metadata/hooks only, native/data archives unchanged",
+  "qualification": {
+    "jvm": 59,
+    "python": 34,
+    "baselineFailureRun": 48240856520,
+    "baselineFailure": "reproduced the phone PermissionError and ignored post-install traceback",
+    "snapshotPreparationRun": 48244654947,
+    "snapshotPreparationState": "updated both private snapshots; all 92 package and four metadata digests verified",
+    "sourceRun": 48248998485,
+    "sourceState": "passed; verify and API28/31/37 device tests and captures",
+    "exactApkRun": 48249647121,
+    "exactApkState": "passed; API28/31/35/37 install/replacement, all four runtime cases and captures",
+    "scope": "x86_64 emulator tests; controlled signed HTTPS mirror; ARM64 physical acceptance pending",
+    "packagedRepairAssetHashes": "passed; opaque .bin assets retain exact compressed bytes",
+    "supersededExactRun": 48245593043,
+    "supersededExactState": "Python installation passed the strict check; legacy migration found missing .gz assets, now fixed in packaging",
+    "zipAlignment": "passed, 16 KiB, both ABIs",
+    "secondFailureRun": 48247375210,
+    "secondFailure": "explicit debpython dpkg environment also cleared LD_PRELOAD; superseded candidate failed API31/35/37; fixed in a463f84",
+    "exactApkAttempt": 2,
+    "firstAttemptMetadataFailure": "GitHub reset omitted tag_name to a temporary tag during draft metadata edit; restored complete draft identity; APK unchanged",
+    "exactApkApis": [
+      28,
+      31,
+      35,
+      37
+    ],
+    "exactApkCasesPerApi": 4,
+    "sourceApis": [
+      28,
+      31,
+      37
+    ],
+    "sourceCasesPerApi": 22,
+    "sourceResults": {
+      "28": {
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "31": {
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "37": {
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  }
+}

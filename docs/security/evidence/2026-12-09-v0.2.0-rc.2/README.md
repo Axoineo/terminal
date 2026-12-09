@@ -1,5 +1,11 @@
 # Lightweight 0.2.0-rc.2 evidence
 
+**Known qualification gap:** rc.2's Python install hook cleared `LD_PRELOAD`,
+emitted a traceback, then returned success. The version probes below did not
+reject that output. The [rc.3 regression](../2026-12-09-v0.2.0-rc.3/README.md)
+reproduces and corrects this; the earlier results do not prove clean Python
+maintenance.
+
 Application source `76a37c6f866e9c4a1cb3636fd13547b3b1200b2f`. The
 [release record](../../../releases/0.2.0-rc.2.md) describes the size reduction and
 publication boundary. This candidate and both package feeds remain private drafts.
