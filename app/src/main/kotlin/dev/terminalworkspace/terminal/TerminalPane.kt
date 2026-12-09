@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.toArgb
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.Dispatchers
@@ -63,7 +64,9 @@ class TerminalSessionState(
         onClipboardCopy = null,
         inlineImages = InlineImages.Off,
         autoDetectUrls = false,
-    ).apply { setAnsiPalette(TerminalPalette.ansiColors()) })
+    ).apply {
+        applyColorScheme(TerminalPalette.ansiColors(), TerminalPalette.Foreground.toArgb(), TerminalPalette.Terminal.toArgb())
+    })
 
     /**
      * Starts a genuinely new upstream engine, including parser, modes, decoder, and history. The
