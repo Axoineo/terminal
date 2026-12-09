@@ -21,7 +21,8 @@ def hierarchy():
 
 
 def find(attribute, value):
-    deadline = time.monotonic() + 25
+    # Runtime startup and accessibility publication can be slow on older CI images.
+    deadline = time.monotonic() + 90
     last_error = None
     while time.monotonic() < deadline:
         try:
@@ -81,4 +82,21 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        # Preserve the actual screen on failure instead of just the missing label.
+        output = argparse.ArgumentParser(add_help=False)
+        output.add_argument("--output", type=Path, required=True)
+        args, _ = output.parse_known_args()
+        args.output.mkdir(parents=True, exist_ok=True)
+        for name, command in (
+            ("capture-failure.png", ("exec-out", "screencap", "-p")),
+            ("capture-failure.xml", ("shell", "cat", "/data/local/tmp/terminal-ui.xml")),
+            ("capture-failure-logcat.txt", ("logcat", "-d", "-t", "400")),
+        ):
+            try:
+                (args.output / name).write_bytes(adb(*command))
+            except (OSError, subprocess.SubprocessError):
+                pass
+        raise
