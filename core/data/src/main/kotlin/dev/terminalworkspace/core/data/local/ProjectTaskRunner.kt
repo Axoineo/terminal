@@ -19,11 +19,12 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-data class TaskRun(val id: TaskId, val command: String, val running: Boolean, val message: String, val output: String = "")
+data class TaskRun(val id: TaskId, val workspaceId: WorkspaceId, val command: String, val running: Boolean, val message: String, val output: String = "")
 
 /** App-scoped single task. Restart reconciliation marks interrupted saved work unknown; never replays. */
 class ProjectTaskRunner(
@@ -42,7 +43,7 @@ class ProjectTaskRunner(
         check(job?.isActive != true) { "Stop the current task first" }
         require(command.isNotBlank() && command.length <= 8192 && '\u0000' !in command)
         val id = TaskId(UUID.randomUUID().toString())
-        mutable.value = TaskRun(id, command, true, "Preparing…")
+        mutable.value = TaskRun(id, workspace, command, true, "Preparing…")
         job = scope.launch {
             var started = false
             var client: LocalShellClient? = null
@@ -65,7 +66,7 @@ class ProjectTaskRunner(
                 client = shell
                 if (save) journal.applyEvent(id, TaskEvent.Started, now())
                 started = true
-                mutable.value = TaskRun(id, command, true, "Running in this project")
+                mutable.value = TaskRun(id, workspace, command, true, "Running")
                 reader = launch {
                     shell.output.collect { bytes ->
                         val count = minOf(bytes.size, MAX_OUTPUT - capture.size())
@@ -84,15 +85,20 @@ class ProjectTaskRunner(
                 saved?.fd?.sync()
                 check(result is LocalShellState.Exited) { "Task outcome is unknown" }
                 if (save) journal.applyEvent(id, TaskEvent.Completed(result.exitCode), now())
-                mutable.value = TaskRun(id, command, false, "Exited ${result.exitCode}" + if (truncated) " · first 256 KiB shown" else "", display(capture.toByteArray()))
-                if (save) prune()
+                mutable.value = TaskRun(id, workspace, command, false, "Exited ${result.exitCode}" + if (truncated) " · first 256 KiB shown" else "", display(capture.toByteArray()))
+                if (save) try { prune() } catch (cleanup: Exception) {
+                    // Completion is already confirmed and saved. Retention failure cannot erase it.
+                    if (cleanup !is CancellationException) mutable.update { current ->
+                        if (current?.id == id) current.copy(message = current.message + " · history cleanup pending") else current
+                    }
+                }
             } catch (error: Exception) {
                 withContext(NonCancellable) {
                     client?.disconnect()
                     reader?.cancelAndJoin()
                     runCatching { saved?.fd?.sync() }
                     if (save && started) runCatching { journal.applyEvent(id, TaskEvent.ConnectionLost, now()) }
-                    mutable.value = TaskRun(id, command, false,
+                    mutable.value = TaskRun(id, workspace, command, false,
                         if (started) "Completion unknown · check the project before running again"
                         else "Task did not start: ${error.message ?: "environment unavailable"}", display(capture.toByteArray()))
                 }
@@ -108,7 +114,11 @@ class ProjectTaskRunner(
     }
     suspend fun delete(id: TaskId) = withContext(Dispatchers.IO) {
         check(mutable.value?.let { it.id != id || !it.running } != false) { "Stop this task before deleting it" }
-        journal.delete(id); File(outputs, id.value).delete(); Unit
+        journal.delete(id)
+        val file = File(outputs, id.value)
+        check(!file.exists() || file.delete()) { "Saved output could not be removed" }
+        mutable.update { if (it?.id == id && !it.running) null else it }
+        Unit
     }
     private suspend fun prune() {
         journal.expiredIds().forEach { raw -> journal.delete(TaskId(raw)); File(outputs, raw).delete() }

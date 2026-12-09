@@ -38,6 +38,9 @@ class WorkspaceViewModel(private val app: Application, private val container: Ap
     var runtimeReport by mutableStateOf("Check the tools installed on this device."); private set
     var savedOutput by mutableStateOf<String?>(null); private set
     var draftPaths by mutableStateOf(emptyList<String>()); private set
+    // Keep an unsubmitted command across navigation/rotation, without writing secrets to disk.
+    var taskCommand by mutableStateOf("")
+    var saveTaskOutput by mutableStateOf(false)
     val dirty: Boolean get() = document?.text?.let { it != editorText } == true
     private var draftJob: Job? = null
     private val draftStorageLock = Any()
@@ -61,6 +64,7 @@ class WorkspaceViewModel(private val app: Application, private val container: Ap
         check(!dirty) { "Save or close the current draft before changing projects" }
         check(value.backend == BackendKind.LOCAL_MANAGED) { "Open remote work using SSH in Terminal" }
         val listing = io { container.projects.list(value.id) }
+        if (project?.id != value.id) { taskCommand = ""; saveTaskOutput = false }
         project = value; folder = ""; entries = listing; document = null; editorText = ""
         draftPaths = io { readDraftPaths(value.id) }
         val draft = draftPaths.firstOrNull()?.let { path -> io { readDraft(value.id, path) } }

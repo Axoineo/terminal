@@ -90,10 +90,15 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
             else startShell = root
         }
     }
-    LaunchedEffect(startShell, console.busy) {
+    LaunchedEffect(startShell, console.busy, console.destination) {
         val directory = startShell
-        if (directory != null && !console.busy) {
+        if (directory != null && console.destination != ConsoleDestination.LOCAL) {
             console.selectDestination(ConsoleDestination.LOCAL)
+            // Selection may start asynchronous teardown even after a failed connection.
+            // Keep the pending project until the selected local destination is ready.
+            return@LaunchedEffect
+        }
+        if (directory != null && !console.busy) {
             console.startLocal(directory); startShell = null; tab = WorkspaceTab.TERMINAL
         }
     }
@@ -178,6 +183,7 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
                     item { PageTitle("Activity", "Know what ran. Keep what matters.") }
                     task?.let { current -> item { WorkspaceCard {
                         Text(if (current.running) "Current task" else "Latest task", style = MaterialTheme.typography.titleMedium)
+                        Text(projects.find { it.id == current.workspaceId }?.name ?: "Project", color = MaterialTheme.colorScheme.primary)
                         SelectionContainer { Text(current.command, fontFamily = FontFamily.Monospace) }
                         Text(current.message, color = MaterialTheme.colorScheme.primary)
                         if (current.running) TextButton(onClick = model::stopTask) { Text("Stop task") }
@@ -264,8 +270,8 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
 @Composable
 private fun ProjectDetail(model: WorkspaceViewModel, projects: List<Workspace>, prompt: (String) -> Unit, terminal: () -> Unit, export: () -> Unit, import: () -> Unit) {
     val task by model.task.collectAsStateWithLifecycle()
-    var command by remember { mutableStateOf("") }
-    var saveOutput by remember { mutableStateOf(false) }
+    val command = model.taskCommand
+    val saveOutput = model.saveTaskOutput
     var showProjects by remember { mutableStateOf(false) }
     var showDrafts by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().imePadding()) {
@@ -321,18 +327,20 @@ private fun ProjectDetail(model: WorkspaceViewModel, projects: List<Workspace>, 
             item { WorkspaceCard {
                 Text("Run a project task", style = MaterialTheme.typography.titleMedium)
                 Text("Runs in this project folder. Save the intent and output when you need a record. Interactive tools belong in Terminal.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
-                OutlinedTextField(command, { if (it.length <= 8192) command = it }, label = { Text("Command") },
+                OutlinedTextField(command, { if (it.length <= 8192) model.taskCommand = it }, label = { Text("Command") },
                     modifier = Modifier.fillMaxWidth().testTag("task_command"), enabled = !model.busy && task?.running != true,
                     keyboardOptions = KeyboardOptions(autoCorrectEnabled = false), textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
                 Row(Modifier.fillMaxWidth().toggleable(value = saveOutput, enabled = task?.running != true, role = Role.Checkbox,
-                    onValueChange = { saveOutput = it }), verticalAlignment = Alignment.CenterVertically) {
+                    onValueChange = { model.saveTaskOutput = it }), verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(saveOutput, onCheckedChange = null, enabled = task?.running != true)
                     Text("Save task and output")
                 }
                 if (saveOutput) Text("Commands and output may contain secrets. Latest 100 tasks; first 256 KiB each. Nothing runs again automatically.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Button(onClick = { model.run(command, saveOutput) }, enabled = command.isNotBlank() && !model.busy && task?.running != true,
+                Button(onClick = { model.run(model.taskCommand, model.saveTaskOutput) }, enabled = command.isNotBlank() && !model.busy && task?.running != true,
                     modifier = Modifier.fillMaxWidth().testTag("run_task")) { Text("Run task") }
-                task?.let { current ->
+                if (task?.running == true && task?.workspaceId != model.project?.id)
+                    Text("A task is running in another project. Open Activity to inspect or stop it.", style = MaterialTheme.typography.bodySmall)
+                task?.takeIf { it.workspaceId == model.project?.id }?.let { current ->
                     Text(current.message, color = MaterialTheme.colorScheme.primary)
                     if (current.running) TextButton(onClick = model::stopTask) { Text("Stop task") }
                     if (current.output.isNotEmpty()) OutputText(current.output, "Task output", 180)

@@ -107,7 +107,9 @@ class RuntimeExecutionTest {
             client.send(("pkg update && pkg install -y python python-pip git curl openssh nano tmux make && " +
                 "pip --version && git --version && curl --version >/dev/null && ssh -V && " +
                 "nano --version >/dev/null && tmux -V && make --version >/dev/null && " +
-                "python -c \"import json, sqlite3, ssl, subprocess; print('__PYTHON:' + str(2 + 2)); " +
+                "python -c \"import json, sqlite3, ssl, subprocess; " +
+                "assert ssl.create_default_context().cert_store_stats()['x509_ca'] > 0, 'Missing default CA certificates'; " +
+                "print('__PYTHON:' + str(2 + 2)); " +
                 "print('__CHILD:' + subprocess.check_output(['uname', '-s'], text=True).strip())\" && " +
                 "printf '__TOOLS:%s\\n' ready\r").toByteArray())
             withTimeout(240_000) {
