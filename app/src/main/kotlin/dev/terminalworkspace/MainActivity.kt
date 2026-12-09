@@ -420,7 +420,7 @@ private fun ThirdPartyNotices(onClose: () -> Unit) {
         Surface(Modifier.fillMaxSize(), color = TerminalPalette.Panel, contentColor = TerminalPalette.Foreground) {
             Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Third-party notices", style = MaterialTheme.typography.titleLarge)
-                TextButton(onClick = onClose) { Text("Close") }
+                TextButton(onClick = onClose) { Text("Close", color = TerminalPalette.Accent) }
                 SelectionContainer(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())) {
                     Text(notices ?: "Loading packaged notices…", style = MaterialTheme.typography.bodySmall)
                 }
@@ -442,7 +442,7 @@ internal fun HistoryViewer(output: SavedSessionOutput, onClose: () -> Unit) {
                     Text("${output.session.username}@${output.session.host}:${output.session.port}")
                     Text("${output.session.state}. Command outcomes are not recorded.${if (output.session.truncated) " Only the first 256 KiB is available." else ""}",
                         style = MaterialTheme.typography.bodySmall, color = TerminalPalette.Muted)
-                    TextButton(onClick = onClose) { Text("Close") }
+                    TextButton(onClick = onClose) { Text("Close", color = TerminalPalette.Accent) }
                 }
                 TerminalPane(terminal, Modifier.fillMaxWidth().weight(1f), keyboardEnabled = false, showSoftKeyboard = false)
             }
