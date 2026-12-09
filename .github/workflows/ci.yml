@@ -14,6 +14,10 @@ on:
         description: Optional JSON API list for a targeted check, for example [37]
         type: string
         default: ''
+      design_preview:
+        description: Capture real terminal sample output and its appearance in system dark mode
+        type: boolean
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
@@ -170,7 +174,7 @@ jobs:
           PY
           ./gradlew :core:data:connectedDebugAndroidTest :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.sshFixture=true ${{ inputs.runtime_run_id && '-Pandroid.testInstrumentationRunnerArguments.runtimeFixture=true' || '' }} --no-daemon --console=plain
       - name: Capture phone layouts
-        run: python3 scripts/testing/capture_phone_screens.py --output /tmp/phone-screenshots
+        run: python3 scripts/testing/capture_phone_screens.py --output /tmp/phone-screenshots ${{ inputs.design_preview && '--design-preview' || '' }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

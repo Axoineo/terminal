@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 112" role="img" aria-labelledby="title description">
-  <title id="title">Terminal</title>
-  <desc id="description">A terminal prompt and teal cursor beside the project name.</desc>
-  <rect x="12" y="16" width="80" height="80" rx="22" fill="#0F172A" stroke="#334155"/>
-  <path d="M34 41 49 56 34 71" fill="none" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M59 71h17" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round"/>
-  <text x="114" y="55" fill="#F1F5F9" font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">Terminal</text>
-  <text x="116" y="80" fill="#94A3B8" font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" letter-spacing="2">ANDROID · SSH · SAVED OUTPUT</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 112" role="img" aria-labelledby="title desc">
+<title id="title">Terminal</title><desc id="desc">A forest-green workspace mark beside the Terminal name.</desc>
+<g transform="translate(12 16) scale(1.25)"><path fill="#176B45" d="M18,0 H46 C56,0 64,8 64,18 V46 C64,56 56,64 46,64 H18 C8,64 0,56 0,46 V18 C0,8 8,0 18,0 Z"/><path fill="none" stroke="#FFFFFF" opacity="0.55" stroke-width="2.5" stroke-linecap="round" d="M22,19 V18 Q22,12 28,12 H47 Q53,12 53,18 V37 Q53,43 48,43"/><path fill="#FFFFFF" fill-rule="evenodd" d="M16,22 H41 Q47,22 47,28 V45 Q47,51 41,51 H16 Q10,51 10,45 V28 Q10,22 16,22 Z M20,29 L27.5,36.5 L20,44 L17.5,41.5 L22.5,36.5 L17.5,31.5 Z M30,41 H38 Q39.5,41 39.5,42.5 Q39.5,44 38,44 H30 Q28.5,44 28.5,42.5 Q28.5,41 30,41 Z"/></g>
+<text x="113" y="60" fill="#F1F5EE" font-family="DejaVu Sans, system-ui, -apple-system, sans-serif" font-size="36" font-weight="600" letter-spacing="-1.3">Terminal</text>
+<text x="115" y="81" fill="#B9C6BB" font-family="DejaVu Sans, system-ui, sans-serif" font-size="10" font-weight="500" letter-spacing="1.2">YOUR WORK. ALL TOGETHER.</text>
 </svg>

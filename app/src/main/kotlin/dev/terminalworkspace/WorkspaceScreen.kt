@@ -4,6 +4,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.LocalActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.toggleable
@@ -29,6 +31,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -76,7 +79,13 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { it?.let(model::export) }
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     val activity = LocalActivity.current
-    val darkBars = isSystemInDarkTheme() || tab == WorkspaceTab.TERMINAL
+    val onTerminal = tab == WorkspaceTab.TERMINAL
+    val darkBars = isSystemInDarkTheme() && !onTerminal
+    val barSurface = if (onTerminal) dev.terminalworkspace.theme.TerminalPalette.Background else MaterialTheme.colorScheme.surface
+    val barAccent = if (onTerminal) dev.terminalworkspace.theme.TerminalPalette.Accent else MaterialTheme.colorScheme.primary
+    val barMuted = if (onTerminal) dev.terminalworkspace.theme.TerminalPalette.Muted else MaterialTheme.colorScheme.onSurfaceVariant
+    val barSelection = if (onTerminal) dev.terminalworkspace.theme.TerminalPalette.Selection else MaterialTheme.colorScheme.primaryContainer
+    val barOutline = if (onTerminal) dev.terminalworkspace.theme.TerminalPalette.Outline else MaterialTheme.colorScheme.outlineVariant
     SideEffect {
         activity?.window?.let { window -> WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = !darkBars
@@ -105,13 +114,17 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
     Scaffold(containerColor = if (tab == WorkspaceTab.TERMINAL) dev.terminalworkspace.theme.TerminalPalette.Background else MaterialTheme.colorScheme.background,
         bottomBar = {
             if (!imeVisible) Surface(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
-                shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 2.dp, shadowElevation = 3.dp) {
+                shape = RoundedCornerShape(28.dp), color = barSurface, border = BorderStroke(1.dp, barOutline),
+                tonalElevation = 0.dp, shadowElevation = 2.dp) {
                 Row(Modifier.fillMaxWidth().padding(4.dp)) {
                     WorkspaceTab.entries.forEach { item ->
                         NavigationBarItem(selected = tab == item, onClick = { tab = item },
-                            icon = { WorkspaceIcon(item.ordinal, MaterialTheme.colorScheme.primary) },
-                            label = { Text(item.title, maxLines = 1, fontSize = 10.sp) },
-                            colors = NavigationBarItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer),
+                            icon = { WorkspaceIcon(item.ordinal, if (tab == item) barAccent else barMuted) },
+                            label = { Text(item.title, maxLines = 1, fontSize = 10.sp,
+                                fontWeight = if (tab == item) FontWeight.SemiBold else FontWeight.Normal) },
+                            colors = NavigationBarItemDefaults.colors(indicatorColor = barSelection,
+                                selectedIconColor = barAccent, selectedTextColor = barAccent,
+                                unselectedIconColor = barMuted, unselectedTextColor = barMuted),
                             modifier = Modifier.testTag("tab_${item.name.lowercase()}"))
                     }
                 }
@@ -128,34 +141,41 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
             }
             if (model.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             when (tab) {
-                WorkspaceTab.HOME -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                WorkspaceTab.HOME -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                     item {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text("TERMINAL", style = MaterialTheme.typography.labelLarge, letterSpacing = 3.sp, modifier = Modifier.weight(1f))
+                            Image(painterResource(R.drawable.ic_brand_mark), contentDescription = null, modifier = Modifier.size(38.dp))
+                            Text("Terminal", fontSize = 19.sp, fontWeight = FontWeight.SemiBold,
+                                letterSpacing = (-0.5).sp, modifier = Modifier.weight(1f).padding(start = 10.dp))
                             Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {
-                                Text("ON DEVICE", Modifier.padding(horizontal = 12.dp, vertical = 8.dp), fontSize = 10.sp, color = MaterialTheme.colorScheme.primary)
+                                Text("ON DEVICE", Modifier.padding(horizontal = 11.dp, vertical = 8.dp), fontSize = 9.sp,
+                                    letterSpacing = 0.7.sp, color = MaterialTheme.colorScheme.primary)
                             }
                         }
                     }
                     item { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text("Your workspace.\nReady anywhere.", fontSize = 36.sp, lineHeight = 40.sp, fontWeight = FontWeight.SemiBold,
-                            letterSpacing = (-1.4).sp, modifier = Modifier.semantics { heading() })
-                        Text("Keep your files, tools and progress together.", color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 23.sp)
+                        Text("Your workspace.", fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.SemiBold,
+                            letterSpacing = (-1.1).sp, modifier = Modifier.semantics { heading() })
+                        Text("Files, tools and progress. Together.", color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 15.sp, lineHeight = 22.sp)
                     } }
                     item { WorkspaceCard {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             IconTile(1)
                             Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                                Text("PICK UP WHERE YOU LEFT OFF", color = MaterialTheme.colorScheme.primary, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
-                                Text(model.project?.name ?: "A place for your next idea", fontSize = 21.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
+                                Text(if (model.project == null) "START HERE" else "PICK UP WHERE YOU LEFT OFF",
+                                    color = MaterialTheme.colorScheme.primary, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                                Text(model.project?.name ?: "Make it yours", fontSize = 22.sp,
+                                    fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 5.dp))
                             }
                         }
-                        Text("One project folder for your editor and commands. Your work stays on this device.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Edit and run in the same folder.", fontSize = 14.sp,
+                            lineHeight = 21.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Button(onClick = { tab = WorkspaceTab.PROJECTS }, Modifier.fillMaxWidth()) { Text(if (model.project == null) "Open projects" else "Continue project") }
                     } }
                     item { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        QuickCard("Terminal", "Local tools & SSH", 2, Modifier.weight(1f)) { tab = WorkspaceTab.TERMINAL }
-                        QuickCard("Activity", "Keep the evidence", 3, Modifier.weight(1f)) { tab = WorkspaceTab.ACTIVITY }
+                        QuickCard("Terminal", "Commands & SSH", 2, Modifier.weight(1f)) { tab = WorkspaceTab.TERMINAL }
+                        QuickCard("Activity", "Saved output", 3, Modifier.weight(1f)) { tab = WorkspaceTab.ACTIVITY }
                     } }
                     item { SectionTitle("Your projects", "${projects.count { it.backend == BackendKind.LOCAL_MANAGED }} on this device") }
                     items(projects.filter { it.backend == BackendKind.LOCAL_MANAGED }.take(3), key = { it.id.value }) { project ->
@@ -236,7 +256,7 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
                         Text("A backup you control", style = MaterialTheme.typography.titleLarge)
                         Text("Project backups contain saved project files and checksums. Restore verifies them in a separate folder and creates a new project. Files may contain secrets; choose where to save the archive.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                         TextButton(onClick = { restore.launch(arrayOf("application/zip", "application/octet-stream")) }, enabled = !model.busy) { Text("Restore project backup") }
-                        Text("Version 0.2.0-rc.1", style = MaterialTheme.typography.labelSmall)
+                        Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelSmall)
                     } }
                 }
             }
@@ -382,7 +402,8 @@ private fun TaskCard(task: JournalTask, project: String, model: WorkspaceViewMod
 }
 
 @Composable private fun WorkspaceCard(content: @Composable ColumnScope.() -> Unit) {
-    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface) {
+    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
     }
 }
@@ -416,8 +437,9 @@ private fun TaskCard(task: JournalTask, project: String, model: WorkspaceViewMod
     }
 }
 @Composable private fun QuickCard(title: String, subtitle: String, kind: Int, modifier: Modifier, onClick: () -> Unit) {
-    Surface(onClick = onClick, modifier = modifier, shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Surface(onClick = onClick, modifier = modifier, shape = RoundedCornerShape(22.dp), color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             WorkspaceIcon(kind, MaterialTheme.colorScheme.primary)
             Text(title, fontWeight = FontWeight.SemiBold)
             Text(subtitle, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)

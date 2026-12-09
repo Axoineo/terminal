@@ -5,6 +5,7 @@ import argparse
 import hashlib
 from pathlib import Path
 import re
+import shlex
 import subprocess
 import time
 import xml.etree.ElementTree as ET
@@ -51,7 +52,17 @@ def tap(attribute, value):
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
 
-def capture_workspace_variants(output, package):
+def terminal_theme_preview(output, name):
+    # Disposable emulator only: real shell output demonstrates the default ink
+    # and the indexed warning/error colors, without touching project files.
+    command = "printf 'Terminal\\nReady for your next idea.\\n\\n\\033[31mErrors stay distinct.\\033[0m\\n\\033[33mWarnings stay readable.\\033[0m\\n'"
+    adb("shell", "input", "text", shlex.quote(command.replace(" ", "%s")))
+    adb("shell", "input", "keyevent", "66")
+    time.sleep(2)
+    (output / name).write_bytes(adb("exec-out", "screencap", "-p"))
+
+
+def capture_workspace_variants(output, package, design_preview=False):
     """Capture the shipped colors and larger type on the disposable device."""
     try:
         adb("shell", "settings", "put", "system", "font_scale", "1.3")
@@ -63,6 +74,13 @@ def capture_workspace_variants(output, package):
             time.sleep(1)
             name = "dark" if mode == "yes" else "light"
             (output / f"workspace-home-{name}-large-type.png").write_bytes(adb("exec-out", "screencap", "-p"))
+            if design_preview and mode == "yes":
+                # Home's brand name also reads Terminal; use the navigation
+                # from Tools, where that label unambiguously names the tab.
+                tap("text", "Tools")
+                tap("text", "Terminal")
+                find("text", "Keyboard")
+                terminal_theme_preview(output, "terminal-system-dark-large-type.png")
     finally:
         adb("shell", "settings", "put", "system", "font_scale", "1.0")
         adb("shell", "cmd", "uimode", "night", "no")
@@ -74,6 +92,7 @@ def main():
     parser.add_argument("--apk", type=Path, default=Path("app/build/outputs/apk/debug/app-debug.apk"))
     parser.add_argument("--package", default="io.github.axoineo.terminal.debug")
     parser.add_argument("--already-installed", action="store_true", help="Verify the installed APK hash and capture without reinstalling it")
+    parser.add_argument("--design-preview", action="store_true", help="Capture real sample output and terminal colors in system dark mode")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_.]+", args.package):
         parser.error("Invalid Android package name")
@@ -107,7 +126,7 @@ def main():
         time.sleep(3)
         (args.output / "local-terminal.png").write_bytes(adb("exec-out", "screencap", "-p"))
         if int(adb("shell", "getprop", "ro.build.version.sdk").strip()) >= 28:
-            capture_workspace_variants(args.output, args.package)
+            capture_workspace_variants(args.output, args.package, args.design_preview)
         return
     find("text", "Keyboard")
     time.sleep(1)
@@ -121,7 +140,9 @@ def main():
     tap("text", "Keyboard")
     time.sleep(2)
     (args.output / "terminal-keyboard.png").write_bytes(adb("exec-out", "screencap", "-p"))
-    capture_workspace_variants(args.output, args.package)
+    if args.design_preview:
+        terminal_theme_preview(args.output, "terminal-theme-preview.png")
+    capture_workspace_variants(args.output, args.package, args.design_preview)
 
 
 if __name__ == "__main__":

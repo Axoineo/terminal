@@ -9,6 +9,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.Dispatchers
@@ -62,7 +63,7 @@ class TerminalSessionState(
         onClipboardCopy = null,
         inlineImages = InlineImages.Off,
         autoDetectUrls = false,
-    ))
+    ).apply { setAnsiPalette(TerminalPalette.ansiColors()) })
 
     /**
      * Starts a genuinely new upstream engine, including parser, modes, decoder, and history. The
@@ -205,8 +206,11 @@ fun TerminalPane(
             modifier = modifier,
             keyboardEnabled = keyboardEnabled,
             showSoftKeyboard = showSoftKeyboard,
+            initialFontSize = 12.sp,
             backgroundColor = TerminalPalette.Terminal,
             foregroundColor = TerminalPalette.Foreground,
+            selectionBackgroundColor = TerminalPalette.Accent,
+            selectionForegroundColor = TerminalPalette.Terminal,
             onHyperlinkClick = {},
             onPasteRequest = if (keyboardEnabled) onPasteRequest else null,
             onImeVisibilityChanged = onImeVisibilityChanged,

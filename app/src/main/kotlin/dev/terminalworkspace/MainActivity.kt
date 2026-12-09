@@ -13,6 +13,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
@@ -82,6 +84,7 @@ import dev.terminalworkspace.terminal.TerminalPane
 import dev.terminalworkspace.terminal.TerminalSessionState
 import dev.terminalworkspace.theme.TerminalPalette
 import dev.terminalworkspace.theme.TerminalWorkspaceTheme
+import androidx.compose.ui.res.painterResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.connectbot.terminal.VTermKey
@@ -175,6 +178,8 @@ internal fun ConsoleScreen(model: SshConsoleViewModel) {
         Column(Modifier.fillMaxSize().padding(insets)) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 4.dp),
                 verticalAlignment = Alignment.CenterVertically) {
+                Image(painterResource(R.drawable.ic_brand_mark), contentDescription = null, modifier = Modifier.size(28.dp))
+                androidx.compose.foundation.layout.Spacer(Modifier.width(10.dp))
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f).semantics { heading() })
                 if (terminalVisible && (model.busy || model.connected)) {
