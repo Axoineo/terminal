@@ -7,7 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -36,6 +36,7 @@ class ConsoleInteractionTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
     @Test fun keyboardReopensAndLocalCommandsExecuteBeforeAndAfterRotation() {
+        compose.onNodeWithTag("tab_terminal").performClick()
         val model = currentModel()
         await { model.destination == ConsoleDestination.LOCAL && model.connected }
         compose.onNodeWithTag("keyboard_button").assertIsDisplayed().performClick()
@@ -58,6 +59,7 @@ class ConsoleInteractionTest {
     }
 
     @Test fun sshFormAcceptsExactInputAndNoticesCanBeOpenedAndClosed() {
+        compose.onNodeWithTag("tab_terminal").performClick()
         val model = currentModel()
         await { model.connected }
         compose.onNodeWithTag("destination_ssh").performClick()
@@ -146,7 +148,7 @@ class ConsoleInteractionTest {
     }
 
     private fun await(condition: () -> Boolean) {
-        compose.waitUntil(timeoutMillis = 20_000) { onMain(condition) }
+        compose.waitUntil(timeoutMillis = 90_000) { onMain(condition) }
     }
 
     private fun <T> onMain(action: () -> T): T {

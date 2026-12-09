@@ -1,0 +1,26 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: Terminal
+Label: Terminal packages
+Suite: terminal
+Date: Wed, 09 Dec 2026 05:10:00 +0000
+Description: Immutable app-specific Terminal package snapshot
+SHA256:
+ 2f0ce294f139df5283189cee3cd899fa139380139ce9d64e862e52aad11e4f0c 37661 Packages
+ b1600d752bdddc71541737c2eea076db2b9b964d31adf0e6945f2f18aaf42893 11840 Packages.gz
+
+-----BEGIN PGP SIGNATURE-----
+
+iQGzBAEBCAAdFiEE6Rc7kaS7Hj+4uO+P8qbQCkVgmtMFAmsY4qgACgkQ8qbQCkVg
+mtOSpwv/ZuVINHIfnnes4wYoVNpCG94X6kTT76zFU0m5ZUMUA43282paPUiyZW22
+ozPuR9Y1fPNtoF5plMVbr3xFp9K8uUXmXAoHvNNX209CzTIptbIG03/PLfqQqjxe
+52DHBVqU567A6rvDqyengsO1mksGeNNHlbDfNV3XDj5EmWlzNBoEmkNcIVmU+BtV
+rIFcVOdh3znGeTy5HXm6MAyyQ4vI0kTRS92Geg7SRzhZeah2EfG5Rb68O/vCBL8P
+xchaQLtpNlXW+RLE7j23+Nblf46o2vj/qjn5I9Z8dQ91oQ0mJW2dQ5asVSQOd35G
+Xrsh0sOWAFzAgU5dhp5iyNqqASXOQPhf+XuTZTm4eQy8VXiP5m4/ZgfkS2B+rxsY
+FZ7apgUgJG+SKn/pr2/QYZP/oAbUvJIaOoUkp+hjaKW19YiScXdr9fqSe8wiHkwd
+UKaTFvNl/RdQUVDlMK/k3ZPOOPS5VpzALv+tFMaDB+eQM6sJWHayAu0ZzAJqbV3A
+JKdhj6iQ
+=cwAv
+-----END PGP SIGNATURE-----

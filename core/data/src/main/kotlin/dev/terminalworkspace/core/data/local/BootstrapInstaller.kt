@@ -23,14 +23,52 @@ class BootstrapInstaller(
 ) {
     data class Installation(val prefix: File, val revision: String, val abi: String)
 
-    fun prepare(): Installation = synchronized(installationLock) {
-        filesDirectory.mkdirs()
-        FileOutputStream(File(filesDirectory, ".runtime-install.lock"), true).channel.use { channel ->
-            channel.lock().use { install() }
+    fun prepare(): Installation = locked { install() }
+
+    /** Explicit repair: stage the APK baseline first and retain installed packages for rollback. */
+    fun repair(verify: (Installation) -> Unit): Installation = locked {
+        check(!File(filesDirectory, "usr.previous").exists()) { "A previous runtime is retained. Restore or remove it before repairing again." }
+        install(replace = true, verify = verify)
+    }
+
+    fun restorePrevious(verify: (Installation) -> Unit): Installation = locked {
+        val prefix = File(filesDirectory, "usr")
+        val previous = File(filesDirectory, "usr.previous")
+        val swap = File(filesDirectory, ".runtime-swap")
+        check(previous.isDirectory && !swap.exists()) { "No previous runtime is available" }
+        check(prefix.renameTo(swap)) { "Cannot move the current runtime" }
+        try {
+            check(previous.renameTo(prefix)) { "Cannot restore the previous runtime" }
+            val restored = install().also(verify)
+            check(swap.renameTo(previous)) { "Cannot retain the replaced runtime" }
+            restored
+        } catch (error: Exception) {
+            if (prefix.exists()) prefix.renameTo(previous)
+            swap.renameTo(prefix)
+            throw error
         }
     }
 
-    private fun install(): Installation {
+    fun removePrevious() = locked { removeStaging(File(filesDirectory, "usr.previous")) }
+
+    private fun <T> locked(action: () -> T): T = synchronized(installationLock) {
+        filesDirectory.mkdirs()
+        FileOutputStream(File(filesDirectory, ".runtime-install.lock"), true).channel.use { channel ->
+            channel.lock().use {
+                // Recover an interrupted rollback before exposing a runtime to callers.
+                val swap = File(filesDirectory, ".runtime-swap")
+                if (swap.exists()) {
+                    val prefix = File(filesDirectory, "usr")
+                    val previous = File(filesDirectory, "usr.previous")
+                    if (prefix.exists()) check(!previous.exists() && prefix.renameTo(previous)) { "Runtime recovery needs attention; all directories were preserved" }
+                    check(swap.renameTo(prefix)) { "Cannot recover the interrupted runtime switch" }
+                }
+                action()
+            }
+        }
+    }
+
+    private fun install(replace: Boolean = false, verify: (Installation) -> Unit = {}): Installation {
         val manifest = Properties().apply { openAsset("runtime/bootstrap.properties").use(::load) }
         requireProperty(manifest, "format", "1")
         requireProperty(manifest, "applicationId", applicationId)
@@ -44,13 +82,22 @@ class BootstrapInstaller(
         if (!digest.matches(Regex("[a-f0-9]{64}"))) throw IOException("Invalid bootstrap digest")
         val revision = manifest.getProperty("revision")?.takeIf { it.matches(Regex("[A-Za-z0-9._+-]{1,128}")) }
             ?: throw IOException("Invalid bootstrap revision")
+        // Some native tools (including termux-auth/OpenSSH) compile in files/home.
+        // Keep that path compatible with our existing HOME without moving user files.
+        val toolHome = File(filesDirectory, "home")
+        if (!Files.exists(toolHome.toPath(), NOFOLLOW_LINKS)) {
+            val localHome = File(filesDirectory, "local-home")
+            if (!localHome.isDirectory && !localHome.mkdirs()) throw IOException("Cannot prepare the local home directory")
+            Files.createSymbolicLink(toolHome.toPath(), java.nio.file.Paths.get("local-home"))
+        }
         val marker = File(prefix, MARKER)
-        if (prefix.exists()) {
+        if (prefix.exists() && !replace) {
             if (!marker.isFile) throw IOException("An existing command directory needs repair; its files were preserved")
             val installed = Properties().apply { marker.inputStream().use(::load) }
             requireProperty(installed, "applicationId", applicationId)
             requireProperty(installed, "abi", abi)
             checkCommands(prefix)
+            PythonPackageCompatibility.repair(prefix, prefix, applicationId, abi, manifest.getProperty("compat.python.$abi"), openAsset)
             // An APK update must never replace packages installed or changed by the user.
             return Installation(prefix, installed.getProperty("revision", "unknown"), abi)
         }
@@ -73,11 +120,13 @@ class BootstrapInstaller(
         }
 
         val staging = File(filesDirectory, ".runtime-staging")
+        if (filesDirectory.usableSpace < 128L * 1024 * 1024) throw IOException("Free at least 128 MiB before installing tools")
         removeStaging(staging)
         if (!staging.mkdir()) throw IOException("Cannot create the runtime installation directory")
         try {
             extract(asset, staging, prefix)
             checkCommands(staging)
+            PythonPackageCompatibility.repair(staging, prefix, applicationId, abi, manifest.getProperty("compat.python.$abi"), openAsset)
             Properties().apply {
                 setProperty("format", "1")
                 setProperty("applicationId", applicationId)
@@ -88,8 +137,17 @@ class BootstrapInstaller(
                 properties.store(output, "Installed Terminal command environment")
                 output.fd.sync()
             } }
-            if (!staging.renameTo(prefix)) throw IOException("Cannot activate the command environment")
-            return Installation(prefix, revision, abi)
+            val previous = File(filesDirectory, "usr.previous")
+            val retained = replace && prefix.exists()
+            if (retained && !prefix.renameTo(previous)) throw IOException("Cannot retain the previous runtime")
+            try {
+                if (!staging.renameTo(prefix)) throw IOException("Cannot activate the command environment")
+                return Installation(prefix, revision, abi).also(verify)
+            } catch (error: Exception) {
+                removeStaging(prefix)
+                if (retained && !previous.renameTo(prefix)) throw IOException("Repair failed; the previous runtime remains in usr.previous", error)
+                throw error
+            }
         } finally {
             removeStaging(staging)
         }

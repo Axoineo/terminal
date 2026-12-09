@@ -1,6 +1,6 @@
 # Terminal: product requirements
 
-Status: proposed product requirements, with a limited Android scaffold. Last reviewed: 2026-11-25. Research findings describe documented capabilities or reports; switching behavior and willingness to pay remain hypotheses. Revalidate competitor capabilities, Android policy, and library choices before each release gate.
+Status: original product requirements. At the owner's direction on 8 December 2026, the 0.2.0 candidate resumes the local workspace, task journal and recovery scope. See [candidate scope and evidence](../releases/0.2.0-rc.1.md). Switching behavior and willingness to pay remain hypotheses.
 
 ## Product decision
 
@@ -8,7 +8,7 @@ Build an Android workspace for short, consequential development tasks: open the 
 
 The product must make the location and state of work clear. A local copy, a selected Android document provider, and a remote directory are different locations. Received output, durably saved output, a live connection, and a confirmed command result are different facts.
 
-The first implementation slice integrates an existing SSH client and terminal engine with a Compose connection screen and optional bounded received-output history. This is a smaller validation build than the broader workspace product described below. Mosh, editing, SAF synchronization, backups and remote task recovery remain deferred. Current build/test evidence and limitations are recorded in [implementation status](../implementation-status.md) and the [repository README](../../README.md).
+The published 0.1.2 slice integrated SSH, a terminal engine and optional bounded received-output history. The 0.2.0 candidate adds an app-specific package environment, local project editing/execution, local task evidence, staged project import/backup/restore and runtime rollback. Two-way SAF synchronization, Mosh, SFTP and remote task recovery remain deferred. See [implementation status](../implementation-status.md) for evidence and boundaries.
 
 ## Users and jobs
 

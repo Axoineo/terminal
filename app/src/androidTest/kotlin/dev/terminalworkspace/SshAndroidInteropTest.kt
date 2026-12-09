@@ -96,6 +96,11 @@ class SshAndroidInteropTest {
     private fun requireFixture() {
         assumeTrue("Requires the controlled host fixture; pass -e sshFixture true",
             InstrumentationRegistry.getArguments().getString("sshFixture") == "true")
+        if (android.os.Build.VERSION.SDK_INT >= 37) {
+            val instrumentation = InstrumentationRegistry.getInstrumentation()
+            instrumentation.uiAutomation.grantRuntimePermission(instrumentation.targetContext.packageName,
+                android.Manifest.permission.ACCESS_LOCAL_NETWORK)
+        }
     }
 
     private fun config(password: String) = SshConnectionConfig("10.0.2.2", 22222, "fixture", password.toByteArray())

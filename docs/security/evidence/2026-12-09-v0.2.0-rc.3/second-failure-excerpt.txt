@@ -1,0 +1,14 @@
+Superseded private candidate, source 4eb71ab, exact-APK run 48247375210, API 31.
+The first hook correction exposed a second LD_PRELOAD reset inside debpython.
+
+Traceback (most recent call last):
+  File "/data/data/io.github.axoineo.terminal/files/usr/bin/py3compile", line 323, in <module>
+    main()
+    ~~~~^^
+  File "/data/data/io.github.axoineo.terminal/files/usr/bin/py3compile", line 284, in main
+    pkg_files = tuple(dpf.from_package(options.package))
+  File "/data/data/io.github.axoineo.terminal/files/usr/lib/python3.14/debpython/files.py", line 68, in from_package
+    raise Exception("cannot get content of %s" % package_name)
+Exception: cannot get content of python
+dpkg: error processing package python (--configure):
+ installed python package post-installation script subprocess returned error exit status 1

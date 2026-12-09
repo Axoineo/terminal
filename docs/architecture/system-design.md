@@ -1,5 +1,42 @@
 # System design
 
+## 0.2.0 local workspace extension
+
+The candidate adds `ProjectFiles`, `ProjectArchive` and an application-scoped
+`ProjectTaskRunner`. Projects live under `files/local-home/projects/<workspace-id>`;
+the editor, task shell and project terminal use that same directory. HOME remains
+`files/local-home`, independent of runtime packages in `files/usr`. Per-file drafts,
+previous versions, task output and SSH pins are outside project exports.
+
+When absent, `files/home` becomes a compatibility link to `files/local-home` for
+native tools that compile in a user-home path. Existing alternate home directories
+are preserved rather than merged or overwritten. Runtime repair leaves both paths
+outside the replaceable tool prefix.
+
+Editor saves check the opened digest, stage/sync a replacement and retain previous
+text. Shell writers do not take the editor lock: this is a conflict check and
+recovery copy, not filesystem compare-and-swap. Drafts persist after a 400 ms debounce;
+process death can lose that last interval. Text is valid UTF-8 up to 256 KiB.
+
+Tasks create opted-in intent before starting a one-shot shell, then use its actual
+exit status. Output is capped at 256 KiB and synced before completion is recorded.
+Startup marks previously running tasks completion-unknown. Tasks never replay and
+are not promised to survive Android process death. A PTY screen still does not
+establish individual command results; SSH history remains received output only.
+
+SAF import copies a source tree into staging without changing the source. ZIP
+project backups carry file sizes and SHA-256 hashes. Restore verifies paths,
+duplicates, depth, count, expanded bytes and checksums before activating a NEW
+project. Limits: 2,000 entries, 50 MiB, depth 32. Backup reads files sequentially,
+not a filesystem-wide snapshot of concurrent writes. Export rejects symbolic links.
+
+Explicit repair stages the APK baseline, retains `usr.previous`, activates it and
+executes bash/APT/dpkg to verify it, rolling back on failure. A retained runtime
+must be restored or explicitly removed before another repair. Interrupted swaps
+are reconciled under the installation lock. Project HOME is never replaced.
+
+The original 0.1.2 design below remains historical context.
+
 Product: **Terminal** (`io.github.axoineo.terminal`). Revised **29 November 2026** for the user's preferred fast v1: reuse existing terminal/SSH libraries and deliver a small local/SSH terminal with optional saved SSH received-output history. Advanced project editing, SAF, sync and managed local Linux are later gates. This design does not imply a passing device route; see [implementation status](../implementation-status.md).
 
 ## V1 boundary and adopted components

@@ -16,8 +16,10 @@ import tarfile
 
 if __package__:
     from .pack_bootstrap import ABIS, pack, validate_link, validate_path
+    from .patch_python_package import patch_deb
 else:
     from pack_bootstrap import ABIS, pack, validate_link, validate_path
+    from patch_python_package import patch_deb
 
 
 def fields(control: str) -> dict[str, str]:
@@ -171,7 +173,7 @@ def prepare(debs: Path, destination: Path, application_id: str, arch: str) -> No
     destination.mkdir(parents=True)
     for package in bootstrap:
         install(package, destination, compiled_prefix)
-    for directory in ("var/lib/dpkg/updates", "var/lib/dpkg/triggers", "var/log/apt", "tmp", "etc/apt/sources.list.d", "etc/apt/apt.conf.d"):
+    for directory in ("var/lib/dpkg/updates", "var/lib/dpkg/triggers", "var/log/apt", "tmp", "etc/apt/sources.list.d", "etc/apt/apt.conf.d", "etc/apt/preferences.d"):
         (destination / directory).mkdir(parents=True, exist_ok=True)
     (destination / "var/lib/dpkg/available").touch()
     hook = destination / "lib/libtermux-exec-linker-ld-preload.so"
@@ -189,6 +191,11 @@ def prepare(debs: Path, destination: Path, application_id: str, arch: str) -> No
     for package in packages.values():
         copied = pool / package.path.name
         shutil.copyfile(package.path, copied)
+        if package.metadata["Package"] in ("python", "python-pip"):
+            fixed = copied.with_suffix(".fixed")
+            patch_deb(copied, fixed)
+            fixed.replace(copied)
+            package = Package.read(copied)
         with copied.open("rb") as source:
             sha = hashlib.file_digest(source, "sha256").hexdigest()
         index.append(package.control.rstrip() + f"\nFilename: ./pool/{copied.name}\nSize: {copied.stat().st_size}\nSHA256: {sha}\n\n")

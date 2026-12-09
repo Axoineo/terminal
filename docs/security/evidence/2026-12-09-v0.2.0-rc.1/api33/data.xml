@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="9" failures="0" errors="0" skipped="0" time="4.006" timestamp="2026-12-09T02:47:37" hostname="localhost">
+  <testsuite name="dev.terminalworkspace.core.data.JournalRecoveryTest" tests="2" failures="0" errors="0" skipped="0" time="0.174" timestamp="2026-12-09T02:47:37" hostname="localhost">
+    <properties>
+      <property name="device" value="terminal-test(AVD) - 13" />
+      <property name="flavor" value="" />
+      <property name="project" value=":core:data" />
+    </properties>
+    <testcase name="anotherObserverDoesNotReclassifyWorkStartedInThisProcess" classname="dev.terminalworkspace.core.data.JournalRecoveryTest" time="0.097" />
+    <testcase name="reopenPreservesWorkAndMarksUnconfirmedExecutionUnknown" classname="dev.terminalworkspace.core.data.JournalRecoveryTest" time="0.077" />
+  </testsuite>
+  <testsuite name="dev.terminalworkspace.core.data.SessionHistoryTest" tests="3" failures="0" errors="0" skipped="0" time="0.96" timestamp="2026-12-09T02:47:37" hostname="localhost">
+    <properties>
+      <property name="device" value="terminal-test(AVD) - 13" />
+      <property name="flavor" value="" />
+      <property name="project" value=":core:data" />
+    </properties>
+    <testcase name="versionOneMigrationPreservesExistingWorkspaceAndAddsHistory" classname="dev.terminalworkspace.core.data.SessionHistoryTest" time="0.128" />
+    <testcase name="reopeningPreservesRawBytesAndMarksLiveSessionInterrupted" classname="dev.terminalworkspace.core.data.SessionHistoryTest" time="0.504" />
+    <testcase name="boundedRetentionUsesInsertionOrderWhenClockMovesBackward" classname="dev.terminalworkspace.core.data.SessionHistoryTest" time="0.328" />
+  </testsuite>
+  <testsuite name="dev.terminalworkspace.core.data.local.LocalShellClientTest" tests="4" failures="0" errors="0" skipped="0" time="1.87" timestamp="2026-12-09T02:47:37" hostname="localhost">
+    <properties>
+      <property name="device" value="terminal-test(AVD) - 13" />
+      <property name="flavor" value="" />
+      <property name="project" value=":core:data" />
+    </properties>
+    <testcase name="ctrlCInterruptsForegroundCommandAndKeepsInteractiveShellUsable" classname="dev.terminalworkspace.core.data.local.LocalShellClientTest" time="0.629" />
+    <testcase name="interactivePtyHasPrivateCwdResizesAndReportsShellExit" classname="dev.terminalworkspace.core.data.local.LocalShellClientTest" time="0.733" />
+    <testcase name="cancellingBlockedInputTerminatesAndReapsTheShell" classname="dev.terminalworkspace.core.data.local.LocalShellClientTest" time="0.481" />
+    <testcase name="nativeStartupFailureIsReportedBeforeSuccessAndDoesNotPublishAPid" classname="dev.terminalworkspace.core.data.local.LocalShellClientTest" time="0.027" />
+  </testsuite>
+</testsuites>

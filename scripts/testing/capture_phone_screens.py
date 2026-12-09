@@ -2,6 +2,7 @@
 """Capture the actual disposable emulator UI after the instrumented tests finish."""
 
 import argparse
+import hashlib
 from pathlib import Path
 import re
 import subprocess
@@ -10,7 +11,10 @@ import xml.etree.ElementTree as ET
 
 
 def adb(*args):
-    return subprocess.run(["adb", *args], check=True, capture_output=True, timeout=30).stdout
+    # Source CI can still use a large offline debug fixture, unlike the small
+    # distributed APK. Give package installation enough time on older images.
+    timeout = 120 if args and args[0] == "install" else 30
+    return subprocess.run(["adb", *args], check=True, capture_output=True, timeout=timeout).stdout
 
 
 def hierarchy():
@@ -21,7 +25,8 @@ def hierarchy():
 
 
 def find(attribute, value):
-    deadline = time.monotonic() + 25
+    # Runtime startup and accessibility publication can be slow on older CI images.
+    deadline = time.monotonic() + 90
     last_error = None
     while time.monotonic() < deadline:
         try:
@@ -46,19 +51,65 @@ def tap(attribute, value):
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
 
+def capture_workspace_variants(output, package):
+    """Capture the shipped colors and larger type on the disposable device."""
+    try:
+        adb("shell", "settings", "put", "system", "font_scale", "1.3")
+        for mode in ("no", "yes"):
+            adb("shell", "cmd", "uimode", "night", mode)
+            adb("shell", "am", "force-stop", package)
+            adb("shell", "am", "start", "-W", "-n", package + "/dev.terminalworkspace.MainActivity")
+            find("text", "ON DEVICE")
+            time.sleep(1)
+            name = "dark" if mode == "yes" else "light"
+            (output / f"workspace-home-{name}-large-type.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    finally:
+        adb("shell", "settings", "put", "system", "font_scale", "1.0")
+        adb("shell", "cmd", "uimode", "night", "no")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--apk", type=Path, default=Path("app/build/outputs/apk/debug/app-debug.apk"))
     parser.add_argument("--package", default="io.github.axoineo.terminal.debug")
+    parser.add_argument("--already-installed", action="store_true", help="Verify the installed APK hash and capture without reinstalling it")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_.]+", args.package):
         parser.error("Invalid Android package name")
     args.output.mkdir(parents=True, exist_ok=True)
-    adb("install", "-r", str(args.apk))
+    if args.already_installed:
+        paths = adb("shell", "pm", "path", args.package).decode().strip().splitlines()
+        if len(paths) != 1 or not paths[0].startswith("package:/data/app/") or not paths[0].endswith("/base.apk"):
+            raise RuntimeError("Expected one normally installed APK before capture")
+        installed = adb("shell", "sha256sum", paths[0].removeprefix("package:")).decode().split()[0]
+        with args.apk.open("rb") as source:
+            expected = hashlib.file_digest(source, "sha256").hexdigest()
+        if installed != expected:
+            raise RuntimeError("Installed APK differs from the qualified artifact")
+    else:
+        adb("install", "-r", str(args.apk))
     adb("shell", "am", "force-stop", args.package)
     adb("shell", "am", "start", "-W", "-n", args.package + "/dev.terminalworkspace.MainActivity")
-    find("text", "Local Android shell")
+    find("text", "ON DEVICE")
+    time.sleep(1)
+    (args.output / "workspace-home.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    for title in ("Projects", "Activity", "Tools"):
+        tap("text", title)
+        time.sleep(1)
+        (args.output / ("workspace-" + title.lower() + ".png")).write_bytes(adb("exec-out", "screencap", "-p"))
+    tap("text", "Terminal")
+    if int(adb("shell", "getprop", "ro.build.version.sdk").strip()) <= 29:
+        # Older CLI UiAutomator waits for a quiet accessibility window. The live
+        # terminal/IME can prevent that and leave its preceding Tools XML behind.
+        # Capture the actual display here; instrumentation already checks terminal
+        # input, keyboard actions and Notices on these same device images.
+        time.sleep(3)
+        (args.output / "local-terminal.png").write_bytes(adb("exec-out", "screencap", "-p"))
+        if int(adb("shell", "getprop", "ro.build.version.sdk").strip()) >= 28:
+            capture_workspace_variants(args.output, args.package)
+        return
+    find("text", "Keyboard")
     time.sleep(1)
     (args.output / "local-terminal.png").write_bytes(adb("exec-out", "screencap", "-p"))
     tap("content-desc", "More options")
@@ -70,7 +121,25 @@ def main():
     tap("text", "Keyboard")
     time.sleep(2)
     (args.output / "terminal-keyboard.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    capture_workspace_variants(args.output, args.package)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        # Preserve the actual screen on failure instead of just the missing label.
+        output = argparse.ArgumentParser(add_help=False)
+        output.add_argument("--output", type=Path, required=True)
+        args, _ = output.parse_known_args()
+        args.output.mkdir(parents=True, exist_ok=True)
+        for name, command in (
+            ("capture-failure.png", ("exec-out", "screencap", "-p")),
+            ("capture-failure.xml", ("shell", "cat", "/data/local/tmp/terminal-ui.xml")),
+            ("capture-failure-logcat.txt", ("logcat", "-d", "-t", "400")),
+        ):
+            try:
+                (args.output / name).write_bytes(adb(*command))
+            except (OSError, subprocess.SubprocessError):
+                pass
+        raise

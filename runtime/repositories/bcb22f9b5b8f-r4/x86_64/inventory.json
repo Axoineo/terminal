@@ -1,0 +1,572 @@
+{
+  "format": 1,
+  "abi": "x86_64",
+  "baseUrl": "https://github.com/Axoineo/terminal/releases/download/packages-bcb22f9b5b8f-r4-x86_64/",
+  "sourceSha256": "32d96475d7c9865c0f8d84ccfde6a7afc65b7e36498793023a76c0d56c67573e",
+  "bootstrapSha256": "c2ca2b3308d7c2c28353ea91f54317c3bc7482eb23987fed75c3da99c5127fc6",
+  "bootstrapBytes": 24292777,
+  "packages": [
+    {
+      "name": "apt_2.8.4_x86_64.deb",
+      "sourceName": "apt_2.8.4_x86_64.deb",
+      "sha256": "35c8f2955ff8a059e2ad4d5634740a5d5d26dca1b0baeac89f0bda34d183c480",
+      "bytes": 1179656
+    },
+    {
+      "name": "attr_2.6.0_x86_64.deb",
+      "sourceName": "attr_2.6.0_x86_64.deb",
+      "sha256": "f56e1bfe9a2f7107ad3306008ed12c69ecf005f0732438158a0d525390e1ee14",
+      "bytes": 57072
+    },
+    {
+      "name": "bash_5.3.20_x86_64.deb",
+      "sourceName": "bash_5.3.20_x86_64.deb",
+      "sha256": "cfbb57f37930112adfe1d7e095d75a2bfb79ac731f4de5259a9a6918dc086bb6",
+      "bytes": 989736
+    },
+    {
+      "name": "bzip2_1.0.8-8_x86_64.deb",
+      "sourceName": "bzip2_1.0.8-8_x86_64.deb",
+      "sha256": "8279b564b2909278457a087ecb1bdbc2bd94aff73d5f07c9ced97b9f392bfafb",
+      "bytes": 26832
+    },
+    {
+      "name": "ca-certificates_1_2026.11.05-1_all.deb",
+      "sourceName": "ca-certificates_1:2026.11.05-1_all.deb",
+      "sha256": "72a11f0a62572ec6283ab0ed06447d575cf8c748ef02c0d8d898a040f58f29c7",
+      "bytes": 110156
+    },
+    {
+      "name": "coreutils_9.12_x86_64.deb",
+      "sourceName": "coreutils_9.12_x86_64.deb",
+      "sha256": "a86427c1243d683fe4e35ae742b7a87e384d5408902a77d33596003296cf6d53",
+      "bytes": 869224
+    },
+    {
+      "name": "curl_8.23.0_x86_64.deb",
+      "sourceName": "curl_8.23.0_x86_64.deb",
+      "sha256": "9d5565c21b2fd19c223efc7ab00bab5b9dee4f0e1297a3b3ffd0cf4c8a7602c9",
+      "bytes": 254372
+    },
+    {
+      "name": "dash_0.5.13.6_x86_64.deb",
+      "sourceName": "dash_0.5.13.6_x86_64.deb",
+      "sha256": "020e7d25338b624505a2f9111c48970bc6fa5ae34e1263d1f213d69cdb4f7968",
+      "bytes": 73572
+    },
+    {
+      "name": "dialog_1.3-20260721-0_x86_64.deb",
+      "sourceName": "dialog_1.3-20260721-0_x86_64.deb",
+      "sha256": "55493c7cc3d41c144cfbf4f16d3691ddec4ed58af8c5a4f105531ea624196f26",
+      "bytes": 109408
+    },
+    {
+      "name": "diffutils_3.12-2_x86_64.deb",
+      "sourceName": "diffutils_3.12-2_x86_64.deb",
+      "sha256": "a39eb3d5c9cea4d669690a88d333267f5db65554eb60ef261538cf827742fdfc",
+      "bytes": 172432
+    },
+    {
+      "name": "dpkg_1.22.6-5_x86_64.deb",
+      "sourceName": "dpkg_1.22.6-5_x86_64.deb",
+      "sha256": "9913bf8ef6bc780d48c932cf2e22ed6cb5603908e3ac4325c12bceee03132acf",
+      "bytes": 401516
+    },
+    {
+      "name": "findutils_4.11.0_x86_64.deb",
+      "sourceName": "findutils_4.11.0_x86_64.deb",
+      "sha256": "eb43445f4ba30044f19a23f1857b0165ab6d38164ca2e74eea0ffdcf7d3be4c9",
+      "bytes": 271312
+    },
+    {
+      "name": "gawk_5.4.2_x86_64.deb",
+      "sourceName": "gawk_5.4.2_x86_64.deb",
+      "sha256": "a0cdab2fa0ca44665f0d77dfb4ec6896d18eb57830e340a3e2c1cff7df7705a7",
+      "bytes": 951580
+    },
+    {
+      "name": "gdbm_1.26-1_x86_64.deb",
+      "sourceName": "gdbm_1.26-1_x86_64.deb",
+      "sha256": "eb9d7af193c259995e6fe4e62260cc8f187ef896c815b1e2eb20d1326d0079b5",
+      "bytes": 155480
+    },
+    {
+      "name": "git_2.56.1_x86_64.deb",
+      "sourceName": "git_2.56.1_x86_64.deb",
+      "sha256": "bd709c4a64a7b8424f315284626a19f5c2fbd517962cc99bd0903472d9f8b7ed",
+      "bytes": 4658888
+    },
+    {
+      "name": "gpgv_2.5.24_x86_64.deb",
+      "sourceName": "gpgv_2.5.24_x86_64.deb",
+      "sha256": "5883d528210f32d805bcf6964837478f064ccefe69c2d5cffdaecf8c2d39e8b5",
+      "bytes": 214344
+    },
+    {
+      "name": "grep_3.12-3_x86_64.deb",
+      "sourceName": "grep_3.12-3_x86_64.deb",
+      "sha256": "a5543ec5db595b7b4d972632e8d2e01bfeb1e2a1830e2425dea1be8740310e28",
+      "bytes": 136468
+    },
+    {
+      "name": "gzip_1.15_x86_64.deb",
+      "sourceName": "gzip_1.15_x86_64.deb",
+      "sha256": "fd64e01b3a43ec817b920f236b2056f641bd47d490d394f5a9363f6cc4e514a6",
+      "bytes": 81380
+    },
+    {
+      "name": "krb5_1.22.3_x86_64.deb",
+      "sourceName": "krb5_1.22.3_x86_64.deb",
+      "sha256": "f0e27c7f4e5d37bdd909df19822f4f83813b942341af9445c8b9193f7ab77498",
+      "bytes": 963728
+    },
+    {
+      "name": "ldns_1.9.2_x86_64.deb",
+      "sourceName": "ldns_1.9.2_x86_64.deb",
+      "sha256": "4f0f378228502e04f38f008451311d5bd58b01e059290a7d772d6d700fc51ec8",
+      "bytes": 317616
+    },
+    {
+      "name": "less_710_x86_64.deb",
+      "sourceName": "less_710_x86_64.deb",
+      "sha256": "ab609c231bdcb7014ef99e55060d80c719a34ca7b4cdd2a281be3e65b001e046",
+      "bytes": 149912
+    },
+    {
+      "name": "libacl_2.4.0_x86_64.deb",
+      "sourceName": "libacl_2.4.0_x86_64.deb",
+      "sha256": "c4ddb6da7cac7fecca6560bdcdf6aafaccacfc843f89ac8c0c7fed3cf05e9232",
+      "bytes": 126092
+    },
+    {
+      "name": "libandroid-glob_0.6-3_x86_64.deb",
+      "sourceName": "libandroid-glob_0.6-3_x86_64.deb",
+      "sha256": "0cec0f95d9cd189606be553943480e5acd02785e2701b1e92fed3a6940d65c1b",
+      "bytes": 7316
+    },
+    {
+      "name": "libandroid-posix-semaphore_0.1-4_x86_64.deb",
+      "sourceName": "libandroid-posix-semaphore_0.1-4_x86_64.deb",
+      "sha256": "ad4100cfa79da6c8bfc705454fd03e1a554e924a3c7f3bc8d340c6c0dc35165b",
+      "bytes": 4096
+    },
+    {
+      "name": "libandroid-selinux_14.0.0.11-2_x86_64.deb",
+      "sourceName": "libandroid-selinux_14.0.0.11-2_x86_64.deb",
+      "sha256": "998ef7d3e08366ea2f282750295247808887c50544c4ec611d0d5b2d21a2bae7",
+      "bytes": 63196
+    },
+    {
+      "name": "libandroid-support_29-1_x86_64.deb",
+      "sourceName": "libandroid-support_29-1_x86_64.deb",
+      "sha256": "fc339d923c5f1746dd285af18d2406909e1b55b56253947401ea3741caefb062",
+      "bytes": 11044
+    },
+    {
+      "name": "libassuan_3.0.2-1_x86_64.deb",
+      "sourceName": "libassuan_3.0.2-1_x86_64.deb",
+      "sha256": "65665e5c4df25df7e9e66f88b00c7f4d7700e799e0715feae832dce358a13329",
+      "bytes": 75144
+    },
+    {
+      "name": "libbz2_1.0.8-8_x86_64.deb",
+      "sourceName": "libbz2_1.0.8-8_x86_64.deb",
+      "sha256": "2b015fb4523a928bb9f47b0d5d5ca565821805f7ee91bd56a4485b79abb3e033",
+      "bytes": 27496
+    },
+    {
+      "name": "libc++_30_x86_64.deb",
+      "sourceName": "libc++_30_x86_64.deb",
+      "sha256": "759355da6d1b34cabca756793259bfd96f20810b2c60a21b2b3a9127c371396a",
+      "bytes": 368020
+    },
+    {
+      "name": "libcap-ng_2_0.9.6_x86_64.deb",
+      "sourceName": "libcap-ng_2:0.9.6_x86_64.deb",
+      "sha256": "9cc629a98aa9f9051ef3ab4ec9fe8a995f298fe254e8165b1e3e5e816d305967",
+      "bytes": 58700
+    },
+    {
+      "name": "libcrypt_0.2-6_x86_64.deb",
+      "sourceName": "libcrypt_0.2-6_x86_64.deb",
+      "sha256": "5845a8223d58adc6d1caabe4a2f9dfa4119e4f55e60da3d961beb1cf45b6bfb2",
+      "bytes": 8836
+    },
+    {
+      "name": "libcurl_8.23.0_x86_64.deb",
+      "sourceName": "libcurl_8.23.0_x86_64.deb",
+      "sha256": "73b1d94003a93f4b51319b9ae98bc99af87abbcc394847db70a7ee63290f5819",
+      "bytes": 1085784
+    },
+    {
+      "name": "libdb_18.1.40-6_x86_64.deb",
+      "sourceName": "libdb_18.1.40-6_x86_64.deb",
+      "sha256": "b33bf8576c80a166b820b6eb6387c3c5174946a897214c685378c6bdc274f96c",
+      "bytes": 535800
+    },
+    {
+      "name": "libedit_20260512-3.1-0_x86_64.deb",
+      "sourceName": "libedit_20260512-3.1-0_x86_64.deb",
+      "sha256": "b50291fabe5eafdcd886284371bde8b081ea2501ea44e58edbe3045feabfd6db",
+      "bytes": 91836
+    },
+    {
+      "name": "libevent_2.1.13_x86_64.deb",
+      "sourceName": "libevent_2.1.13_x86_64.deb",
+      "sha256": "469ad140c1fa0efb8d8168e49b19b89d9759197824a01abe88f2268446dcfbfe",
+      "bytes": 217148
+    },
+    {
+      "name": "libexpat_2.11.0_x86_64.deb",
+      "sourceName": "libexpat_2.11.0_x86_64.deb",
+      "sha256": "88b77dba74a6f665c9a0ae1473bd782f88d17129fef25752b1fa47c9e3524447",
+      "bytes": 113128
+    },
+    {
+      "name": "libffi_3.8.2_x86_64.deb",
+      "sourceName": "libffi_3.8.2_x86_64.deb",
+      "sha256": "748ee79b08eb125233600475105bcf6033efe8263ac7507ed68996fe9cac68ab",
+      "bytes": 39316
+    },
+    {
+      "name": "libgcrypt_1.12.4_x86_64.deb",
+      "sourceName": "libgcrypt_1.12.4_x86_64.deb",
+      "sha256": "317f4610625edb8a5fd56e6ba7225a967387dd48a3dbc47f6f5179d0e2ea8144",
+      "bytes": 490408
+    },
+    {
+      "name": "libgmp_6.3.0-2_x86_64.deb",
+      "sourceName": "libgmp_6.3.0-2_x86_64.deb",
+      "sha256": "64e3c43d1f1340c6df937e6eeaf52030b2c779e8e268320f6bc7d69510f32550",
+      "bytes": 347808
+    },
+    {
+      "name": "libgnutls_3.8.14_x86_64.deb",
+      "sourceName": "libgnutls_3.8.14_x86_64.deb",
+      "sha256": "432c31c48f748c41375eed8816e7395a5fff8cf242bb1c25fd71883ffa134a33",
+      "bytes": 842904
+    },
+    {
+      "name": "libgpg-error_1.61_x86_64.deb",
+      "sourceName": "libgpg-error_1.61_x86_64.deb",
+      "sha256": "9b56d43e5bec59d06e88ee453d334bb0e816e2178b475deaafc61458e934b29a",
+      "bytes": 124368
+    },
+    {
+      "name": "libiconv_1.19.1_x86_64.deb",
+      "sourceName": "libiconv_1.19.1_x86_64.deb",
+      "sha256": "d3ac3d21916841959743df35e32daa5a0923c0a6c53ba1aa5aa8caf4d6b71095",
+      "bytes": 564784
+    },
+    {
+      "name": "libidn2_2.3.8-1_x86_64.deb",
+      "sourceName": "libidn2_2.3.8-1_x86_64.deb",
+      "sha256": "5219ad6b339d96e6f99b2000c51a3564615873601d9248191265e70122e5473a",
+      "bytes": 106384
+    },
+    {
+      "name": "liblz4_1.11.1_x86_64.deb",
+      "sourceName": "liblz4_1.11.1_x86_64.deb",
+      "sha256": "d5a7f48918a414276a0ac26ab36b9e7736c233b3e690a4632332601b45ed1b77",
+      "bytes": 107656
+    },
+    {
+      "name": "liblzma_5.8.4_x86_64.deb",
+      "sourceName": "liblzma_5.8.4_x86_64.deb",
+      "sha256": "1fb67ffbaa1ebe707f20eccabbd4c5b736819f0f1a522b054d90002644ea2748",
+      "bytes": 199324
+    },
+    {
+      "name": "libmagic_5.48-3_x86_64.deb",
+      "sourceName": "libmagic_5.48-3_x86_64.deb",
+      "sha256": "eb7fc22db5a8f4d2708ece2c2a6480e75456b9a68fc63139ecc22dbdd6e05159",
+      "bytes": 401308
+    },
+    {
+      "name": "libmd_1.3.0_x86_64.deb",
+      "sourceName": "libmd_1.3.0_x86_64.deb",
+      "sha256": "d9d8e6d97effdc243590615ced1c560962a9fae880388a96cdae00258ecde5fd",
+      "bytes": 51344
+    },
+    {
+      "name": "libmpfr_4.2.2_x86_64.deb",
+      "sourceName": "libmpfr_4.2.2_x86_64.deb",
+      "sha256": "859dac17bd08127b826fc9943ae81c4d3a4bd461e5a342ab350315cdf3ce7541",
+      "bytes": 301272
+    },
+    {
+      "name": "libnettle_4.0+really3.10.2_x86_64.deb",
+      "sourceName": "libnettle_4.0+really3.10.2_x86_64.deb",
+      "sha256": "4182a56a71d2b389dc5bc1da3767d43304b794a1e161db43b661d17fb9f0992d",
+      "bytes": 401488
+    },
+    {
+      "name": "libnghttp2_1.71.0_x86_64.deb",
+      "sourceName": "libnghttp2_1.71.0_x86_64.deb",
+      "sha256": "9ee91dabd70faf8fef2a93ef0e96baa437bb5547268f56c6c18d1d2a7ecc687d",
+      "bytes": 98728
+    },
+    {
+      "name": "libnghttp3_1.19.0_x86_64.deb",
+      "sourceName": "libnghttp3_1.19.0_x86_64.deb",
+      "sha256": "9f5818dd7e1e37f71439e53cb2d45fc82222a1c0e6e4c5dc922475ef18147b0c",
+      "bytes": 73220
+    },
+    {
+      "name": "libngtcp2_1.26.0_x86_64.deb",
+      "sourceName": "libngtcp2_1.26.0_x86_64.deb",
+      "sha256": "6760e4840b29699645d68b5679050142fbb5693d6bf0f8aef879fcfab43582d0",
+      "bytes": 192724
+    },
+    {
+      "name": "libnpth_1.8_x86_64.deb",
+      "sourceName": "libnpth_1.8_x86_64.deb",
+      "sha256": "98a47fbcfc6f058ddb06be59ebe27fc6885a52c70a70b905b66ed23e2c77b21a",
+      "bytes": 11368
+    },
+    {
+      "name": "libresolv-wrapper_1.1.8_x86_64.deb",
+      "sourceName": "libresolv-wrapper_1.1.8_x86_64.deb",
+      "sha256": "c7d32b4f74853b7777908adba9d6a1130e9fd2bfcd0a9382405bbda365ba3813",
+      "bytes": 11944
+    },
+    {
+      "name": "libsmartcols_2.42.4_x86_64.deb",
+      "sourceName": "libsmartcols_2.42.4_x86_64.deb",
+      "sha256": "af286af3e93616fda9e59d48c1edb2ed31d34e135dc65db6526fcf184bb7b169",
+      "bytes": 110904
+    },
+    {
+      "name": "libsqlite_3.54.1-2_x86_64.deb",
+      "sourceName": "libsqlite_3.54.1-2_x86_64.deb",
+      "sha256": "7ca969d0b83f2873b0bbe2228ff9e6fcd0adf85c0a6f0fe996df9d76123c9964",
+      "bytes": 722584
+    },
+    {
+      "name": "libssh2_1.11.1-2_x86_64.deb",
+      "sourceName": "libssh2_1.11.1-2_x86_64.deb",
+      "sha256": "187c46cac8b64da22417fb7e2e1c49537befe6421d555c5aeee237d2a39a8a8b",
+      "bytes": 223488
+    },
+    {
+      "name": "libtasn1_4.21.0_x86_64.deb",
+      "sourceName": "libtasn1_4.21.0_x86_64.deb",
+      "sha256": "62fc2311b6abb3683ae90614dc389627e47ab0a11a2d9972050f8d0fb232272e",
+      "bytes": 104472
+    },
+    {
+      "name": "libunbound_1.26.2_x86_64.deb",
+      "sourceName": "libunbound_1.26.2_x86_64.deb",
+      "sha256": "c6952729474ac07d80a5ebe351d67f994760ddeb114196404c68ed9f740b42bf",
+      "bytes": 425100
+    },
+    {
+      "name": "libunistring_1.5_x86_64.deb",
+      "sourceName": "libunistring_1.5_x86_64.deb",
+      "sha256": "2c0a8fd527d539e57024d787dc90e0083b99e5f4b3ba2574ba8b883cc2dfc376",
+      "bytes": 594032
+    },
+    {
+      "name": "make_4.4.1-1_x86_64.deb",
+      "sourceName": "make_4.4.1-1_x86_64.deb",
+      "sha256": "b3a07fd3c7ac5bff0ecbd1df4b3f321f59d3843b6d24e1ea168622f89a1ea874",
+      "bytes": 248216
+    },
+    {
+      "name": "nano_9.3_x86_64.deb",
+      "sourceName": "nano_9.3_x86_64.deb",
+      "sha256": "ce24cd69cf050f190a1ee16eb0738550b06870f06315fe465be44404731979ef",
+      "bytes": 255844
+    },
+    {
+      "name": "ncurses-ui-libs_6.6.20260307+really6.5.20250830_x86_64.deb",
+      "sourceName": "ncurses-ui-libs_6.6.20260307+really6.5.20250830_x86_64.deb",
+      "sha256": "9002de3c2369c8ee6b8fd4fb7a019ec0b8e884a10d5b9076b3e1a6d3434a0c0b",
+      "bytes": 35444
+    },
+    {
+      "name": "ncurses_6.6.20260307+really6.5.20250830_x86_64.deb",
+      "sourceName": "ncurses_6.6.20260307+really6.5.20250830_x86_64.deb",
+      "sha256": "1025c576a5936dbe3fbdd247cce90783d5c06a698347675a403b166fe8f4d827",
+      "bytes": 570200
+    },
+    {
+      "name": "openssh-sftp-server_10.6p2_x86_64.deb",
+      "sourceName": "openssh-sftp-server_10.6p2_x86_64.deb",
+      "sha256": "feacc2948e65dfeaf9a7822a147a6349f3555519e034f77717195dc0f4dcce30",
+      "bytes": 58380
+    },
+    {
+      "name": "openssh_10.6p2_x86_64.deb",
+      "sourceName": "openssh_10.6p2_x86_64.deb",
+      "sha256": "b7dd9987d42611c52a0b4016b962b41f839c8bc98499684633452607b10e772d",
+      "bytes": 1009064
+    },
+    {
+      "name": "openssl_1_3.6.5_x86_64.deb",
+      "sourceName": "openssl_1:3.6.5_x86_64.deb",
+      "sha256": "752e8230df60fc8bca5b380b772516573439364cd24537c123e454cd267aa905",
+      "bytes": 2162108
+    },
+    {
+      "name": "p11-kit_0.26.6_x86_64.deb",
+      "sourceName": "p11-kit_0.26.6_x86_64.deb",
+      "sha256": "dcf4e6196ae09835e7152236ccdcbe317d553d94f506e001b61b82dc4811ace8",
+      "bytes": 584756
+    },
+    {
+      "name": "pcre2_10.49_x86_64.deb",
+      "sourceName": "pcre2_10.49_x86_64.deb",
+      "sha256": "da8bf568900e42a0da914ab3253b906df95a1b172428e061d80af889d9ad9c3a",
+      "bytes": 1061912
+    },
+    {
+      "name": "procps_4.0.7-2_x86_64.deb",
+      "sourceName": "procps_4.0.7-2_x86_64.deb",
+      "sha256": "403145d923e68f9fb91ff97151778811b3dbc624995e48576fa34c4735587d2b",
+      "bytes": 233016
+    },
+    {
+      "name": "psmisc_23.7-1_x86_64.deb",
+      "sourceName": "psmisc_23.7-1_x86_64.deb",
+      "sha256": "d8b3d865d86327e9288aca04f967c9e584dbad563525c9a80f1aa400c1a5dd80",
+      "bytes": 96952
+    },
+    {
+      "name": "python-pip_26.3-1+terminal1_all.deb",
+      "sourceName": "python-pip_26.3-1_all.deb",
+      "sha256": "0e101ca1de52dad94a215c87ba222dd126afb26738f3a245d287ba6a19406dda",
+      "bytes": 1126640,
+      "sourceSha256": "344eaa8fea7a8e5610c85a2939810d1fa2115553a52b4c1d510408cc12da3d24",
+      "transform": "python-maintenance-v1"
+    },
+    {
+      "name": "python_3.14.10-1+terminal1_x86_64.deb",
+      "sourceName": "python_3.14.10-1_x86_64.deb",
+      "sha256": "1a0c7a8c6dfc53b1e096c69cb2f5c20faa167362e9843add712cf8358539ae39",
+      "bytes": 5151190,
+      "sourceSha256": "5eed3a255e823d02588c88919613c0e1bdd60cad499c5c52b6d8057328351941",
+      "transform": "python-maintenance-v1"
+    },
+    {
+      "name": "readline_8.3.6_x86_64.deb",
+      "sourceName": "readline_8.3.6_x86_64.deb",
+      "sha256": "76b5ed20117b70326fa2e72cad0d64454a05170e58ec1a21509d81c7e9d55dd4",
+      "bytes": 302440
+    },
+    {
+      "name": "resolv-conf_1.3_x86_64.deb",
+      "sourceName": "resolv-conf_1.3_x86_64.deb",
+      "sha256": "064e7f01752565c05d20e2ae9540bec01ea2e8f9cc5f1ad516565ae86269d986",
+      "bytes": 1040
+    },
+    {
+      "name": "sed_4.10_x86_64.deb",
+      "sourceName": "sed_4.10_x86_64.deb",
+      "sha256": "c992ff05ec275f307d3c01e72b8467ef9a376f8e9ea4204d1283887cfd96e141",
+      "bytes": 132848
+    },
+    {
+      "name": "tar_1.35-3_x86_64.deb",
+      "sourceName": "tar_1.35-3_x86_64.deb",
+      "sha256": "b1982858d96b1c35629f1fad5de367130c52b819ca95d963a36b7e46cf9e437e",
+      "bytes": 359952
+    },
+    {
+      "name": "termux-am-socket_1.5.0-1_x86_64.deb",
+      "sourceName": "termux-am-socket_1.5.0-1_x86_64.deb",
+      "sha256": "b7894fa40370bd3d653ceea89788490d4a87983a53f0a7ad7422ca479b0e2ade",
+      "bytes": 16448
+    },
+    {
+      "name": "termux-am_0.8.1_all.deb",
+      "sourceName": "termux-am_0.8.1_all.deb",
+      "sha256": "8905789fc5f67618aea834dc2dc27c0a2a03ff695441b265a024ddf7d46aeee0",
+      "bytes": 575876
+    },
+    {
+      "name": "termux-auth_1.5.0-1_x86_64.deb",
+      "sourceName": "termux-auth_1.5.0-1_x86_64.deb",
+      "sha256": "26f4a5c07661b02bfbf54ee8c50acbd2f422b1147df07cb986416a9ad3a7eec8",
+      "bytes": 7060
+    },
+    {
+      "name": "termux-core_0.4.0-1_x86_64.deb",
+      "sourceName": "termux-core_0.4.0-1_x86_64.deb",
+      "sha256": "e3f38e5a5e8fd7a11f54265c05dc115e30bd7d7c92cdf319cd073cbbeb4237be",
+      "bytes": 214772
+    },
+    {
+      "name": "termux-exec_1_2.5.0-1_x86_64.deb",
+      "sourceName": "termux-exec_1:2.5.0-1_x86_64.deb",
+      "sha256": "4a61ebbbfc55e1db4d70f10ad25c8b6dae5ca3d8c4d006cec43c5bd253cd1a9f",
+      "bytes": 332912
+    },
+    {
+      "name": "termux-keyring_3.14_all.deb",
+      "sourceName": "termux-keyring_3.14_all.deb",
+      "sha256": "2f917ccc853f2c788b622ba17a039df6727c682495897ce04a61bee639657672",
+      "bytes": 45020
+    },
+    {
+      "name": "termux-licenses_2.2_all.deb",
+      "sourceName": "termux-licenses_2.2_all.deb",
+      "sha256": "7e6ce8178b3a3254324aaacd599df44db2905cd0c96b29ab88ffc710274a9a15",
+      "bytes": 52276
+    },
+    {
+      "name": "termux-tools_1.46.0+really1.45.0-1_x86_64.deb",
+      "sourceName": "termux-tools_1.46.0+really1.45.0-1_x86_64.deb",
+      "sha256": "4358d67e647638c1a95b911c533ba9f7a7308bb71352018c3ab50aad80386d83",
+      "bytes": 33756
+    },
+    {
+      "name": "tmux_3.8_x86_64.deb",
+      "sourceName": "tmux_3.8_x86_64.deb",
+      "sha256": "c175c5e395d9ca263fbd3167c099feb7b32449fe53c6091deeff5f618fb4c694",
+      "bytes": 485832
+    },
+    {
+      "name": "utf8proc_2.12.0_x86_64.deb",
+      "sourceName": "utf8proc_2.12.0_x86_64.deb",
+      "sha256": "5622f7a9711f739b2b925d78094b94336932b42d71cbf6a2c67929f5c508816c",
+      "bytes": 61148
+    },
+    {
+      "name": "util-linux_2.42.4_x86_64.deb",
+      "sourceName": "util-linux_2.42.4_x86_64.deb",
+      "sha256": "7fda0f0ad4acc12182e5a3d4314e8e159a6ea10587e209a861337435ba9183af",
+      "bytes": 842700
+    },
+    {
+      "name": "xxhash_0.8.4_x86_64.deb",
+      "sourceName": "xxhash_0.8.4_x86_64.deb",
+      "sha256": "8bc334489143a34c2806dd2f2f2dfa0abb9006e048e0d8d4cf8545eba41f9370",
+      "bytes": 82328
+    },
+    {
+      "name": "xz-utils_5.8.4_x86_64.deb",
+      "sourceName": "xz-utils_5.8.4_x86_64.deb",
+      "sha256": "d6fc3ae30e197ed53e8743ff150473906a254327f29f352f0207727a6fbc8c1d",
+      "bytes": 72356
+    },
+    {
+      "name": "zlib_1.4_x86_64.deb",
+      "sourceName": "zlib_1.4_x86_64.deb",
+      "sha256": "c3177cf87f5b3e37cf72c716d1d51c8771adba6948e2105d564df121357552bb",
+      "bytes": 74112
+    },
+    {
+      "name": "zstd_1.6.0_x86_64.deb",
+      "sourceName": "zstd_1.6.0_x86_64.deb",
+      "sha256": "bf3a0c3b7aed3cef4a9fa851d94efe5cea774ff01101ab50ec0fddee547d4bfb",
+      "bytes": 392844
+    }
+  ],
+  "metadata": {
+    "Packages": "d7c8af29270e8126006c7c8d192a1c5969ef00a7b8a0826555297a653b3f20ae",
+    "Packages.gz": "f45e9a8eac2ed280cb3d3764ea1179f9691e86304ac0a3a892046f5b8fe281fd",
+    "Release": "7bea324d534f94a14de04de02787bd1d4da63a61c312a934f99f1901e29e423e",
+    "InRelease": "c254ef1fc775497ee568431c8f2bfad54b0dd75746115ff3537edcd12b6cc346"
+  }
+}

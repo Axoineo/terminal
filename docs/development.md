@@ -4,23 +4,23 @@ Development APKs use `io.github.axoineo.terminal.debug`; the signed prerelease u
 `io.github.axoineo.terminal`. This keeps temporary debug signing keys from
 conflicting with installed releases.
 
-The app has two destinations: Android’s built-in local shell through a real PTY, and a JSch password-authenticated SSH terminal. Compose/termlib provide the interface and rendering; explicit SSH host trust and optional bounded SSH received-output history remain. The [implementation status](implementation-status.md) records the exact verified revision and what remains untested. The larger editor, file-sync and managed-Linux-distribution designs are future work.
+The 0.2.0 preview combines app-specific Bash/APT tools, local projects/editing/tasks, project backup and runtime recovery with a JSch password-authenticated SSH terminal. Compose/termlib provide the interface and real PTY. [Implementation status](implementation-status.md) and the [release record](releases/0.2.0.md) identify verification scope. Synchronization and a full Linux distribution are not included.
 
-## Choose the v1 source
+## Choose the preview source
 
 [PR #2](https://github.com/Axoineo/terminal/pull/2) merged the local-shell and phone
-workflow repair into `main` at `ab5273b`. Start from current `main`:
+workflow repair into `main` at `ab5273b`. The preview source is on `runtime-bootstrap` until its release merge:
 
 ```sh
 git clone https://github.com/Axoineo/terminal.git
 cd terminal
-git switch main
+git switch runtime-bootstrap
 ```
 
-The [0.1.2 GitHub prerelease](https://github.com/Axoineo/terminal/releases/tag/v0.1.2)
-provides the signed Terminal release APK and its checksum. Match test/APK evidence to its
-recorded commit; the 26 November baseline tests do not verify the later local/phone
-source changes.
+The [0.2.0 public preview](https://github.com/Axoineo/terminal/releases/tag/v0.2.0)
+provides separate signed ARM64/x86_64 APKs, checksums, source/build materials and
+provenance. Match evidence to the actual version and commit; historical
+system-shell builds do not establish package-runtime behavior.
 
 ## Toolchain
 
@@ -67,11 +67,11 @@ The APK is `app/build/outputs/apk/debug/app-debug.apk`. Install it through Andro
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Debug builds from different machines or CI runs may use different signing keys, so Android can reject an update with a signature mismatch. Check the installed build and signer first. Do not automatically uninstall to bypass it: uninstall removes private saved history and trusted host pins, and v1 has no export/restore feature. Retain anything you need before deliberately replacing an installation.
+Debug builds from different machines or CI runs may use different signing keys, so Android can reject an update with a signature mismatch. Check the installed build and signer first. Do not automatically uninstall to bypass it: uninstall removes private saved history and trusted host pins, and project export covers saved files, not SSH pins/history or the installed runtime. Retain anything you need before deliberately replacing an installation.
 
 ## Build a signed distribution APK
 
-Terminal `0.1.2` uses application ID **`io.github.axoineo.terminal`** and a persistent
+Terminal uses application ID **`io.github.axoineo.terminal`** and a persistent
 private release key. It installs separately from the earlier `dev.terminalworkspace`
 prototype, leaving that prototype's history and host pins untouched. Data is not
 automatically migrated; verify SSH fingerprints again in Terminal. The Kotlin
@@ -82,7 +82,7 @@ Configure `JAVA_HOME` for JDK 17 and `ANDROID_HOME` for the SDK above, then:
 ```sh
 # Once only, if no release key exists. Never regenerate an existing published key.
 python3 scripts/release/release.py init-signing
-python3 scripts/release/release.py build
+python3 scripts/release/release.py build --abi arm64-v8a
 ```
 
 The helper creates a private `.secrets/terminal-release.jks` and
@@ -104,23 +104,24 @@ tasks fail if configuration is missing instead of silently producing an unsigned
 APK. Debug builds remain available without release credentials.
 
 The helper runs `assembleRelease` and `lintRelease` with one worker and a 768 MiB
-Gradle heap, verifies the APK with SDK `apksigner`, and writes `dist/terminal-0.1.2.apk`,
+Gradle heap, verifies the APK with SDK `apksigner`, and writes `dist/terminal-0.2.0-arm64-v8a.apk`,
 `SHA256SUMS` and public signature-verification output. Release builds are
 non-debuggable and currently skip minification to preserve reviewed JNI behavior.
 This signing setup makes future updates consistent; it does not establish arbitrary
 phone/OEM compatibility or independent publisher identity. See Android's
 [app-signing guidance](https://developer.android.com/studio/publish/app-signing).
 
-Local mode invokes `/system/bin/sh -i` through the pinned native PTY helper. Its HOME/cwd is `files/local-home`, but commands share the app UID and can access the app’s other private files and network permissions. There is no root, Linux distro or Termux package bootstrap. Local output is not captured by the app. The shell’s `HISTFILE=/dev/null` setting is not protection against files/logs created by executed commands.
+With valid bootstrap assets, local mode starts app-specific Bash through the pinned PTY helper. Without assets a development build falls back to Android’s system shell and cannot claim package support. HOME is `files/local-home`, with a compatibility `files/home` symlink; projects are separate from `files/usr`. Commands share the app UID and network permissions. There is no root or full Linux distro. Local terminal output is not captured. `HISTFILE=/dev/null` does not prevent commands from creating logs.
 
 Use a compatible disposable SSH host and verify its fingerprint independently before approving it. This v1 supports password authentication, strict key exchange and ECDSA/RSA-SHA2 host signatures; it does not implement key/MFA authentication, SFTP, Mosh or forwarding. Do not weaken a production server or the client policy to make a test connect. The app requests internet access and the target's local-network permission for LAN hosts; grant/denial/revocation behavior needs its own device checks. Read [SECURITY.md](../SECURITY.md) before collecting or sharing diagnostic output.
 
 ## App-owned command environment (development)
 
-The development source can prepare an APK-bundled command environment before
-starting the PTY. The published 0.1.2 APK still uses Android's system shell. A build
-without bootstrap assets also uses that system shell and does not claim package
-or Python support.
+The 0.2.0 preview prepares an APK-bundled command environment before starting the
+PTY. Each release ABI uses `.tools/runtime-assets/release/ABI/`; the lightweight
+bootstrap keeps basic tools offline and loads optional tools from the signed r4
+snapshot. A development build without assets uses the system shell and does not
+claim package/Python support. The historical 0.1.2 APK used only the system shell.
 
 [The runtime build workflow](../.github/workflows/runtime.yml) builds ARM64 and
 x86_64 packages on separate CI runners, assembles a development APK, and checks
@@ -219,7 +220,7 @@ Each `SshClient` or `LocalShellClient` owns one attempt. Collect its bounded out
 
 The app shares one retained terminal owner while switching destinations, stops the previous transport before attaching a new session identity, and never forwards queued input to a different attempt. Local sessions do not create SSH history records.
 
-The application-scoped Room repositories reconcile previously live records when reopened. Received-output capture is opt-in and bounded; it must not become a keystroke/password recorder. Current task/workspace policies remain foundations for later work, not evidence of an implemented editor or synchronization feature.
+The application-scoped Room repositories reconcile previously live records when reopened. Received-output capture is opt-in and bounded; it must not become a keystroke/password recorder. The 0.2.0 candidate connects the local editor and task runner to a shared project root. SAF import copies files rather than implementing provider synchronization. See the [candidate record](releases/0.2.0-rc.1.md) for qualification and runtime-asset preparation before a signed release build.
 
 The current Room schema is version 2, with an explicit v1→v2 migration. Commit generated schema JSON in `core/data/schemas/`. For a schema change, add a migration and exercise it with nonempty existing data through connected tests; never replace that work with destructive fallback. Preserve old schema files and evidence needed to verify the upgrade.
 

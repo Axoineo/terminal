@@ -6,225 +6,147 @@
 </h1>
 
 <p align="center">
-  <strong>An Android terminal for your device and your SSH servers.</strong><br>
-  Run Android shell commands locally, or connect to your server and keep the output you choose.
+  <strong>Your files, tools and progress in one Android workspace.</strong><br>
+  Edit a project, run its commands, keep the output you choose, and recover your tools.
 </p>
 
 <p align="center">
-  <a href="#project-status"><img src="https://img.shields.io/badge/status-early_preview-0F766E" alt="Status: early preview"></a>
-  <a href="#what-you-need"><img src="https://img.shields.io/badge/Android-8.0%2B-34A853?logo=android&amp;logoColor=white" alt="Android 8.0 or newer"></a>
-  <a href="gradle/libs.versions.toml"><img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21"></a>
-  <a href="https://github.com/Axoineo/terminal/actions/runs/46263322033"><img src="https://img.shields.io/badge/source_checks-cfa57ea-0F766E?logo=github" alt="Terminal 0.1.2 source checks passed"></a>
+  <a href="https://github.com/Axoineo/terminal/releases/tag/v0.2.0">0.2.0 public preview</a> ·
+  <a href="docs/releases/0.2.0.md">Release record</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="docs/development.md">Build</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/Axoineo/terminal/releases/download/v0.1.2/terminal-0.1.2.apk"><img src="https://img.shields.io/badge/Download_APK-0.1.2-0F766E?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Android APK — 0.1.2 preview"></a>
-  <br>
-  <a href="https://github.com/Axoineo/terminal/releases/tag/v0.1.2">Release notes</a> ·
-  <a href="https://github.com/Axoineo/terminal/releases/download/v0.1.2/SHA256SUMS">SHA-256 checksums</a>
-</p>
+## Get Terminal
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#build-from-source">Build</a> ·
-  <a href="docs/product/roadmap.md">Roadmap</a> ·
-  <a href="docs/README.md">Docs</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a> ·
-  <a href="SECURITY.md">Security</a>
-</p>
-
----
-
-## About
-
-Terminal separates two destinations: **Local shell** runs Android’s
-built-in shell under the app’s permissions; **SSH** connects to a
-server you can access. You can choose optional saved received output for SSH.
-Local mode does not need a server or a network connection.
-
-The app reuses [ConnectBot termlib](https://github.com/connectbot/termlib) for terminal
-emulation and rendering, and [mwiede JSch](https://github.com/mwiede/jsch) for SSH.
-A small [Termux-derived PTY helper](core/data/src/main/cpp/local/UPSTREAM.md) connects
-the local Android shell to that terminal. Kotlin, Jetpack Compose and Room provide
-the interface and optional SSH history.
-
-| Available in the preview | What it does |
+| Device | APK |
 | --- | --- |
-| **Local Android terminal** | Run available commands such as `pwd`, `ls`, `echo` and `toybox` without SSH. No root or Termux package environment. |
-| **Interactive SSH terminal** | Password login, keyboard input, resize, Ctrl-C and Tab. |
-| **Explicit server trust** | Show a SHA-256 host-key fingerprint before authentication; pin approved keys and block changed keys. |
-| **Optional saved SSH output** | Keep the first 256 KiB received per session, up to 20 sessions. Reopen or delete saved output. |
-| **Phone controls** | Explicit Keyboard action, scrollable terminal keys, dark readable forms and notices. |
-| **Deliberate paste and reconnect** | The app's Paste… action previews clipboard text. Connect explicitly; commands are never replayed automatically. |
+| Most current Android phones and tablets, ARM64 | [Download ARM64 APK](https://github.com/Axoineo/terminal/releases/download/v0.2.0/terminal-0.2.0-arm64-v8a.apk) |
+| Intel/AMD Android devices and x86_64 emulators | [Download x86_64 APK](https://github.com/Axoineo/terminal/releases/download/v0.2.0/terminal-0.2.0-x86_64.apk) |
 
-## Project status
+The installers are about **38.4 MB each**. Bash, basic commands and APT work
+offline. Python/pip, Git, curl, OpenSSH, nano, tmux and make download when you
+request them. Downloaded tools use additional device storage.
 
-> [!NOTE]
-> **Early preview — `0.1.2`.** The app is named Terminal and uses a signed,
-> non-debuggable release package. The exact APK passed installation, launch and
-> same-key reinstall checks on Android 8 and Android 15 emulators. Physical-phone
-> and broader server compatibility remain separate acceptance work.
+This preview targets **Android 9–17 on ARM64 or x86_64**. There is no 32-bit APK.
+Physical phone/OEM testing is still limited; emulator results are recorded in the
+[release record](docs/releases/0.2.0.md). The APK minimum is API 26, but Android 8
+is outside this preview's command-runtime test matrix.
 
-[App source `cfa57ea`](https://github.com/Axoineo/terminal/actions/runs/46263322033)
-passed **40 JVM tests**, **nine Python contracts**, and **15 instrumented tests on
-each Android 8/API 26 and Android 15/API 35 emulator**, with no skipped device cases.
-Separate OSV queries covered **100 debug** and **99 release** runtime artifacts
-with zero mapped findings. The signed release APK passed build/lint, signature,
-identity, native alignment and notice checks.
+Download from the [GitHub release](https://github.com/Axoineo/terminal/releases/tag/v0.2.0).
+Open the APK and allow installation from your browser/file manager when Android
+asks. Install over an existing signed Terminal release to retain its data.
+**Uninstalling removes app-private projects and history.** The app ID is
+`io.github.axoineo.terminal`; development builds use a separate `.debug` ID.
 
-The [exact signed-APK installation workflow](https://github.com/Axoineo/terminal/actions/runs/46264257588)
-also passed on both APIs: fresh install alongside the legacy app, launch and
-same-key reinstall, with both apps’ original installation times retained.
-The [0.1.2 verification record](docs/security/evidence/2026-11-29-v0.1.2/README.md)
-keeps the results distinct from the [earlier debug baseline](docs/security/evidence/2026-11-29/README.md).
-These are emulator/controlled-server checks, not a physical-phone guarantee or a
-security certification. See [implementation status](docs/implementation-status.md)
-for the exact artifact and remaining limits.
+The release includes [SHA256SUMS](https://github.com/Axoineo/terminal/releases/download/v0.2.0/SHA256SUMS).
+The retained signer is [pinned here](docs/security/release-certificate.sha256).
+Package feeds and the app must both be available for a fresh optional-tool install.
+
+## One working copy
+
+Terminal brings the project, editor, command environment and selected task results
+together. Its native light/dark interface has five destinations:
+
+| Destination | What you can do |
+| --- | --- |
+| **Home** | Continue a selected project and reach your tools. |
+| **Projects** | Create/import a private working copy, browse and edit UTF-8 text, open a terminal in the project folder, or run an explicit task. |
+| **Terminal** | Use a real local PTY or connect over SSH, with keyboard shortcuts and reviewed paste. |
+| **Activity** | Reopen task results and SSH output you explicitly chose to save. |
+| **Tools** | Repair the bundled environment, restore the retained tools, and restore project backups. |
+
+Imports copy files into the app; they do not synchronize back to the original
+folder. Text editing is limited to 256 KiB per file. Imports/backups are bounded
+to 2,000 entries, 50 MiB and depth 32. Conflicting edits preserve a draft rather
+than silently replacing a newer saved file.
 
 ## Phone preview
 
-Actual API 26 emulator captures of the signed Terminal 0.1.2 release:
+Actual Android 12 captures of the final preview source:
 
-<p align="center">
-  <img src="docs/security/evidence/2026-11-29-v0.1.2/api26/screenshots/terminal-keyboard.png" alt="Terminal local shell with shortcuts above the software keyboard" width="240">
-  <img src="docs/security/evidence/2026-11-29-v0.1.2/api26/screenshots/notices.png" alt="Readable Terminal third-party notices" width="240">
+<p>
+  <img src="docs/security/evidence/2026-12-09-v0.2.0/source-api31/screenshots/workspace-home.png" alt="Terminal project workspace in light mode" width="240">
+  <img src="docs/security/evidence/2026-12-09-v0.2.0/source-api31/screenshots/terminal-keyboard.png" alt="Local terminal with blue controls and Android keyboard" width="240">
 </p>
 
-**Next:** physical-phone and server testing, then key authentication. Mosh, SFTP,
-project editing, synchronization and a managed Linux distribution remain later work in the
-[roadmap](docs/product/roadmap.md).
+## Try the terminal
 
-## What you need
+Open **Terminal → Local shell**, tap **Keyboard**, and run:
 
-- **Android 8.0 / API 26 or newer.** Local mode uses the device’s existing Android
-  shell and commands. SSH additionally needs network access; LAN hosts may require
-  local-network permission on Android 17 / API 37 or newer.
-- **For SSH, a server you control or are allowed to use.** This preview supports password
-  authentication, strict key exchange, and an ECDSA or RSA-SHA2 host key.
-- **For SSH, the server's fingerprint from a trusted source.** Compare it before approving the
-  first connection.
-
-Key authentication, keyboard-interactive MFA and Ed25519-only host configurations
-are outside the current supported route. Use a compatible test host; keep your
-server's existing security policy intact.
-
-## Quick start
-
-### Get the APK
-
-1. Download [**Terminal 0.1.2 APK**](https://github.com/Axoineo/terminal/releases/download/v0.1.2/terminal-0.1.2.apk).
-2. Open the downloaded APK on an Android 8.0+ device and approve installation from
-   your browser or file manager when Android asks.
-3. Open **Terminal** and follow the local-shell or SSH steps below.
-
-This is a **prerelease**. Read the [release notes](https://github.com/Axoineo/terminal/releases/tag/v0.1.2)
-and download [SHA256SUMS](https://github.com/Axoineo/terminal/releases/download/v0.1.2/SHA256SUMS)
-to verify the APK with `sha256sum -c SHA256SUMS`. The
-[verification record](docs/security/evidence/2026-11-29/README.md) identifies the
-historical baseline. The [current release record](docs/security/evidence/2026-11-29-v0.1.2/README.md)
-identifies the accepted signed APK and its recorded checks.
-
-The app ID is **`io.github.axoineo.terminal`**. This non-debuggable preview uses a
-dedicated release signing key and installs alongside earlier debug builds. Saved
-SSH output and trusted host pins from the earlier app are **not migrated**; they
-remain in that app. See the [installation notes](docs/development.md#install-and-build).
-
-For newer development snapshots, use the [CI artifacts](https://github.com/Axoineo/terminal/actions/workflows/ci.yml)
-(GitHub sign-in required; seven-day retention), or [build from source](#build-from-source).
-
-### Run commands on this device
-
-1. Open **Local shell**. The app starts a local shell, or offers **Start local terminal**.
-2. Tap **Keyboard** if the keyboard is hidden. Try `pwd`, `ls`, or `echo hello`.
-3. Use the terminal key row for Ctrl-C, Tab, arrows and Enter. **More options →
-   Local shell help** explains the supported scope.
-
-This is Android’s system shell, not a Linux distribution. Commands vary by device;
-Termux packages, `apt`/`pkg`, root and unrestricted shared-storage access are not
-provided. Commands have the app’s UID and permissions and can access its private
-files. Local sessions are not recorded by the app.
-
-### Connect over SSH
-
-1. Select **SSH**. Switching from a running local shell asks you to
-   end that session. Enter the hostname, port, username and password. Choose **Save
-   output** if you want SSH history; recording starts **off**.
-2. Tap **Connect**. Compare the host-key fingerprint with your trusted source, then
-   approve it to continue. An existing pin that changes is blocked.
-3. Work in the terminal. Use **Paste…** to review clipboard text, and **More options → Saved SSH output**
-   to reopen saved output. Use **Stop** when you finish.
-
-Saved history is read-only received output, not a complete command log or a resumed
-server session. Output not yet flushed may be lost if Android stops the app. Saving
-normally runs about once per second; scheduling delays or storage failures can widen
-that gap.
-
-## Privacy and security
-
-Passwords are not persisted, and typed input is not recorded separately. A remote
-program can still echo secrets into opted-in SSH output. The local shell runs with
-the same UID as the app: its private HOME is not a separate security sandbox, and
-commands can read or change app-private history and host pins. Saved history and host-key pins live in
-app-private storage; there is no separate application-level encryption. Backups are
-disabled, and uninstalling the app removes its private data.
-
-Remote OSC 52 clipboard writes and inline images are disabled. Remote output never
-opens links automatically. The app's **Paste…** action requires review and send.
-An IME can insert clipboard text as ordinary input without that preview.
-
-Read [SECURITY.md](SECURITY.md) for reporting instructions and trust boundaries, and
-the [dependency review](docs/security/dependency-review.md) for exact versions,
-upstream fixes, artifact hashes and remaining verification work.
-
-## Build from source
-
-Install **JDK 17**, **Python 3.11+**, and the Android SDK packages in the
-[development guide](docs/development.md): API **37.1**, Build Tools **36.0.0**, and
-Platform Tools, **NDK 28.2.13676358** and **CMake 3.22.1**. Configure `JAVA_HOME` and `ANDROID_HOME` or an untracked
-`local.properties` file.
-
-```bash
-git clone https://github.com/Axoineo/terminal.git
-cd terminal
-./gradlew :app:assembleDebug
+```sh
+pwd
+ls
+pkg update
+pkg install python python-pip git curl
+python --version
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. To install it on a
-connected development device:
+Use `pkg list-all` to see the selected 92-package snapshot, including libraries.
+Use `pkg search NAME` or `pkg show NAME` to inspect it. `pkt` is not a command.
+These tools are built for Terminal's private paths; official Termux repositories
+and APKs use different paths and must not be substituted.
 
-```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+Updating from an earlier preview repairs the known Python maintenance hooks and
+legacy offline catalog. Stop an old shell and open a new one after updating.
+If tools need recovery, stop local sessions and tasks, then use **Tools → Repair
+tools**. Repair restores the bundled base and retains the previous environment
+for rollback. Project files and editor drafts live separately.
+
+## Keep useful evidence
+
+Project tasks run in the same working folder as the editor. **Save task and
+output** starts off; enabling it saves the command, actual exit result and first
+256 KiB of output, retaining up to 100 tasks. It does not infer command results
+from an interactive terminal or silently replay work.
+
+For SSH, enter a host, port, username and password. Compare its SHA-256 host-key
+fingerprint through a trusted channel before approving a first connection.
+Changed host keys are blocked. **Save output** starts off and retains the first
+256 KiB received per session, up to 20 sessions. Passwords are not persisted.
+The app supports password login with ECDSA/RSA-SHA2 host keys; imported keys, MFA,
+SFTP and Mosh are not included. Android 17 may require local-network permission
+for a LAN or VPN host.
+
+A saved result is a bounded record. It does not keep a remote process alive or
+guarantee that Android will retain the app in the background. Local terminal
+output is not recorded by the app. Commands share the app's permissions and can
+access its private files; HOME is not an additional sandbox.
+
+## Back up projects
+
+Use a project's **Export backup** action and choose a destination outside the app.
+Restore verifies paths and checksums in a separate folder and creates a new
+project. Exports contain saved project files, not the installed package environment,
+SSH passwords, host pins or task/SSH history. Project files may contain secrets.
+A backup kept only inside the app cannot protect against uninstall or storage loss.
+
+## Build, sources and testing
+
+The [development guide](docs/development.md) describes JDK 17, the pinned Android
+SDK/NDK, Gradle and the separate app-specific runtime build. Local builds use one
+worker and a 768 MiB Gradle heap; native compilation and emulator testing run in
+isolated CI jobs.
+
+```sh
+python3 scripts/validate_repository.py
+python3 -m unittest discover -s scripts -p 'test_*.py'
+python3 -m unittest discover -s scripts/release -p 'test_*.py'
+./gradlew :core:domain:test :core:data:testDebugUnitTest --no-daemon
 ```
 
-Development builds use `io.github.axoineo.terminal.debug` and do not replace the
-installed release. See the [release build instructions](docs/development.md) to
-build a signed, non-debuggable APK with the retained release key.
+The app reuses [ConnectBot termlib](https://github.com/connectbot/termlib),
+[mwiede JSch](https://github.com/mwiede/jsch), a separately attributed
+[PTY helper](core/data/src/main/cpp/local/UPSTREAM.md), and app-specific builds
+from pinned Termux package recipes. Full notices are available from
+**Terminal → More options → Notices**. Native package licenses remain in
+`$PREFIX/share/doc` and `$PREFIX/share/LICENSES`.
 
-Run the lightweight repository check with `python3 scripts/validate_repository.py`.
-The [contribution guide](CONTRIBUTING.md#run-checks-that-match-the-change) gives the check commands
-for code, persistence, terminal and dependency changes. Use the checked-in Gradle
-Wrapper; a global Gradle installation is unnecessary.
+[Source access and build provenance](docs/releases/0.2.0.md#source-access) accompany
+the release. The [implementation status](docs/implementation-status.md) and release
+record distinguish passing checks from remaining device limitations. Report bugs
+with the app/Android version, ABI, failing command and sanitized error text.
+Report vulnerabilities [privately](https://github.com/Axoineo/terminal/security/advisories/new).
 
-## Documentation
-
-| Read this | To learn |
-| --- | --- |
-| [Implementation status](docs/implementation-status.md) | What exists, what passed and what remains unverified. |
-| [Roadmap](docs/product/roadmap.md) | The small SSH v1 and the gates for later features. |
-| [Development guide](docs/development.md) | Toolchain, build, test and dependency-audit commands. |
-| [Architecture](docs/architecture/system-design.md) | Session lifetime, host trust, storage and recovery boundaries. |
-| [Competitive research](docs/research/competitive-audit.md) | The app audit, with a [33-issue catalog](docs/research/issue-catalog.md) of product gaps and constraints. |
-| [All documentation](docs/README.md) | Product requirements, decisions, estimates and validation plans. |
-
-## Contributing
-
-Bug reports, device-testing results and focused pull requests are welcome. Start with
-[CONTRIBUTING.md](CONTRIBUTING.md) for setup, scope and validation expectations.
-Report suspected vulnerabilities using [SECURITY.md](SECURITY.md), keeping sensitive
-details out of public issues.
-
-## License
-
-A project-wide license has not been selected yet. Third-party components retain
-their own licenses; see the [notices inventory](docs/security/THIRD_PARTY_NOTICES.md)
-and the texts packaged in the app's **Notices** screen.
+[Roadmap](docs/product/roadmap.md) · [Documentation](docs/README.md) ·
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)

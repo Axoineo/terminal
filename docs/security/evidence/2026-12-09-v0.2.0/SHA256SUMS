@@ -1,0 +1,6 @@
+66d6bd22e56601c85eedaced70dce448ce1b15821744c38cc3673e622d4b7618  SOURCE-PROVENANCE.json
+045e2d004d1c7a9e0b09a0fefae05991988e0a469c339c38c67b56e52d83b3ff  build-provenance.json
+e0b5ad1e23b1049af4d16b6776fb6fd127b97d2d8ffb593733e0ee73da7ae75c  terminal-0.2.0-arm64-v8a.apk
+27b4b5c404a44fcac513412c0f563c53a8156444d56c31ab432fb445d2bb1b85  terminal-0.2.0-source.tar.gz
+fd7bf592dab31111b099abe7461da514eeee525299b6a36491a725636e0152a0  terminal-0.2.0-x86_64.apk
+3f2cb78420caffc13a1b532e4d54c7e9bf97c2ddf6593999c52339c7ed7edf06  terminal-package-signing-key.asc

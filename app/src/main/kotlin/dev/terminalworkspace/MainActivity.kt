@@ -91,22 +91,24 @@ private data class PasteReview(val text: String, val attemptId: Long, val destin
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
+        enableEdgeToEdge()
         val container = (application as TerminalWorkspaceApplication).container
         setContent {
             TerminalWorkspaceTheme {
                 val model: SshConsoleViewModel = viewModel(factory = viewModelFactory {
                     initializer { SshConsoleViewModel(container.sessionHistory, container.knownHostsFile, container.localHome, container::prepareLocalEnvironment) }
                 })
-                ConsoleScreen(model)
+                val workspace: WorkspaceViewModel = viewModel(factory = viewModelFactory {
+                    initializer { WorkspaceViewModel(application, container) }
+                })
+                WorkspaceScreen(workspace, model, container)
             }
         }
     }
 }
 
 @Composable
-private fun ConsoleScreen(model: SshConsoleViewModel) {
+internal fun ConsoleScreen(model: SshConsoleViewModel) {
     val context = LocalContext.current
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -168,7 +170,8 @@ private fun ConsoleScreen(model: SshConsoleViewModel) {
             else { pastePreview = null; terminalVisible = false; model.selectDestination(destination) }
         }
     }
-    Scaffold(Modifier.fillMaxSize().imePadding(), containerColor = TerminalPalette.Background) { insets ->
+    Scaffold(Modifier.fillMaxSize().imePadding(), containerColor = TerminalPalette.Background,
+        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0)) { insets ->
         Column(Modifier.fillMaxSize().padding(insets)) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 4.dp),
                 verticalAlignment = Alignment.CenterVertically) {
@@ -217,7 +220,7 @@ private fun ConsoleScreen(model: SshConsoleViewModel) {
                 } else {
                     Surface(Modifier.fillMaxSize(), color = TerminalPalette.Background, contentColor = TerminalPalette.Foreground) {
                         if (model.destination == ConsoleDestination.SSH) SshConnectionForm(model, connect)
-                        else LocalStartScreen(model.busy, model::startLocal, model::disconnect) { showLocalHelp = true }
+                        else LocalStartScreen(model.busy, { model.startLocal() }, model::disconnect) { showLocalHelp = true }
                     }
                 }
             }
@@ -293,8 +296,8 @@ private fun ConsoleScreen(model: SshConsoleViewModel) {
     if (showLocalHelp) AlertDialog(onDismissRequest = { showLocalHelp = false }, title = { Text("Local terminal") },
         text = { Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (model.hasCommandEnvironment) {
-                Text("Run commands on this device. Use pkg list-all to see available packages and pkg install python to install Python.")
-                Text("The packages included with this build are available offline. Your files stay in HOME, separate from the installed tools.")
+                Text("Run commands on this device. Use pkg update, then pkg list-all to see packages or pkg install python to install Python.")
+                Text("Bash and basic commands work offline. Optional packages download over the internet when requested. Your files stay in HOME, separate from the installed tools.")
             } else {
                 Text("Run Android shell commands such as pwd, ls, echo, and toybox on this device. No SSH server is needed.")
                 Text("This build uses Android’s existing tools. A package installer and Python are not included.")
@@ -422,7 +425,7 @@ private fun ThirdPartyNotices(onClose: () -> Unit) {
 }
 
 @Composable
-private fun HistoryViewer(output: SavedSessionOutput, onClose: () -> Unit) {
+internal fun HistoryViewer(output: SavedSessionOutput, onClose: () -> Unit) {
     val terminal = remember(output.session.id) { TerminalSessionState({}, { _, _, _, _ -> }) }
     LaunchedEffect(terminal) { terminal.writeReceived(output.receivedBytes) }
     DisposableEffect(terminal) { onDispose { terminal.close() } }

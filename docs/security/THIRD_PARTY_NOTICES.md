@@ -69,3 +69,20 @@ The provenance JSON retains the historical inspected runtime/APK snapshot and id
 - Record each component's artifact coordinate/version, upstream revision where known, exact license/NOTICE sources, included copyright texts, modifications and packaged notice location.
 - Package complete required texts and provide an accessible in-app notices route or equivalent distributed materials. Check that packaging exclusions have not removed required notices.
 - Mark this manifest complete only after reconciling it against the actual artifact. Keep [security review status](dependency-review.md) separate: a permissive license is not evidence of secure code, and a patched library still needs its notices.
+
+## 0.2.0 native command environment
+
+The preview's app-specific runtime uses pinned Termux package recipes at
+`bcb22f9b5b8ff34c1dc3840acc7e12d1341da613`. Native package licenses/copyright
+remain under `share/doc` and `share/LICENSES`; trimming preserves these paths.
+The app Notices screen now includes runtime source directions and GPL 2/3 and
+LGPL 2.1/3 texts copied byte-for-byte from the digest-verified base archive. The
+provenance manifest records their hashes.
+
+The release provides the exact app/build scripts and pinned native recipes and
+patches in its source bundle. Original upstream archive URLs and hashes remain
+in the corresponding recipes. [Source access](../releases/0.2.0.md#source-access)
+explains the external source inputs and subpackage mapping. Per-ABI signed
+inventories identify binary package hashes and the Python control-only transform.
+This adds native source/notice access; it does not extend a Maven-only security
+scan to the native programs.

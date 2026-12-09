@@ -1,6 +1,6 @@
 # Security
 
-This project is an early Android local/SSH terminal prototype. This policy describes how
+This project is an Android project workspace and local/SSH terminal preview. This policy describes how
 to report a vulnerability and the security boundaries of the current app.
 
 ## Reporting a vulnerability
@@ -28,47 +28,46 @@ Ordinary bugs and feature requests belong in
 
 ## Supported scope
 
-Best-effort security maintenance targets the current development source on `main`,
-including the local-shell and phone-UI repair merged in
-[PR #2](https://github.com/Axoineo/terminal/pull/2). Version `0.1.2` is a prerelease for testing.
-Its release notes identify the build, signer and verification scope.
+Best-effort maintenance targets the current 0.2.0 public preview and development
+source. [The release record](docs/releases/0.2.0.md) identifies the artifact, source
+and actual verification scope. Earlier versions do not have a separate backport
+or response-time commitment.
 
-Terminal 0.1.2 uses application ID `io.github.axoineo.terminal` and a dedicated
-release signing key, with debugging disabled in the distributed APK. This is a
-separate Android app identity from earlier prototypes. It can install alongside
-them; previous saved output and host-key pins are not migrated. Verify host
-fingerprints again in Terminal before approving new pins.
+The application ID is `io.github.axoineo.terminal`; the distributed APK is
+non-debuggable and retains the original release signer. It updates earlier signed
+Terminal releases. Development builds use `io.github.axoineo.terminal.debug` and
+cannot replace it. Older `dev.terminalworkspace` prototypes remain separate;
+their saved output and host pins are not imported.
 
-Development builds use `io.github.axoineo.terminal.debug` and cannot update the
-release package. A distributable release requires explicit private signing
-configuration; missing signing material is a build failure. The retained release
-certificate is [pinned publicly](docs/security/release-certificate.sha256):
+The retained certificate is [pinned publicly](docs/security/release-certificate.sha256):
 
 ```text
 65396c6ad5a71b663481226cd60b661b7f9741a18cf67e52fef9d7c2f96235c3
 ```
 
-The pin identifies the expected signing certificate, not an independently verified
-publisher identity. Keep the private key and passwords out of Git, release assets,
-logs and issue attachments. Future updates must retain the release app ID and
-signing key to update its existing private data.
+The pin identifies the expected certificate, not an independently verified
+publisher. Keep private signing/repository keys and passwords out of Git, release
+assets and logs. A distributable build rejects missing/wrong signing material.
 
-Historical commits and CI APKs do not have a separate maintenance, backport or
-response-time commitment. Include the exact branch, commit and APK source in a report.
+The APK bundles an app-specific Bash/basic-tools/APT environment. Installation
+checks the bundled digest, app identity, architecture and path containment before
+activation. Optional packages use the selected signed HTTPS snapshot: APT verifies
+its pinned repository signature, metadata and package hashes. The explicit
+`trusted=yes` setting in known legacy catalogs applies only to their APK-provided
+local file repository, never an arbitrary network source. Official Termux
+packages use different compiled paths and are not interchangeable.
 
-The app’s SSH route uses password authentication. The new local route invokes the
-OS-provided Android shell through a PTY. A managed Linux distribution, Termux
-packages, file synchronization, imported-key storage and a production release are
-outside the current scope. Proposed features
-in design documents do not establish a security guarantee for the app.
+The runtime installer preserves existing packages and separates projects/HOME
+from the replaceable tools prefix. Explicit repair retains the previous tools for
+rollback. Startup only repairs the known Python maintenance pattern and pinned
+legacy package catalogs; unknown modified catalogs/packages are preserved. Package
+installation and maintainer scripts execute with the app's permissions.
 
-Unreleased development builds can also include an app-specific command bootstrap.
-It is verified against APK-bundled digest metadata and installed through a staging
-directory. Existing packages and the separate user HOME are preserved. The initial
-APT repository is a local collection inside that verified environment; its explicit
-trust setting must not be applied to arbitrary network repositories. Native runtime
-packages have separate source/license and device-review requirements and are not
-covered by the historical Maven-only vulnerability inventory.
+The app provides private project import/editing, explicit tasks, project backups,
+SSH password authentication and optional saved output. It does not provide root,
+a full Linux distribution, file synchronization, imported SSH keys, MFA or a
+production-hardening guarantee. Native packages have separate licenses/source
+records and are outside the Maven-only advisory inventory.
 
 ## Trust and privacy boundaries
 
@@ -76,7 +75,8 @@ covered by the historical Maven-only vulnerability inventory.
 not as root, but its private HOME/cwd is not a second sandbox. Commands can access
 other app-private files, including saved SSH output and trusted host pins, and can
 use the app’s network permissions. Run commands and scripts only when you trust
-them. The app does not install a Linux distribution or Termux packages.
+them. The command environment is built specifically for this app and does not install
+a full Linux distribution or grant extra Android permissions.
 
 The local shell uses `HISTFILE=/dev/null`, and the app does not record local output.
 This does not prevent commands from writing files or producing their own logs.
@@ -124,41 +124,42 @@ Pasted newlines may execute commands on the server.
 the app or its connection. Saved received output is a bounded record, not a complete
 command audit, proof of remote execution, or a way to resume a remote process.
 
+## Projects, tasks and backups
+
+Imported trees become private working copies; the source provider is not modified.
+Edits use expected-base checks and contained paths. Project task capture starts
+off. When enabled it retains the actual exit result, command and first 256 KiB of
+output, up to 100 tasks. Commands, filenames and output can contain secrets; review
+records before sharing. Interactive local output is not automatically journaled.
+
+Project backup ZIPs contain saved project files and checksums, not installed
+packages, SSH passwords/pins or task/SSH history. They are not encrypted. Restore
+checks paths, limits and hashes in a separate folder, then creates a new project.
+Choose an export destination outside app-private storage. Uninstalling or clearing
+app data removes projects, drafts, history, pins and the installed environment.
+
 ## Verification and remaining limits
 
-The [0.1.2 verification record](docs/security/evidence/2026-11-29-v0.1.2/README.md)
-tracks app source `cfa57eaef16fe7ac32f6a6c46b2be2f9bf22747a`. Its source build job
-passed 40 JVM tests and nine Python contracts; separate debug/release OSV queries
-covered 100/99 resolved external artifacts with zero mapped findings. The release
-build/lint completed, and the exact APK’s signature matched the pinned signer,
-with the expected name/package/version, debugging disabled and 16 KiB ZIP alignment.
-The source workflow also passed 15 instrumented tests on each API 26/API 35
-emulator, with zero skipped device cases. A separate workflow installed the exact
-signed APK beside the legacy app on both APIs, launched it and reinstalled it with
-the same key. The release and legacy installation timestamps remained unchanged;
-the legacy app stayed installed. These metadata checks are not private-data
-durability or migration tests. All 12 native files passed ELF alignment/stack
-checks; all 16 notice assets and 14 text hashes
-match source. The release excludes private signing material.
+The [0.2.0 record](docs/releases/0.2.0.md) identifies the final preview's checks.
+The [rc.3 evidence](docs/security/evidence/2026-12-09-v0.2.0-rc.3/README.md) preserves
+the reproduced Python maintenance failure, its correction and the earlier
+controlled-emulator qualification. These do not substitute for testing the final
+signed APK or its actual public package endpoints.
 
-The signed-candidate workflow verifies the APK hash before installation and checks
-that the installed package is non-debuggable and not test-only. Source functional
-tests exercise the debug/test variants separately. These checks distinguish source
-behavior from the downloadable release APK’s installation path.
+The source workflow checks resolved JVM/Android dependencies against OSV and runs
+build/lint/unit and Android functional checks. Native command packages are not
+covered by a Maven-only scan. The exact-APK workflow verifies artifact hashes and
+signer, normal installation/replacement and runtime behavior under the release
+app UID. Public-feed testing additionally uses the real configured HTTPS URLs;
+a private mirror alone does not establish public availability.
 
-The [earlier 29 November baseline](docs/security/evidence/2026-11-29/README.md)
-records 40 JVM tests, 15 instrumented tests on each API 26/API 35 emulator with no
-skipped cases, and a 100-artifact OSV query with zero mapped findings, for source
-`d19aac2`. It also records the earlier APK’s native/notices checks. Those results
-remain historical; the [dependency review](docs/security/dependency-review.md)
-separates them from the new release checks.
+Emulator checks do not establish arbitrary physical phone/OEM, IME, assistive
+technology, server or lifecycle behavior. Physical Android 12 acceptance is still
+pending. Scanner results do not cover every advisory, vendored component or app
+integration flaw. Byte-for-byte reproducibility and independent publisher identity
+are not claimed. See the [historical 0.1.2 record](docs/security/evidence/2026-11-29-v0.1.2/README.md)
+for results applying only to that old artifact.
 
-These checks do not establish arbitrary physical-phone/server/IME behavior, API 37
-local-network permission handling, TalkBack, other running ABIs or OEM lifecycle
-behavior. Scanner results do not cover every advisory, vendored component or app
-integration flaw. Independently trusted publisher identity and reproducible source-to-binary
-correspondence are not established. This remains an early prototype, not a security
-certification or completed production audit.
-
-Third-party license texts and attributions are available from the app's Notices
-screen and the [notices inventory](docs/security/THIRD_PARTY_NOTICES.md).
+Third-party notices are available from the app's Notices screen and the
+[notices inventory](docs/security/THIRD_PARTY_NOTICES.md). Native package source
+and build directions accompany the [release](docs/releases/0.2.0.md#source-access).

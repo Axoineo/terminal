@@ -1,0 +1,1677 @@
+{
+  "format": 1,
+  "version": "0.2.0",
+  "applicationSourceCommit": "1a37b0a3373c9912a410d61854bb808bb5bf8392",
+  "bundleRepositoryCommit": "57b094858932c65abdad02d2dc7174eedd86ffd2",
+  "nativeProducer": {
+    "repository": "https://github.com/termux/termux-packages.git",
+    "commit": "bcb22f9b5b8ff34c1dc3840acc7e12d1341da613",
+    "builder_image": "ghcr.io/termux/package-builder@sha256:8ccc8295d548427a202f81e798badf4a2b55193f91887c0cfa06ef5542da80aa",
+    "python_optional_tkinter": false
+  },
+  "packages": {
+    "arm64-v8a": [
+      {
+        "package": "apt",
+        "version": "2.8.4",
+        "binarySha256": "943782c807597232061c284ac8859accd215eae50e1ac50b2ca74118b0f5e71a",
+        "sourcePackage": "apt",
+        "recipe": "termux-packages/packages/apt/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/apt/build.sh"
+      },
+      {
+        "package": "attr",
+        "version": "2.6.0",
+        "binarySha256": "564bc72e9829fd14781750a60e68a9450cb1b9f63ac668860ed589d562bc50a6",
+        "sourcePackage": "attr",
+        "recipe": "termux-packages/packages/attr/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/attr/build.sh"
+      },
+      {
+        "package": "bash",
+        "version": "5.3.20",
+        "binarySha256": "37acefe1974777345bd9c3c199aad18d333a51bf3e23abcc6afdc802c3e3c834",
+        "sourcePackage": "bash",
+        "recipe": "termux-packages/packages/bash/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/bash/build.sh"
+      },
+      {
+        "package": "bzip2",
+        "version": "1.0.8-8",
+        "binarySha256": "0b659a9bbd02170f85952bd3b56727f8c0b6f5719c0dde608b00f045b79044e9",
+        "sourcePackage": "libbz2",
+        "recipe": "termux-packages/packages/libbz2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libbz2/build.sh"
+      },
+      {
+        "package": "ca-certificates",
+        "version": "1:2026.11.05-1",
+        "binarySha256": "786f14c1c119f1f7e08a15164813454338b3648cb7bf5f58c31dc791fde65a91",
+        "sourcePackage": "ca-certificates",
+        "recipe": "termux-packages/packages/ca-certificates/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/ca-certificates/build.sh"
+      },
+      {
+        "package": "coreutils",
+        "version": "9.12",
+        "binarySha256": "578d0ba921162bc0e1f9249eeda26dfff44aab98e5383f04af40ed0accc4287c",
+        "sourcePackage": "coreutils",
+        "recipe": "termux-packages/packages/coreutils/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/coreutils/build.sh"
+      },
+      {
+        "package": "curl",
+        "version": "8.23.0",
+        "binarySha256": "22e89a3da78cc3ea4feeca2106fbd833ef69fa9d05f00924629d5a2c86606113",
+        "sourcePackage": "libcurl",
+        "recipe": "termux-packages/packages/libcurl/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libcurl/build.sh"
+      },
+      {
+        "package": "dash",
+        "version": "0.5.13.6",
+        "binarySha256": "ac890491f65db253a3d32b4deb7aab9cb47a8c69084fce8414e18b2bd260541d",
+        "sourcePackage": "dash",
+        "recipe": "termux-packages/packages/dash/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/dash/build.sh"
+      },
+      {
+        "package": "dialog",
+        "version": "1.3-20260721-0",
+        "binarySha256": "f8266ef4d76881801ff905ae0585f114516e9c4046d90f485b5b8bab2320ac45",
+        "sourcePackage": "dialog",
+        "recipe": "termux-packages/packages/dialog/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/dialog/build.sh"
+      },
+      {
+        "package": "diffutils",
+        "version": "3.12-2",
+        "binarySha256": "9f33bcd4e5de73707c5e470b5b32e14dec9d5ff18fe05e1ece9c53e315c41e0c",
+        "sourcePackage": "diffutils",
+        "recipe": "termux-packages/packages/diffutils/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/diffutils/build.sh"
+      },
+      {
+        "package": "dpkg",
+        "version": "1.22.6-5",
+        "binarySha256": "d39f3e8de23d0a30403511c18411a0a407c04314c28df1898204b256d5b2cf45",
+        "sourcePackage": "dpkg",
+        "recipe": "termux-packages/packages/dpkg/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/dpkg/build.sh"
+      },
+      {
+        "package": "findutils",
+        "version": "4.11.0",
+        "binarySha256": "f590aeaafe94d7039b4c70bcb74e56d82984cb359f3b38bfabfad5610e36178d",
+        "sourcePackage": "findutils",
+        "recipe": "termux-packages/packages/findutils/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/findutils/build.sh"
+      },
+      {
+        "package": "gawk",
+        "version": "5.4.2",
+        "binarySha256": "a7a2ac4779e1985f1d58187622fa9278568fdce209b12a3367806430a0b46860",
+        "sourcePackage": "gawk",
+        "recipe": "termux-packages/packages/gawk/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/gawk/build.sh"
+      },
+      {
+        "package": "gdbm",
+        "version": "1.26-1",
+        "binarySha256": "98669d2cb0688dc1fca59c4503eefb4ca0ed66ad52a723e6a557ecd773acd4e3",
+        "sourcePackage": "gdbm",
+        "recipe": "termux-packages/packages/gdbm/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/gdbm/build.sh"
+      },
+      {
+        "package": "git",
+        "version": "2.56.1",
+        "binarySha256": "5be3766cd78b94e6aecffa4651ed6aecf3067979b2a6d1d382afb1c7e4cfaf5f",
+        "sourcePackage": "git",
+        "recipe": "termux-packages/packages/git/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/git/build.sh"
+      },
+      {
+        "package": "gpgv",
+        "version": "2.5.24",
+        "binarySha256": "46005ccecfb6a81094fede8fd8ca1b63231cd07bd6b822608f9ac0d222b8a4d9",
+        "sourcePackage": "gnupg",
+        "recipe": "termux-packages/packages/gnupg/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/gnupg/build.sh"
+      },
+      {
+        "package": "grep",
+        "version": "3.12-3",
+        "binarySha256": "a9e446dc0a39787b3e4ac0cde7c47d01a7af8281c62aa7bd0bf9bbae8e42ae19",
+        "sourcePackage": "grep",
+        "recipe": "termux-packages/packages/grep/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/grep/build.sh"
+      },
+      {
+        "package": "gzip",
+        "version": "1.15",
+        "binarySha256": "32b48fdd9dc30af63816331fa25267376778cae2cc4dc296e74564f13abf643c",
+        "sourcePackage": "gzip",
+        "recipe": "termux-packages/packages/gzip/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/gzip/build.sh"
+      },
+      {
+        "package": "krb5",
+        "version": "1.22.3",
+        "binarySha256": "e45cb9915c2bd072f1d91620691a9059c4564142ee60ceb06729bd2a7bea0c98",
+        "sourcePackage": "krb5",
+        "recipe": "termux-packages/packages/krb5/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/krb5/build.sh"
+      },
+      {
+        "package": "ldns",
+        "version": "1.9.2",
+        "binarySha256": "3dcdd2a3940d50cf01f6abbcbb38d985915020f5808f214d89b4940f571a82a7",
+        "sourcePackage": "ldns",
+        "recipe": "termux-packages/packages/ldns/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/ldns/build.sh"
+      },
+      {
+        "package": "less",
+        "version": "710",
+        "binarySha256": "2308ca8e624fd8828a065aec96c75a0ef50d127cf7de8e7e06fdba93ead91fe1",
+        "sourcePackage": "less",
+        "recipe": "termux-packages/packages/less/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/less/build.sh"
+      },
+      {
+        "package": "libacl",
+        "version": "2.4.0",
+        "binarySha256": "c1a9eb0589939c37b7b15d170bc48e5fe271a5733ccfd7303c6e2ace11aff10e",
+        "sourcePackage": "libacl",
+        "recipe": "termux-packages/packages/libacl/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libacl/build.sh"
+      },
+      {
+        "package": "libandroid-glob",
+        "version": "0.6-3",
+        "binarySha256": "646cd8fe7009e3ff15190e1426ad26609f766b59cf7579524ad66488f25262fb",
+        "sourcePackage": "libandroid-glob",
+        "recipe": "termux-packages/packages/libandroid-glob/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libandroid-glob/build.sh"
+      },
+      {
+        "package": "libandroid-posix-semaphore",
+        "version": "0.1-4",
+        "binarySha256": "0fe2e3733d0fbf526ef1b6d37079841cce40f01a11d587f4188670460d549bd0",
+        "sourcePackage": "libandroid-posix-semaphore",
+        "recipe": "termux-packages/packages/libandroid-posix-semaphore/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libandroid-posix-semaphore/build.sh"
+      },
+      {
+        "package": "libandroid-selinux",
+        "version": "14.0.0.11-2",
+        "binarySha256": "65fae0fb4fc6e30fefb9400115c7e04cf78e9719d19269056ad1072e14f123eb",
+        "sourcePackage": "libandroid-selinux",
+        "recipe": "termux-packages/packages/libandroid-selinux/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libandroid-selinux/build.sh"
+      },
+      {
+        "package": "libandroid-support",
+        "version": "29-1",
+        "binarySha256": "ec17656a1b80cc9391298bfbf332a00c610b89ad7a48a835b1621dcaf7ac36ab",
+        "sourcePackage": "libandroid-support",
+        "recipe": "termux-packages/packages/libandroid-support/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libandroid-support/build.sh"
+      },
+      {
+        "package": "libassuan",
+        "version": "3.0.2-1",
+        "binarySha256": "6bbff0b0ea0bba324bbe213361edda74f0c87074d6bc2b702310de907c4ed17d",
+        "sourcePackage": "libassuan",
+        "recipe": "termux-packages/packages/libassuan/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libassuan/build.sh"
+      },
+      {
+        "package": "libbz2",
+        "version": "1.0.8-8",
+        "binarySha256": "8ddede7b4a28c5b5a318d2d5ff2557c61cd4732e4fd64f2dfb0f956ec3187466",
+        "sourcePackage": "libbz2",
+        "recipe": "termux-packages/packages/libbz2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libbz2/build.sh"
+      },
+      {
+        "package": "libc++",
+        "version": "30",
+        "binarySha256": "a1db3565cd2fb904dcaae2f8601b3a0f0abe89aafbc5da137db9a58b3c516b24",
+        "sourcePackage": "libc++",
+        "recipe": "termux-packages/packages/libc++/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libc++/build.sh"
+      },
+      {
+        "package": "libcap-ng",
+        "version": "2:0.9.6",
+        "binarySha256": "e53879a57449418b000e52ac5ec1c5cad766504d560c27683fed05fd0f6e7698",
+        "sourcePackage": "libcap-ng",
+        "recipe": "termux-packages/packages/libcap-ng/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libcap-ng/build.sh"
+      },
+      {
+        "package": "libcrypt",
+        "version": "0.2-6",
+        "binarySha256": "3dcb01277e06d9e82f9098d85c867cb6160969c861055628bd658b6ebfe7534d",
+        "sourcePackage": "libcrypt",
+        "recipe": "termux-packages/packages/libcrypt/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libcrypt/build.sh"
+      },
+      {
+        "package": "libcurl",
+        "version": "8.23.0",
+        "binarySha256": "477e5a8cc3a874b9a488f0ad3515a4af0ffa1ddd912c5d4f457fbba7da25e343",
+        "sourcePackage": "libcurl",
+        "recipe": "termux-packages/packages/libcurl/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libcurl/build.sh"
+      },
+      {
+        "package": "libdb",
+        "version": "18.1.40-6",
+        "binarySha256": "40ce87cb309476b294f9bf462fec8ecf9cff05b8515cc42902b7d615df1f6198",
+        "sourcePackage": "libdb",
+        "recipe": "termux-packages/packages/libdb/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libdb/build.sh"
+      },
+      {
+        "package": "libedit",
+        "version": "20260512-3.1-0",
+        "binarySha256": "5b821d7bd6262da692b8760cff22d81679370c4cc20687241e7bf22b8edcae6d",
+        "sourcePackage": "libedit",
+        "recipe": "termux-packages/packages/libedit/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libedit/build.sh"
+      },
+      {
+        "package": "libevent",
+        "version": "2.1.13",
+        "binarySha256": "6455c6d914e765d3da71447ff3a7600494860de13e32230b60443d00d4051c69",
+        "sourcePackage": "libevent",
+        "recipe": "termux-packages/packages/libevent/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libevent/build.sh"
+      },
+      {
+        "package": "libexpat",
+        "version": "2.11.0",
+        "binarySha256": "6d78e31c618d7ae58c31aa19b0f1796bea64d19f8331c23b5480642b29e5f18d",
+        "sourcePackage": "libexpat",
+        "recipe": "termux-packages/packages/libexpat/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libexpat/build.sh"
+      },
+      {
+        "package": "libffi",
+        "version": "3.8.2",
+        "binarySha256": "7f7eba75f9c8e55d76b1301220b7736b81525dd8fd4544a220d3bc4fedc7b9a5",
+        "sourcePackage": "libffi",
+        "recipe": "termux-packages/packages/libffi/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libffi/build.sh"
+      },
+      {
+        "package": "libgcrypt",
+        "version": "1.12.4",
+        "binarySha256": "fe509a5a4254ae95b968c9e45f0f324d9435ffd80d35958d27c40ba2f3b07cea",
+        "sourcePackage": "libgcrypt",
+        "recipe": "termux-packages/packages/libgcrypt/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libgcrypt/build.sh"
+      },
+      {
+        "package": "libgmp",
+        "version": "6.3.0-2",
+        "binarySha256": "92a2964ad31063d7349c1e7896baadf308858f2f95a675c93f30810e3cf42f43",
+        "sourcePackage": "libgmp",
+        "recipe": "termux-packages/packages/libgmp/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libgmp/build.sh"
+      },
+      {
+        "package": "libgnutls",
+        "version": "3.8.14",
+        "binarySha256": "a9aabba47257d0d337fdb019b86fc747331df3d001de66bcc9738ca2da635a47",
+        "sourcePackage": "libgnutls",
+        "recipe": "termux-packages/packages/libgnutls/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libgnutls/build.sh"
+      },
+      {
+        "package": "libgpg-error",
+        "version": "1.61",
+        "binarySha256": "00b320079f34131d4f326d85efb69dd119bb5a8065ee7160e3ace4487dd8181d",
+        "sourcePackage": "libgpg-error",
+        "recipe": "termux-packages/packages/libgpg-error/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libgpg-error/build.sh"
+      },
+      {
+        "package": "libiconv",
+        "version": "1.19.1",
+        "binarySha256": "4a2a0f9e75cfb646f5a694625b99d3985a95f234df5d3774ccf44f956e3fb14c",
+        "sourcePackage": "libiconv",
+        "recipe": "termux-packages/packages/libiconv/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libiconv/build.sh"
+      },
+      {
+        "package": "libidn2",
+        "version": "2.3.8-1",
+        "binarySha256": "9b9c85b68687642fb0e6bb9d3b8c92c5f92a99dbac59ea4f6dc268f18a805872",
+        "sourcePackage": "libidn2",
+        "recipe": "termux-packages/packages/libidn2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libidn2/build.sh"
+      },
+      {
+        "package": "liblz4",
+        "version": "1.11.1",
+        "binarySha256": "2b4d71f4f2e9c36d93e0d4eace6a91179d712451def3d302ab8fac0c01bfa6f2",
+        "sourcePackage": "liblz4",
+        "recipe": "termux-packages/packages/liblz4/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/liblz4/build.sh"
+      },
+      {
+        "package": "liblzma",
+        "version": "5.8.4",
+        "binarySha256": "18ee79b142f0101f1a62170d767e75f50ce446b14047a3b4925e04ef44fb9bdd",
+        "sourcePackage": "liblzma",
+        "recipe": "termux-packages/packages/liblzma/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/liblzma/build.sh"
+      },
+      {
+        "package": "libmagic",
+        "version": "5.48-3",
+        "binarySha256": "322a7dd80001f436258744e3dd73831803b390c1945ec86240cbc05e2defa2ec",
+        "sourcePackage": "libmagic",
+        "recipe": "termux-packages/packages/libmagic/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libmagic/build.sh"
+      },
+      {
+        "package": "libmd",
+        "version": "1.3.0",
+        "binarySha256": "31d375184b237eac7ac722cfe50cbb6c29fdd508f6cfcf6a610990c6b445282e",
+        "sourcePackage": "libmd",
+        "recipe": "termux-packages/packages/libmd/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libmd/build.sh"
+      },
+      {
+        "package": "libmpfr",
+        "version": "4.2.2",
+        "binarySha256": "15a09ab7a4b55bfd7cec83ac0596aab0c362ef798a09e45b1eb3ca853ede0df2",
+        "sourcePackage": "libmpfr",
+        "recipe": "termux-packages/packages/libmpfr/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libmpfr/build.sh"
+      },
+      {
+        "package": "libnettle",
+        "version": "4.0+really3.10.2",
+        "binarySha256": "8f97d11e75daddba9bf4111d0a6330bce5d8e79ad1cd8ad41bd81d1fe349172f",
+        "sourcePackage": "libnettle",
+        "recipe": "termux-packages/packages/libnettle/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libnettle/build.sh"
+      },
+      {
+        "package": "libnghttp2",
+        "version": "1.71.0",
+        "binarySha256": "dffecf27973c9e263d67809e9a2cd1cf612875ceb0b63e5a8f9f98d27850ddf7",
+        "sourcePackage": "libnghttp2",
+        "recipe": "termux-packages/packages/libnghttp2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libnghttp2/build.sh"
+      },
+      {
+        "package": "libnghttp3",
+        "version": "1.19.0",
+        "binarySha256": "9593f765c0b5e05cfc7ad5403d602f2aa768f6242473238722a054a2c3aae79a",
+        "sourcePackage": "libnghttp3",
+        "recipe": "termux-packages/packages/libnghttp3/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libnghttp3/build.sh"
+      },
+      {
+        "package": "libngtcp2",
+        "version": "1.26.0",
+        "binarySha256": "7ae12f46f5fa3d2d09cdf0cc0f46d60f38e0ee12e4a7ea1cdb447f6bad53bb4d",
+        "sourcePackage": "libngtcp2",
+        "recipe": "termux-packages/packages/libngtcp2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libngtcp2/build.sh"
+      },
+      {
+        "package": "libnpth",
+        "version": "1.8",
+        "binarySha256": "7f91b6755cbb4c62587e6819db50b6cf424f1b91aab78856b95647b2f6d5d4a2",
+        "sourcePackage": "libnpth",
+        "recipe": "termux-packages/packages/libnpth/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libnpth/build.sh"
+      },
+      {
+        "package": "libresolv-wrapper",
+        "version": "1.1.8",
+        "binarySha256": "26182a2a6bfb3930a09188e71ffa2440e488bd36104b0ffd0706027126a66936",
+        "sourcePackage": "libresolv-wrapper",
+        "recipe": "termux-packages/packages/libresolv-wrapper/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libresolv-wrapper/build.sh"
+      },
+      {
+        "package": "libsmartcols",
+        "version": "2.42.4",
+        "binarySha256": "f435d350c214ac7f319a511cc478c2cafb8109ebed609a8729c432b4f56a800b",
+        "sourcePackage": "util-linux",
+        "recipe": "termux-packages/packages/util-linux/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/util-linux/build.sh"
+      },
+      {
+        "package": "libsqlite",
+        "version": "3.54.1-2",
+        "binarySha256": "1741b486ad2ac038fd7a597c1d26746faab30d835cdae48650ba7e88d267a379",
+        "sourcePackage": "libsqlite",
+        "recipe": "termux-packages/packages/libsqlite/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libsqlite/build.sh"
+      },
+      {
+        "package": "libssh2",
+        "version": "1.11.1-2",
+        "binarySha256": "2841935e1dec921d20ec3ec4224088f31aa7e17c7461b8b70351f1529743c72e",
+        "sourcePackage": "libssh2",
+        "recipe": "termux-packages/packages/libssh2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libssh2/build.sh"
+      },
+      {
+        "package": "libtasn1",
+        "version": "4.21.0",
+        "binarySha256": "6cd52f642b12add843b59cb6c10a32d6637cb4afac50825083bbaac26aa0ddb0",
+        "sourcePackage": "libtasn1",
+        "recipe": "termux-packages/packages/libtasn1/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libtasn1/build.sh"
+      },
+      {
+        "package": "libunbound",
+        "version": "1.26.2",
+        "binarySha256": "4a38d02d29fedc4ace5cc1d2db172eaac1623c2d62270dfb50302e5f3f5e03c5",
+        "sourcePackage": "libunbound",
+        "recipe": "termux-packages/packages/libunbound/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libunbound/build.sh"
+      },
+      {
+        "package": "libunistring",
+        "version": "1.5",
+        "binarySha256": "57a8041b4f93dac41427d38a3a75daa39beb8b9189cedc0d353342b889855366",
+        "sourcePackage": "libunistring",
+        "recipe": "termux-packages/packages/libunistring/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libunistring/build.sh"
+      },
+      {
+        "package": "make",
+        "version": "4.4.1-1",
+        "binarySha256": "cd7ab0ba582b4bc88cbf2afcddce29f46924afa247bf613e18c200808b426704",
+        "sourcePackage": "make",
+        "recipe": "termux-packages/packages/make/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/make/build.sh"
+      },
+      {
+        "package": "nano",
+        "version": "9.3",
+        "binarySha256": "02aa6b2e657077e2a7207158fe582bb331d9978b38cd0fe4e433e2f0021eb297",
+        "sourcePackage": "nano",
+        "recipe": "termux-packages/packages/nano/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/nano/build.sh"
+      },
+      {
+        "package": "ncurses-ui-libs",
+        "version": "6.6.20260307+really6.5.20250830",
+        "binarySha256": "4a0670c6f91c30c37a9be2329781b61e25bdc74e38e7234f1788f3b7231df892",
+        "sourcePackage": "ncurses",
+        "recipe": "termux-packages/packages/ncurses/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/ncurses/build.sh"
+      },
+      {
+        "package": "ncurses",
+        "version": "6.6.20260307+really6.5.20250830",
+        "binarySha256": "feb87059866a2b684ff099de8758870e9223480e65404d2ba527aba782fc6ad0",
+        "sourcePackage": "ncurses",
+        "recipe": "termux-packages/packages/ncurses/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/ncurses/build.sh"
+      },
+      {
+        "package": "openssh-sftp-server",
+        "version": "10.6p2",
+        "binarySha256": "00a6e777d606c32ab6042e3c7ce0317c9fdd986079a289a4bdf69661c0c6bab6",
+        "sourcePackage": "openssh",
+        "recipe": "termux-packages/packages/openssh/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/openssh/build.sh"
+      },
+      {
+        "package": "openssh",
+        "version": "10.6p2",
+        "binarySha256": "6a12ea20974e627036ecb4b529e5b52f84f7699fe93ad335ef1056d3d1abe1d7",
+        "sourcePackage": "openssh",
+        "recipe": "termux-packages/packages/openssh/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/openssh/build.sh"
+      },
+      {
+        "package": "openssl",
+        "version": "1:3.6.5",
+        "binarySha256": "c8461aa1c93b402ca94b21673b94d96bc144e979c881c12ae02500a9b64f9cdd",
+        "sourcePackage": "openssl",
+        "recipe": "termux-packages/packages/openssl/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/openssl/build.sh"
+      },
+      {
+        "package": "p11-kit",
+        "version": "0.26.6",
+        "binarySha256": "9c9ebe023ee986c18fcad05b4cc99b02464cabc43b3a572306618fba961d5b49",
+        "sourcePackage": "p11-kit",
+        "recipe": "termux-packages/packages/p11-kit/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/p11-kit/build.sh"
+      },
+      {
+        "package": "pcre2",
+        "version": "10.49",
+        "binarySha256": "acec96ab172721c8c1ff341eef0021820ba99843ed4ecf7a6c5a05edce8a075e",
+        "sourcePackage": "pcre2",
+        "recipe": "termux-packages/packages/pcre2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/pcre2/build.sh"
+      },
+      {
+        "package": "procps",
+        "version": "4.0.7-2",
+        "binarySha256": "399f727535d298360c8433bd3ab5b44f239635ba62219391eee5c0c2e533c61c",
+        "sourcePackage": "procps",
+        "recipe": "termux-packages/packages/procps/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/procps/build.sh"
+      },
+      {
+        "package": "psmisc",
+        "version": "23.7-1",
+        "binarySha256": "7677c1122776e58655aa6f1fe062cf00946c0ec16f48f1285824c4edb35010c0",
+        "sourcePackage": "psmisc",
+        "recipe": "termux-packages/packages/psmisc/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/psmisc/build.sh"
+      },
+      {
+        "package": "python-pip",
+        "version": "26.3-1+terminal1",
+        "binarySha256": "620b15821c186af3dac7aca66658306c3710079c268c1fe5b726481b810312cb",
+        "sourcePackage": "python-pip",
+        "recipe": "termux-packages/packages/python-pip/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/python-pip/build.sh"
+      },
+      {
+        "package": "python",
+        "version": "3.14.10-1+terminal1",
+        "binarySha256": "2678f96278eb7f5d585d69299d8c9610a5c6c7af91a45ff4caa2152224eb7245",
+        "sourcePackage": "python",
+        "recipe": "termux-packages/packages/python/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/python/build.sh"
+      },
+      {
+        "package": "readline",
+        "version": "8.3.6",
+        "binarySha256": "d790c17d959608d88d1db74141997611865597a3cd0c031d53515683516437dd",
+        "sourcePackage": "readline",
+        "recipe": "termux-packages/packages/readline/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/readline/build.sh"
+      },
+      {
+        "package": "resolv-conf",
+        "version": "1.3",
+        "binarySha256": "be22d65256a941ce48582bdba7740f7888c9b8e3f3a8647858af0e6f2b8ae838",
+        "sourcePackage": "resolv-conf",
+        "recipe": "termux-packages/packages/resolv-conf/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/resolv-conf/build.sh"
+      },
+      {
+        "package": "sed",
+        "version": "4.10",
+        "binarySha256": "bb70dca4d601859a3d711cf052aaf5d02a6ec5afd18d163baf8fb68149450c0a",
+        "sourcePackage": "sed",
+        "recipe": "termux-packages/packages/sed/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/sed/build.sh"
+      },
+      {
+        "package": "tar",
+        "version": "1.35-3",
+        "binarySha256": "bd959bba48238ac99e61f584c52362b75b7fb5286a05d876fa028029c2db5f58",
+        "sourcePackage": "tar",
+        "recipe": "termux-packages/packages/tar/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/tar/build.sh"
+      },
+      {
+        "package": "termux-am-socket",
+        "version": "1.5.0-1",
+        "binarySha256": "daeb1b3e78d4dfcf336315772f7847afc2551d1bd5b1564369c712d218ac3cf0",
+        "sourcePackage": "termux-am-socket",
+        "recipe": "termux-packages/packages/termux-am-socket/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-am-socket/build.sh"
+      },
+      {
+        "package": "termux-am",
+        "version": "0.8.1",
+        "binarySha256": "d792529827ee92be9547b515f2785542164eca28b45a84b3a94c795854becb63",
+        "sourcePackage": "termux-am",
+        "recipe": "termux-packages/packages/termux-am/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-am/build.sh"
+      },
+      {
+        "package": "termux-auth",
+        "version": "1.5.0-1",
+        "binarySha256": "c0c1153d58b470c4a50f0fefc81e481ec3f6ae3f1764732ad52713a0dad000a2",
+        "sourcePackage": "termux-auth",
+        "recipe": "termux-packages/packages/termux-auth/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-auth/build.sh"
+      },
+      {
+        "package": "termux-core",
+        "version": "0.4.0-1",
+        "binarySha256": "abac751de56236ce0449c4d57ecbe80fbaea2bc70fde192560fb17f3d3ee2e0a",
+        "sourcePackage": "termux-core",
+        "recipe": "termux-packages/packages/termux-core/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-core/build.sh"
+      },
+      {
+        "package": "termux-exec",
+        "version": "1:2.5.0-1",
+        "binarySha256": "dbcefa1d3a4bbb7331d284bc640bd65e13c0eb5e75740889f8080f4d7bb94829",
+        "sourcePackage": "termux-exec",
+        "recipe": "termux-packages/packages/termux-exec/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-exec/build.sh"
+      },
+      {
+        "package": "termux-keyring",
+        "version": "3.14",
+        "binarySha256": "8da39c2f896a612dc705acb059b885bb47842989e0694703e9221c4b93687b96",
+        "sourcePackage": "termux-keyring",
+        "recipe": "termux-packages/packages/termux-keyring/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-keyring/build.sh"
+      },
+      {
+        "package": "termux-licenses",
+        "version": "2.2",
+        "binarySha256": "753a1ab098f47bff8f707114ac27576f02261782f95fdd9a5964c3ef58c24e09",
+        "sourcePackage": "termux-licenses",
+        "recipe": "termux-packages/packages/termux-licenses/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-licenses/build.sh"
+      },
+      {
+        "package": "termux-tools",
+        "version": "1.46.0+really1.45.0-1",
+        "binarySha256": "8479bd333c5696b42ac6de081960c5570a9cd1179d75f594687c1c935723c5d8",
+        "sourcePackage": "termux-tools",
+        "recipe": "termux-packages/packages/termux-tools/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-tools/build.sh"
+      },
+      {
+        "package": "tmux",
+        "version": "3.8",
+        "binarySha256": "7081c7779193feb583eaab4fc45b9f15721a9a2a9f52769a94cf5b20f85141ff",
+        "sourcePackage": "tmux",
+        "recipe": "termux-packages/packages/tmux/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/tmux/build.sh"
+      },
+      {
+        "package": "utf8proc",
+        "version": "2.12.0",
+        "binarySha256": "8b1ab947cd87780434ab8754bcde4244b06c843ebb46fa5634526c2b1d9ad515",
+        "sourcePackage": "utf8proc",
+        "recipe": "termux-packages/packages/utf8proc/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/utf8proc/build.sh"
+      },
+      {
+        "package": "util-linux",
+        "version": "2.42.4",
+        "binarySha256": "e07231b96ec1e8c70d74bd430c754cc14eba27f2b587d5d7c35b4a5896a29eca",
+        "sourcePackage": "util-linux",
+        "recipe": "termux-packages/packages/util-linux/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/util-linux/build.sh"
+      },
+      {
+        "package": "xxhash",
+        "version": "0.8.4",
+        "binarySha256": "a7a8bcca9e1ad0a748aae32230b126777a18e1818c161b45a49c1b3a28a52b0b",
+        "sourcePackage": "xxhash",
+        "recipe": "termux-packages/packages/xxhash/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/xxhash/build.sh"
+      },
+      {
+        "package": "xz-utils",
+        "version": "5.8.4",
+        "binarySha256": "65281ac975774ba8a7d4a85d2be898fbe62595f221b93c377d54455a4c99d703",
+        "sourcePackage": "liblzma",
+        "recipe": "termux-packages/packages/liblzma/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/liblzma/build.sh"
+      },
+      {
+        "package": "zlib",
+        "version": "1.4",
+        "binarySha256": "5d43283509fe75d5edb77c8b9d0ef436ce622c9aaaa0bec0d5c87e5ad18d46a8",
+        "sourcePackage": "zlib",
+        "recipe": "termux-packages/packages/zlib/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/zlib/build.sh"
+      },
+      {
+        "package": "zstd",
+        "version": "1.6.0",
+        "binarySha256": "af31d78a18bf5c6f5ca52311a3fcd8206889e8794f6d2d47d286b91058268f87",
+        "sourcePackage": "zstd",
+        "recipe": "termux-packages/packages/zstd/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/zstd/build.sh"
+      }
+    ],
+    "x86_64": [
+      {
+        "package": "apt",
+        "version": "2.8.4",
+        "binarySha256": "35c8f2955ff8a059e2ad4d5634740a5d5d26dca1b0baeac89f0bda34d183c480",
+        "sourcePackage": "apt",
+        "recipe": "termux-packages/packages/apt/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/apt/build.sh"
+      },
+      {
+        "package": "attr",
+        "version": "2.6.0",
+        "binarySha256": "f56e1bfe9a2f7107ad3306008ed12c69ecf005f0732438158a0d525390e1ee14",
+        "sourcePackage": "attr",
+        "recipe": "termux-packages/packages/attr/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/attr/build.sh"
+      },
+      {
+        "package": "bash",
+        "version": "5.3.20",
+        "binarySha256": "cfbb57f37930112adfe1d7e095d75a2bfb79ac731f4de5259a9a6918dc086bb6",
+        "sourcePackage": "bash",
+        "recipe": "termux-packages/packages/bash/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/bash/build.sh"
+      },
+      {
+        "package": "bzip2",
+        "version": "1.0.8-8",
+        "binarySha256": "8279b564b2909278457a087ecb1bdbc2bd94aff73d5f07c9ced97b9f392bfafb",
+        "sourcePackage": "libbz2",
+        "recipe": "termux-packages/packages/libbz2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libbz2/build.sh"
+      },
+      {
+        "package": "ca-certificates",
+        "version": "1:2026.11.05-1",
+        "binarySha256": "72a11f0a62572ec6283ab0ed06447d575cf8c748ef02c0d8d898a040f58f29c7",
+        "sourcePackage": "ca-certificates",
+        "recipe": "termux-packages/packages/ca-certificates/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/ca-certificates/build.sh"
+      },
+      {
+        "package": "coreutils",
+        "version": "9.12",
+        "binarySha256": "a86427c1243d683fe4e35ae742b7a87e384d5408902a77d33596003296cf6d53",
+        "sourcePackage": "coreutils",
+        "recipe": "termux-packages/packages/coreutils/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/coreutils/build.sh"
+      },
+      {
+        "package": "curl",
+        "version": "8.23.0",
+        "binarySha256": "9d5565c21b2fd19c223efc7ab00bab5b9dee4f0e1297a3b3ffd0cf4c8a7602c9",
+        "sourcePackage": "libcurl",
+        "recipe": "termux-packages/packages/libcurl/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libcurl/build.sh"
+      },
+      {
+        "package": "dash",
+        "version": "0.5.13.6",
+        "binarySha256": "020e7d25338b624505a2f9111c48970bc6fa5ae34e1263d1f213d69cdb4f7968",
+        "sourcePackage": "dash",
+        "recipe": "termux-packages/packages/dash/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/dash/build.sh"
+      },
+      {
+        "package": "dialog",
+        "version": "1.3-20260721-0",
+        "binarySha256": "55493c7cc3d41c144cfbf4f16d3691ddec4ed58af8c5a4f105531ea624196f26",
+        "sourcePackage": "dialog",
+        "recipe": "termux-packages/packages/dialog/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/dialog/build.sh"
+      },
+      {
+        "package": "diffutils",
+        "version": "3.12-2",
+        "binarySha256": "a39eb3d5c9cea4d669690a88d333267f5db65554eb60ef261538cf827742fdfc",
+        "sourcePackage": "diffutils",
+        "recipe": "termux-packages/packages/diffutils/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/diffutils/build.sh"
+      },
+      {
+        "package": "dpkg",
+        "version": "1.22.6-5",
+        "binarySha256": "9913bf8ef6bc780d48c932cf2e22ed6cb5603908e3ac4325c12bceee03132acf",
+        "sourcePackage": "dpkg",
+        "recipe": "termux-packages/packages/dpkg/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/dpkg/build.sh"
+      },
+      {
+        "package": "findutils",
+        "version": "4.11.0",
+        "binarySha256": "eb43445f4ba30044f19a23f1857b0165ab6d38164ca2e74eea0ffdcf7d3be4c9",
+        "sourcePackage": "findutils",
+        "recipe": "termux-packages/packages/findutils/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/findutils/build.sh"
+      },
+      {
+        "package": "gawk",
+        "version": "5.4.2",
+        "binarySha256": "a0cdab2fa0ca44665f0d77dfb4ec6896d18eb57830e340a3e2c1cff7df7705a7",
+        "sourcePackage": "gawk",
+        "recipe": "termux-packages/packages/gawk/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/gawk/build.sh"
+      },
+      {
+        "package": "gdbm",
+        "version": "1.26-1",
+        "binarySha256": "eb9d7af193c259995e6fe4e62260cc8f187ef896c815b1e2eb20d1326d0079b5",
+        "sourcePackage": "gdbm",
+        "recipe": "termux-packages/packages/gdbm/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/gdbm/build.sh"
+      },
+      {
+        "package": "git",
+        "version": "2.56.1",
+        "binarySha256": "bd709c4a64a7b8424f315284626a19f5c2fbd517962cc99bd0903472d9f8b7ed",
+        "sourcePackage": "git",
+        "recipe": "termux-packages/packages/git/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/git/build.sh"
+      },
+      {
+        "package": "gpgv",
+        "version": "2.5.24",
+        "binarySha256": "5883d528210f32d805bcf6964837478f064ccefe69c2d5cffdaecf8c2d39e8b5",
+        "sourcePackage": "gnupg",
+        "recipe": "termux-packages/packages/gnupg/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/gnupg/build.sh"
+      },
+      {
+        "package": "grep",
+        "version": "3.12-3",
+        "binarySha256": "a5543ec5db595b7b4d972632e8d2e01bfeb1e2a1830e2425dea1be8740310e28",
+        "sourcePackage": "grep",
+        "recipe": "termux-packages/packages/grep/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/grep/build.sh"
+      },
+      {
+        "package": "gzip",
+        "version": "1.15",
+        "binarySha256": "fd64e01b3a43ec817b920f236b2056f641bd47d490d394f5a9363f6cc4e514a6",
+        "sourcePackage": "gzip",
+        "recipe": "termux-packages/packages/gzip/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/gzip/build.sh"
+      },
+      {
+        "package": "krb5",
+        "version": "1.22.3",
+        "binarySha256": "f0e27c7f4e5d37bdd909df19822f4f83813b942341af9445c8b9193f7ab77498",
+        "sourcePackage": "krb5",
+        "recipe": "termux-packages/packages/krb5/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/krb5/build.sh"
+      },
+      {
+        "package": "ldns",
+        "version": "1.9.2",
+        "binarySha256": "4f0f378228502e04f38f008451311d5bd58b01e059290a7d772d6d700fc51ec8",
+        "sourcePackage": "ldns",
+        "recipe": "termux-packages/packages/ldns/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/ldns/build.sh"
+      },
+      {
+        "package": "less",
+        "version": "710",
+        "binarySha256": "ab609c231bdcb7014ef99e55060d80c719a34ca7b4cdd2a281be3e65b001e046",
+        "sourcePackage": "less",
+        "recipe": "termux-packages/packages/less/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/less/build.sh"
+      },
+      {
+        "package": "libacl",
+        "version": "2.4.0",
+        "binarySha256": "c4ddb6da7cac7fecca6560bdcdf6aafaccacfc843f89ac8c0c7fed3cf05e9232",
+        "sourcePackage": "libacl",
+        "recipe": "termux-packages/packages/libacl/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libacl/build.sh"
+      },
+      {
+        "package": "libandroid-glob",
+        "version": "0.6-3",
+        "binarySha256": "0cec0f95d9cd189606be553943480e5acd02785e2701b1e92fed3a6940d65c1b",
+        "sourcePackage": "libandroid-glob",
+        "recipe": "termux-packages/packages/libandroid-glob/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libandroid-glob/build.sh"
+      },
+      {
+        "package": "libandroid-posix-semaphore",
+        "version": "0.1-4",
+        "binarySha256": "ad4100cfa79da6c8bfc705454fd03e1a554e924a3c7f3bc8d340c6c0dc35165b",
+        "sourcePackage": "libandroid-posix-semaphore",
+        "recipe": "termux-packages/packages/libandroid-posix-semaphore/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libandroid-posix-semaphore/build.sh"
+      },
+      {
+        "package": "libandroid-selinux",
+        "version": "14.0.0.11-2",
+        "binarySha256": "998ef7d3e08366ea2f282750295247808887c50544c4ec611d0d5b2d21a2bae7",
+        "sourcePackage": "libandroid-selinux",
+        "recipe": "termux-packages/packages/libandroid-selinux/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libandroid-selinux/build.sh"
+      },
+      {
+        "package": "libandroid-support",
+        "version": "29-1",
+        "binarySha256": "fc339d923c5f1746dd285af18d2406909e1b55b56253947401ea3741caefb062",
+        "sourcePackage": "libandroid-support",
+        "recipe": "termux-packages/packages/libandroid-support/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libandroid-support/build.sh"
+      },
+      {
+        "package": "libassuan",
+        "version": "3.0.2-1",
+        "binarySha256": "65665e5c4df25df7e9e66f88b00c7f4d7700e799e0715feae832dce358a13329",
+        "sourcePackage": "libassuan",
+        "recipe": "termux-packages/packages/libassuan/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libassuan/build.sh"
+      },
+      {
+        "package": "libbz2",
+        "version": "1.0.8-8",
+        "binarySha256": "2b015fb4523a928bb9f47b0d5d5ca565821805f7ee91bd56a4485b79abb3e033",
+        "sourcePackage": "libbz2",
+        "recipe": "termux-packages/packages/libbz2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libbz2/build.sh"
+      },
+      {
+        "package": "libc++",
+        "version": "30",
+        "binarySha256": "759355da6d1b34cabca756793259bfd96f20810b2c60a21b2b3a9127c371396a",
+        "sourcePackage": "libc++",
+        "recipe": "termux-packages/packages/libc++/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libc++/build.sh"
+      },
+      {
+        "package": "libcap-ng",
+        "version": "2:0.9.6",
+        "binarySha256": "9cc629a98aa9f9051ef3ab4ec9fe8a995f298fe254e8165b1e3e5e816d305967",
+        "sourcePackage": "libcap-ng",
+        "recipe": "termux-packages/packages/libcap-ng/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libcap-ng/build.sh"
+      },
+      {
+        "package": "libcrypt",
+        "version": "0.2-6",
+        "binarySha256": "5845a8223d58adc6d1caabe4a2f9dfa4119e4f55e60da3d961beb1cf45b6bfb2",
+        "sourcePackage": "libcrypt",
+        "recipe": "termux-packages/packages/libcrypt/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libcrypt/build.sh"
+      },
+      {
+        "package": "libcurl",
+        "version": "8.23.0",
+        "binarySha256": "73b1d94003a93f4b51319b9ae98bc99af87abbcc394847db70a7ee63290f5819",
+        "sourcePackage": "libcurl",
+        "recipe": "termux-packages/packages/libcurl/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libcurl/build.sh"
+      },
+      {
+        "package": "libdb",
+        "version": "18.1.40-6",
+        "binarySha256": "b33bf8576c80a166b820b6eb6387c3c5174946a897214c685378c6bdc274f96c",
+        "sourcePackage": "libdb",
+        "recipe": "termux-packages/packages/libdb/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libdb/build.sh"
+      },
+      {
+        "package": "libedit",
+        "version": "20260512-3.1-0",
+        "binarySha256": "b50291fabe5eafdcd886284371bde8b081ea2501ea44e58edbe3045feabfd6db",
+        "sourcePackage": "libedit",
+        "recipe": "termux-packages/packages/libedit/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libedit/build.sh"
+      },
+      {
+        "package": "libevent",
+        "version": "2.1.13",
+        "binarySha256": "469ad140c1fa0efb8d8168e49b19b89d9759197824a01abe88f2268446dcfbfe",
+        "sourcePackage": "libevent",
+        "recipe": "termux-packages/packages/libevent/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libevent/build.sh"
+      },
+      {
+        "package": "libexpat",
+        "version": "2.11.0",
+        "binarySha256": "88b77dba74a6f665c9a0ae1473bd782f88d17129fef25752b1fa47c9e3524447",
+        "sourcePackage": "libexpat",
+        "recipe": "termux-packages/packages/libexpat/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libexpat/build.sh"
+      },
+      {
+        "package": "libffi",
+        "version": "3.8.2",
+        "binarySha256": "748ee79b08eb125233600475105bcf6033efe8263ac7507ed68996fe9cac68ab",
+        "sourcePackage": "libffi",
+        "recipe": "termux-packages/packages/libffi/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libffi/build.sh"
+      },
+      {
+        "package": "libgcrypt",
+        "version": "1.12.4",
+        "binarySha256": "317f4610625edb8a5fd56e6ba7225a967387dd48a3dbc47f6f5179d0e2ea8144",
+        "sourcePackage": "libgcrypt",
+        "recipe": "termux-packages/packages/libgcrypt/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libgcrypt/build.sh"
+      },
+      {
+        "package": "libgmp",
+        "version": "6.3.0-2",
+        "binarySha256": "64e3c43d1f1340c6df937e6eeaf52030b2c779e8e268320f6bc7d69510f32550",
+        "sourcePackage": "libgmp",
+        "recipe": "termux-packages/packages/libgmp/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libgmp/build.sh"
+      },
+      {
+        "package": "libgnutls",
+        "version": "3.8.14",
+        "binarySha256": "432c31c48f748c41375eed8816e7395a5fff8cf242bb1c25fd71883ffa134a33",
+        "sourcePackage": "libgnutls",
+        "recipe": "termux-packages/packages/libgnutls/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libgnutls/build.sh"
+      },
+      {
+        "package": "libgpg-error",
+        "version": "1.61",
+        "binarySha256": "9b56d43e5bec59d06e88ee453d334bb0e816e2178b475deaafc61458e934b29a",
+        "sourcePackage": "libgpg-error",
+        "recipe": "termux-packages/packages/libgpg-error/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libgpg-error/build.sh"
+      },
+      {
+        "package": "libiconv",
+        "version": "1.19.1",
+        "binarySha256": "d3ac3d21916841959743df35e32daa5a0923c0a6c53ba1aa5aa8caf4d6b71095",
+        "sourcePackage": "libiconv",
+        "recipe": "termux-packages/packages/libiconv/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libiconv/build.sh"
+      },
+      {
+        "package": "libidn2",
+        "version": "2.3.8-1",
+        "binarySha256": "5219ad6b339d96e6f99b2000c51a3564615873601d9248191265e70122e5473a",
+        "sourcePackage": "libidn2",
+        "recipe": "termux-packages/packages/libidn2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libidn2/build.sh"
+      },
+      {
+        "package": "liblz4",
+        "version": "1.11.1",
+        "binarySha256": "d5a7f48918a414276a0ac26ab36b9e7736c233b3e690a4632332601b45ed1b77",
+        "sourcePackage": "liblz4",
+        "recipe": "termux-packages/packages/liblz4/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/liblz4/build.sh"
+      },
+      {
+        "package": "liblzma",
+        "version": "5.8.4",
+        "binarySha256": "1fb67ffbaa1ebe707f20eccabbd4c5b736819f0f1a522b054d90002644ea2748",
+        "sourcePackage": "liblzma",
+        "recipe": "termux-packages/packages/liblzma/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/liblzma/build.sh"
+      },
+      {
+        "package": "libmagic",
+        "version": "5.48-3",
+        "binarySha256": "eb7fc22db5a8f4d2708ece2c2a6480e75456b9a68fc63139ecc22dbdd6e05159",
+        "sourcePackage": "libmagic",
+        "recipe": "termux-packages/packages/libmagic/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libmagic/build.sh"
+      },
+      {
+        "package": "libmd",
+        "version": "1.3.0",
+        "binarySha256": "d9d8e6d97effdc243590615ced1c560962a9fae880388a96cdae00258ecde5fd",
+        "sourcePackage": "libmd",
+        "recipe": "termux-packages/packages/libmd/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libmd/build.sh"
+      },
+      {
+        "package": "libmpfr",
+        "version": "4.2.2",
+        "binarySha256": "859dac17bd08127b826fc9943ae81c4d3a4bd461e5a342ab350315cdf3ce7541",
+        "sourcePackage": "libmpfr",
+        "recipe": "termux-packages/packages/libmpfr/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libmpfr/build.sh"
+      },
+      {
+        "package": "libnettle",
+        "version": "4.0+really3.10.2",
+        "binarySha256": "4182a56a71d2b389dc5bc1da3767d43304b794a1e161db43b661d17fb9f0992d",
+        "sourcePackage": "libnettle",
+        "recipe": "termux-packages/packages/libnettle/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libnettle/build.sh"
+      },
+      {
+        "package": "libnghttp2",
+        "version": "1.71.0",
+        "binarySha256": "9ee91dabd70faf8fef2a93ef0e96baa437bb5547268f56c6c18d1d2a7ecc687d",
+        "sourcePackage": "libnghttp2",
+        "recipe": "termux-packages/packages/libnghttp2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libnghttp2/build.sh"
+      },
+      {
+        "package": "libnghttp3",
+        "version": "1.19.0",
+        "binarySha256": "9f5818dd7e1e37f71439e53cb2d45fc82222a1c0e6e4c5dc922475ef18147b0c",
+        "sourcePackage": "libnghttp3",
+        "recipe": "termux-packages/packages/libnghttp3/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libnghttp3/build.sh"
+      },
+      {
+        "package": "libngtcp2",
+        "version": "1.26.0",
+        "binarySha256": "6760e4840b29699645d68b5679050142fbb5693d6bf0f8aef879fcfab43582d0",
+        "sourcePackage": "libngtcp2",
+        "recipe": "termux-packages/packages/libngtcp2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libngtcp2/build.sh"
+      },
+      {
+        "package": "libnpth",
+        "version": "1.8",
+        "binarySha256": "98a47fbcfc6f058ddb06be59ebe27fc6885a52c70a70b905b66ed23e2c77b21a",
+        "sourcePackage": "libnpth",
+        "recipe": "termux-packages/packages/libnpth/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libnpth/build.sh"
+      },
+      {
+        "package": "libresolv-wrapper",
+        "version": "1.1.8",
+        "binarySha256": "c7d32b4f74853b7777908adba9d6a1130e9fd2bfcd0a9382405bbda365ba3813",
+        "sourcePackage": "libresolv-wrapper",
+        "recipe": "termux-packages/packages/libresolv-wrapper/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libresolv-wrapper/build.sh"
+      },
+      {
+        "package": "libsmartcols",
+        "version": "2.42.4",
+        "binarySha256": "af286af3e93616fda9e59d48c1edb2ed31d34e135dc65db6526fcf184bb7b169",
+        "sourcePackage": "util-linux",
+        "recipe": "termux-packages/packages/util-linux/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/util-linux/build.sh"
+      },
+      {
+        "package": "libsqlite",
+        "version": "3.54.1-2",
+        "binarySha256": "7ca969d0b83f2873b0bbe2228ff9e6fcd0adf85c0a6f0fe996df9d76123c9964",
+        "sourcePackage": "libsqlite",
+        "recipe": "termux-packages/packages/libsqlite/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libsqlite/build.sh"
+      },
+      {
+        "package": "libssh2",
+        "version": "1.11.1-2",
+        "binarySha256": "187c46cac8b64da22417fb7e2e1c49537befe6421d555c5aeee237d2a39a8a8b",
+        "sourcePackage": "libssh2",
+        "recipe": "termux-packages/packages/libssh2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libssh2/build.sh"
+      },
+      {
+        "package": "libtasn1",
+        "version": "4.21.0",
+        "binarySha256": "62fc2311b6abb3683ae90614dc389627e47ab0a11a2d9972050f8d0fb232272e",
+        "sourcePackage": "libtasn1",
+        "recipe": "termux-packages/packages/libtasn1/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libtasn1/build.sh"
+      },
+      {
+        "package": "libunbound",
+        "version": "1.26.2",
+        "binarySha256": "c6952729474ac07d80a5ebe351d67f994760ddeb114196404c68ed9f740b42bf",
+        "sourcePackage": "libunbound",
+        "recipe": "termux-packages/packages/libunbound/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libunbound/build.sh"
+      },
+      {
+        "package": "libunistring",
+        "version": "1.5",
+        "binarySha256": "2c0a8fd527d539e57024d787dc90e0083b99e5f4b3ba2574ba8b883cc2dfc376",
+        "sourcePackage": "libunistring",
+        "recipe": "termux-packages/packages/libunistring/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/libunistring/build.sh"
+      },
+      {
+        "package": "make",
+        "version": "4.4.1-1",
+        "binarySha256": "b3a07fd3c7ac5bff0ecbd1df4b3f321f59d3843b6d24e1ea168622f89a1ea874",
+        "sourcePackage": "make",
+        "recipe": "termux-packages/packages/make/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/make/build.sh"
+      },
+      {
+        "package": "nano",
+        "version": "9.3",
+        "binarySha256": "ce24cd69cf050f190a1ee16eb0738550b06870f06315fe465be44404731979ef",
+        "sourcePackage": "nano",
+        "recipe": "termux-packages/packages/nano/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/nano/build.sh"
+      },
+      {
+        "package": "ncurses-ui-libs",
+        "version": "6.6.20260307+really6.5.20250830",
+        "binarySha256": "9002de3c2369c8ee6b8fd4fb7a019ec0b8e884a10d5b9076b3e1a6d3434a0c0b",
+        "sourcePackage": "ncurses",
+        "recipe": "termux-packages/packages/ncurses/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/ncurses/build.sh"
+      },
+      {
+        "package": "ncurses",
+        "version": "6.6.20260307+really6.5.20250830",
+        "binarySha256": "1025c576a5936dbe3fbdd247cce90783d5c06a698347675a403b166fe8f4d827",
+        "sourcePackage": "ncurses",
+        "recipe": "termux-packages/packages/ncurses/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/ncurses/build.sh"
+      },
+      {
+        "package": "openssh-sftp-server",
+        "version": "10.6p2",
+        "binarySha256": "feacc2948e65dfeaf9a7822a147a6349f3555519e034f77717195dc0f4dcce30",
+        "sourcePackage": "openssh",
+        "recipe": "termux-packages/packages/openssh/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/openssh/build.sh"
+      },
+      {
+        "package": "openssh",
+        "version": "10.6p2",
+        "binarySha256": "b7dd9987d42611c52a0b4016b962b41f839c8bc98499684633452607b10e772d",
+        "sourcePackage": "openssh",
+        "recipe": "termux-packages/packages/openssh/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/openssh/build.sh"
+      },
+      {
+        "package": "openssl",
+        "version": "1:3.6.5",
+        "binarySha256": "752e8230df60fc8bca5b380b772516573439364cd24537c123e454cd267aa905",
+        "sourcePackage": "openssl",
+        "recipe": "termux-packages/packages/openssl/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/openssl/build.sh"
+      },
+      {
+        "package": "p11-kit",
+        "version": "0.26.6",
+        "binarySha256": "dcf4e6196ae09835e7152236ccdcbe317d553d94f506e001b61b82dc4811ace8",
+        "sourcePackage": "p11-kit",
+        "recipe": "termux-packages/packages/p11-kit/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/p11-kit/build.sh"
+      },
+      {
+        "package": "pcre2",
+        "version": "10.49",
+        "binarySha256": "da8bf568900e42a0da914ab3253b906df95a1b172428e061d80af889d9ad9c3a",
+        "sourcePackage": "pcre2",
+        "recipe": "termux-packages/packages/pcre2/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/pcre2/build.sh"
+      },
+      {
+        "package": "procps",
+        "version": "4.0.7-2",
+        "binarySha256": "403145d923e68f9fb91ff97151778811b3dbc624995e48576fa34c4735587d2b",
+        "sourcePackage": "procps",
+        "recipe": "termux-packages/packages/procps/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/procps/build.sh"
+      },
+      {
+        "package": "psmisc",
+        "version": "23.7-1",
+        "binarySha256": "d8b3d865d86327e9288aca04f967c9e584dbad563525c9a80f1aa400c1a5dd80",
+        "sourcePackage": "psmisc",
+        "recipe": "termux-packages/packages/psmisc/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/psmisc/build.sh"
+      },
+      {
+        "package": "python-pip",
+        "version": "26.3-1+terminal1",
+        "binarySha256": "0e101ca1de52dad94a215c87ba222dd126afb26738f3a245d287ba6a19406dda",
+        "sourcePackage": "python-pip",
+        "recipe": "termux-packages/packages/python-pip/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/python-pip/build.sh"
+      },
+      {
+        "package": "python",
+        "version": "3.14.10-1+terminal1",
+        "binarySha256": "1a0c7a8c6dfc53b1e096c69cb2f5c20faa167362e9843add712cf8358539ae39",
+        "sourcePackage": "python",
+        "recipe": "termux-packages/packages/python/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/python/build.sh"
+      },
+      {
+        "package": "readline",
+        "version": "8.3.6",
+        "binarySha256": "76b5ed20117b70326fa2e72cad0d64454a05170e58ec1a21509d81c7e9d55dd4",
+        "sourcePackage": "readline",
+        "recipe": "termux-packages/packages/readline/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/readline/build.sh"
+      },
+      {
+        "package": "resolv-conf",
+        "version": "1.3",
+        "binarySha256": "064e7f01752565c05d20e2ae9540bec01ea2e8f9cc5f1ad516565ae86269d986",
+        "sourcePackage": "resolv-conf",
+        "recipe": "termux-packages/packages/resolv-conf/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/resolv-conf/build.sh"
+      },
+      {
+        "package": "sed",
+        "version": "4.10",
+        "binarySha256": "c992ff05ec275f307d3c01e72b8467ef9a376f8e9ea4204d1283887cfd96e141",
+        "sourcePackage": "sed",
+        "recipe": "termux-packages/packages/sed/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/sed/build.sh"
+      },
+      {
+        "package": "tar",
+        "version": "1.35-3",
+        "binarySha256": "b1982858d96b1c35629f1fad5de367130c52b819ca95d963a36b7e46cf9e437e",
+        "sourcePackage": "tar",
+        "recipe": "termux-packages/packages/tar/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/tar/build.sh"
+      },
+      {
+        "package": "termux-am-socket",
+        "version": "1.5.0-1",
+        "binarySha256": "b7894fa40370bd3d653ceea89788490d4a87983a53f0a7ad7422ca479b0e2ade",
+        "sourcePackage": "termux-am-socket",
+        "recipe": "termux-packages/packages/termux-am-socket/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-am-socket/build.sh"
+      },
+      {
+        "package": "termux-am",
+        "version": "0.8.1",
+        "binarySha256": "8905789fc5f67618aea834dc2dc27c0a2a03ff695441b265a024ddf7d46aeee0",
+        "sourcePackage": "termux-am",
+        "recipe": "termux-packages/packages/termux-am/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-am/build.sh"
+      },
+      {
+        "package": "termux-auth",
+        "version": "1.5.0-1",
+        "binarySha256": "26f4a5c07661b02bfbf54ee8c50acbd2f422b1147df07cb986416a9ad3a7eec8",
+        "sourcePackage": "termux-auth",
+        "recipe": "termux-packages/packages/termux-auth/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-auth/build.sh"
+      },
+      {
+        "package": "termux-core",
+        "version": "0.4.0-1",
+        "binarySha256": "e3f38e5a5e8fd7a11f54265c05dc115e30bd7d7c92cdf319cd073cbbeb4237be",
+        "sourcePackage": "termux-core",
+        "recipe": "termux-packages/packages/termux-core/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-core/build.sh"
+      },
+      {
+        "package": "termux-exec",
+        "version": "1:2.5.0-1",
+        "binarySha256": "4a61ebbbfc55e1db4d70f10ad25c8b6dae5ca3d8c4d006cec43c5bd253cd1a9f",
+        "sourcePackage": "termux-exec",
+        "recipe": "termux-packages/packages/termux-exec/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-exec/build.sh"
+      },
+      {
+        "package": "termux-keyring",
+        "version": "3.14",
+        "binarySha256": "2f917ccc853f2c788b622ba17a039df6727c682495897ce04a61bee639657672",
+        "sourcePackage": "termux-keyring",
+        "recipe": "termux-packages/packages/termux-keyring/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-keyring/build.sh"
+      },
+      {
+        "package": "termux-licenses",
+        "version": "2.2",
+        "binarySha256": "7e6ce8178b3a3254324aaacd599df44db2905cd0c96b29ab88ffc710274a9a15",
+        "sourcePackage": "termux-licenses",
+        "recipe": "termux-packages/packages/termux-licenses/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-licenses/build.sh"
+      },
+      {
+        "package": "termux-tools",
+        "version": "1.46.0+really1.45.0-1",
+        "binarySha256": "4358d67e647638c1a95b911c533ba9f7a7308bb71352018c3ab50aad80386d83",
+        "sourcePackage": "termux-tools",
+        "recipe": "termux-packages/packages/termux-tools/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/termux-tools/build.sh"
+      },
+      {
+        "package": "tmux",
+        "version": "3.8",
+        "binarySha256": "c175c5e395d9ca263fbd3167c099feb7b32449fe53c6091deeff5f618fb4c694",
+        "sourcePackage": "tmux",
+        "recipe": "termux-packages/packages/tmux/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/tmux/build.sh"
+      },
+      {
+        "package": "utf8proc",
+        "version": "2.12.0",
+        "binarySha256": "5622f7a9711f739b2b925d78094b94336932b42d71cbf6a2c67929f5c508816c",
+        "sourcePackage": "utf8proc",
+        "recipe": "termux-packages/packages/utf8proc/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/utf8proc/build.sh"
+      },
+      {
+        "package": "util-linux",
+        "version": "2.42.4",
+        "binarySha256": "7fda0f0ad4acc12182e5a3d4314e8e159a6ea10587e209a861337435ba9183af",
+        "sourcePackage": "util-linux",
+        "recipe": "termux-packages/packages/util-linux/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/util-linux/build.sh"
+      },
+      {
+        "package": "xxhash",
+        "version": "0.8.4",
+        "binarySha256": "8bc334489143a34c2806dd2f2f2dfa0abb9006e048e0d8d4cf8545eba41f9370",
+        "sourcePackage": "xxhash",
+        "recipe": "termux-packages/packages/xxhash/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/xxhash/build.sh"
+      },
+      {
+        "package": "xz-utils",
+        "version": "5.8.4",
+        "binarySha256": "d6fc3ae30e197ed53e8743ff150473906a254327f29f352f0207727a6fbc8c1d",
+        "sourcePackage": "liblzma",
+        "recipe": "termux-packages/packages/liblzma/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/liblzma/build.sh"
+      },
+      {
+        "package": "zlib",
+        "version": "1.4",
+        "binarySha256": "c3177cf87f5b3e37cf72c716d1d51c8771adba6948e2105d564df121357552bb",
+        "sourcePackage": "zlib",
+        "recipe": "termux-packages/packages/zlib/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/zlib/build.sh"
+      },
+      {
+        "package": "zstd",
+        "version": "1.6.0",
+        "binarySha256": "bf3a0c3b7aed3cef4a9fa851d94efe5cea774ff01101ab50ec0fddee547d4bfb",
+        "sourcePackage": "zstd",
+        "recipe": "termux-packages/packages/zstd/build.sh",
+        "sourceDirections": "Original source URLs and checksums are TERMUX_PKG_SRCURL/TERMUX_PKG_SHA256 in this recipe; all recipe patches are included.",
+        "recipeUrl": "https://github.com/termux/termux-packages/blob/bcb22f9b5b8ff34c1dc3840acc7e12d1341da613/packages/zstd/build.sh"
+      }
+    ]
+  },
+  "nativeConfiguration": "terminal/scripts/runtime/build_bootstrap.py configure_sources: app prefix, Python GUI exclusion and checksum-preserving source-host relocation",
+  "packageTransform": "terminal/scripts/runtime/patch_python_package.py: Python/pip control metadata only; original native/data members unchanged",
+  "externalInputs": "Original source archives and pinned compiler image are separate downloads at the locations recorded in the included recipes/upstream.json."
+}
