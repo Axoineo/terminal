@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location("terminal_release", Path(__file__).with_name("release.py"))
@@ -16,6 +17,28 @@ SPEC.loader.exec_module(release)
 
 
 class ReleaseSigningGuardsTest(unittest.TestCase):
+    def test_release_budget_rejects_oversized_apks_before_signing_checks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "large.apk"
+            with path.open("wb") as stream:
+                stream.truncate(release.MAX_APK_BYTES + 1)
+            with self.assertRaisesRegex(RuntimeError, "45 MB"):
+                release.check_light_apk(path, "arm64-v8a")
+
+    def test_release_rejects_another_architecture_and_bundled_package_pool(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fixture.apk"
+            bootstrap = io.BytesIO()
+            with zipfile.ZipFile(bootstrap, "w") as archive:
+                archive.writestr("share/terminal/repository/pool/python.deb", b"optional package")
+            with zipfile.ZipFile(path, "w") as apk:
+                apk.writestr("assets/runtime/bootstrap-x86_64.zip", bootstrap.getvalue())
+                apk.writestr("lib/x86_64/libterminal_local.so", b"fixture")
+            with self.assertRaisesRegex(RuntimeError, "own architecture"):
+                release.check_light_apk(path, "arm64-v8a")
+            with self.assertRaisesRegex(RuntimeError, "on demand"):
+                release.check_light_apk(path, "x86_64")
+
     def test_existing_signing_key_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

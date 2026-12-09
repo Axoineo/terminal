@@ -2,6 +2,7 @@ package dev.terminalworkspace
 
 import android.os.Build
 import android.os.Process
+import android.util.Base64
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.terminalworkspace.core.data.local.LocalShellClient
@@ -96,6 +97,23 @@ class RuntimeExecutionTest {
         assertTrue("runtimeFixture requires bundled assets", context.assets.list("runtime")?.contains("bootstrap.properties") == true)
         val container = (context.applicationContext as TerminalWorkspaceApplication).container
         val environment = container.prepareLocalEnvironment()
+        val fixture = InstrumentationRegistry.getArguments().getString("repositoryFixture")
+        val prefix = File(requireNotNull(environment.variables["PREFIX"]))
+        val sources = File(prefix, "etc/apt/sources.list")
+        val originalSources = sources.readText()
+        val fixtureConfiguration = File(prefix, "etc/apt/apt.conf.d/98test-fixture")
+        val fixtureCa = File(context.cacheDir, "package-fixture-ca.pem")
+        if (fixture != null) {
+            // Test APK only: the private draft is exercised through a disposable CI
+            // HTTPS mirror. The production signed-by key and metadata stay intact.
+            require(fixture == "https://10.0.2.2:22224/")
+            assertFalse("Optional packages must not be bundled", File(prefix, "share/terminal/repository/pool").exists())
+            assertTrue(originalSources.contains("signed-by="))
+            assertFalse(originalSources.contains("trusted=yes"))
+            fixtureCa.writeBytes(Base64.decode(requireNotNull(InstrumentationRegistry.getArguments().getString("repositoryCa")), Base64.DEFAULT))
+            fixtureConfiguration.writeText("Acquire::https::CaInfo \"${fixtureCa.path}\";\n")
+            sources.writeText(originalSources.replace(Regex("https://\\S+"), fixture))
+        }
         assertEquals("Local command environment", environment.displayName)
         val home = container.localHome.apply { mkdirs() }
         assertEquals(home.canonicalFile, File(context.filesDir, "home").canonicalFile)
@@ -104,7 +122,7 @@ class RuntimeExecutionTest {
         val reader = launch(Dispatchers.IO) { client.output.collect { synchronized(bytes) { bytes.write(it) } } }
         try {
             client.start()
-            client.send(("pkg update && pkg install -y python python-pip git curl openssh nano tmux make && " +
+            client.send(((if (fixture == null) "pkg update && " else "") + "pkg install -y python python-pip git curl openssh nano tmux make && " +
                 "pip --version && git --version && curl --version >/dev/null && ssh -V && " +
                 "nano --version >/dev/null && tmux -V && make --version >/dev/null && " +
                 "python -c \"import json, sqlite3, ssl, subprocess; " +
@@ -125,6 +143,11 @@ class RuntimeExecutionTest {
         } finally {
             client.disconnect()
             reader.cancelAndJoin()
+            if (fixture != null) {
+                sources.writeText(originalSources)
+                fixtureConfiguration.delete()
+                fixtureCa.delete()
+            }
         }
     }
 }

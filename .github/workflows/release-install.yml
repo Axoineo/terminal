@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       release_id:
-        description: 'Draft GitHub release ID containing terminal-0.2.0-rc.1.apk'
+        description: 'Draft GitHub release ID containing terminal-0.2.0-rc.2-x86_64.apk'
         required: true
         type: string
       apk_sha256:
@@ -16,6 +16,10 @@ on:
         required: true
         type: string
 
+      package_snapshot_releases:
+        description: 'Optional JSON ABI-to-private-release-ID mapping; prepare package snapshots only'
+        type: string
+        default: ''
       transfer_bundle_sha256:
         description: 'Optional signed-apk-transfer.zip hash to restore this same APK from existing native artifacts'
         type: string
@@ -25,8 +29,41 @@ permissions:
   contents: read
 
 jobs:
+  package-snapshot:
+    if: ${{ inputs.package_snapshot_releases != '' }}
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - abi: arm64-v8a
+            producer_run: 48118796469
+            artifact: runtime-release-aarch64
+          - abi: x86_64
+            producer_run: 48135445334
+            artifact: runtime-release-x86_64
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.producer_run }}
+          name: ${{ matrix.artifact }}
+          path: /tmp/snapshot-source
+      - name: Prepare the private signed package snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOTS: ${{ inputs.package_snapshot_releases }}
+          SNAPSHOT_ABI: ${{ matrix.abi }}
+        run: |
+          release_id=$(python3 -c 'import json,os; print(json.loads(os.environ["SNAPSHOTS"])[os.environ["SNAPSHOT_ABI"]])')
+          python3 scripts/release/prepare_package_snapshot.py --source /tmp/snapshot-source --snapshot runtime/repositories/bcb22f9b5b8f-r3/$SNAPSHOT_ABI --release-id "$release_id"
   transfer:
-    if: ${{ inputs.transfer_bundle_sha256 != '' }}
+    if: ${{ inputs.transfer_bundle_sha256 != '' && inputs.package_snapshot_releases == '' }}
     permissions:
       contents: write
       actions: read
@@ -84,13 +121,14 @@ jobs:
 
   install:
     needs: transfer
-    if: ${{ always() && (needs.transfer.result == 'success' || needs.transfer.result == 'skipped') }}
+    if: ${{ always() && inputs.package_snapshot_releases == '' && (needs.transfer.result == 'success' || needs.transfer.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # Draft releases require push access. This dispatched job only reads assets;
     # it never receives a signing key or publishes/modifies a release.
     permissions:
       contents: write
+      actions: read
     strategy:
       fail-fast: false
       matrix:
@@ -124,24 +162,24 @@ jobs:
           assert re.fullmatch(r'[0-9a-f]{64}', expected_test), 'Invalid test SHA-256'
           repository = os.environ['GITHUB_REPOSITORY']
           release = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repository}/releases/{release_id}']))
-          assert release['tag_name'] == 'v0.2.0-rc.1' and release['prerelease'], 'Unexpected release'
-          assets = [asset for asset in release['assets'] if asset['name'] == 'terminal-0.2.0-rc.1.apk']
+          assert release['tag_name'] == 'v0.2.0-rc.2' and release['prerelease'], 'Unexpected release'
+          assets = [asset for asset in release['assets'] if asset['name'] == 'terminal-0.2.0-rc.2-x86_64.apk']
           assert len(assets) == 1, 'Expected one release APK'
           asset = assets[0]
           assert asset['state'] == 'uploaded' and asset['digest'] == 'sha256:' + expected
           output = pathlib.Path('/tmp/release-candidate')
           output.mkdir()
-          apk = output / 'terminal-0.2.0-rc.1.apk'
+          apk = output / 'terminal-0.2.0-rc.2-x86_64.apk'
           with apk.open('wb') as destination:
               subprocess.run(['gh', 'api', f'repos/{repository}/releases/assets/{asset["id"]}',
                               '-H', 'Accept: application/octet-stream'], stdout=destination, check=True)
           assert hashlib.sha256(apk.read_bytes()).hexdigest() == expected, 'Release APK hash mismatch'
-          tests = [asset for asset in release['assets'] if asset['name'] == 'terminal-0.2.0-rc.1-androidTest.apk']
+          tests = [asset for asset in release['assets'] if asset['name'] == 'terminal-0.2.0-rc.2-androidTest.apk']
           assert len(tests) == 1 and tests[0]['digest'] == 'sha256:' + expected_test, 'Unexpected test APK'
-          with (output / 'terminal-0.2.0-rc.1-androidTest.apk').open('wb') as destination:
+          with (output / 'terminal-0.2.0-rc.2-androidTest.apk').open('wb') as destination:
               subprocess.run(['gh', 'api', f'repos/{repository}/releases/assets/{tests[0]["id"]}',
                               '-H', 'Accept: application/octet-stream'], stdout=destination, check=True)
-          assert hashlib.sha256((output / 'terminal-0.2.0-rc.1-androidTest.apk').read_bytes()).hexdigest() == expected_test
+          assert hashlib.sha256((output / 'terminal-0.2.0-rc.2-androidTest.apk').read_bytes()).hexdigest() == expected_test
           legacy = output / 'legacy-preview.apk'
           request = urllib.request.Request(
               'https://github.com/Axoineo/terminal/releases/download/v0.1.1-dev/terminal-workspace-0.1.1-dev.apk',
@@ -150,6 +188,45 @@ jobs:
               legacy.write_bytes(response.read())
           assert hashlib.sha256(legacy.read_bytes()).hexdigest() == '640b65b3a657b7d310063b9907840b872b153ca2f09f53e083b773efca1087bd'
           print('Candidate and legacy APK hashes verified; no signing key used by CI.')
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48135445334
+          name: runtime-release-x86_64
+          path: /tmp/package-fixture-source
+      - name: Prepare the private snapshot HTTPS fixture
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, shutil, zipfile
+          snapshot = pathlib.Path('runtime/repositories/bcb22f9b5b8f-r3/x86_64')
+          inventory = json.loads((snapshot / 'inventory.json').read_text())
+          source, = pathlib.Path('/tmp/package-fixture-source').rglob('bootstrap-x86_64.zip')
+          digest = hashlib.sha256()
+          with source.open('rb') as stream:
+              for block in iter(lambda: stream.read(1024*1024), b''): digest.update(block)
+          assert digest.hexdigest() == inventory['sourceSha256']
+          output = pathlib.Path('/tmp/package-fixture')
+          output.mkdir()
+          with zipfile.ZipFile(source) as archive:
+              for package in inventory['packages']:
+                  destination = output / package['name']
+                  with archive.open('share/terminal/repository/pool/' + package['sourceName']) as entry, destination.open('wb') as target:
+                      shutil.copyfileobj(entry, target, 65536)
+                  assert hashlib.sha256(destination.read_bytes()).hexdigest() == package['sha256']
+          for name, digest in inventory['metadata'].items():
+              assert hashlib.sha256((snapshot / name).read_bytes()).hexdigest() == digest
+              shutil.copyfile(snapshot / name, output / name)
+          PY
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj '/CN=Terminal disposable package fixture' -addext 'subjectAltName=IP:10.0.2.2' -keyout /tmp/package-fixture.key -out /tmp/package-fixture.pem
+          python3 scripts/testing/run_package_fixture.py --root /tmp/package-fixture --certificate /tmp/package-fixture.pem --key /tmp/package-fixture.key > /tmp/package-fixture.log 2>&1 &
+          python3 - <<'PY'
+          import socket,time
+          for attempt in range(50):
+              try:
+                  with socket.create_connection(('127.0.0.1',22224),timeout=1): break
+              except OSError: time.sleep(.2)
+          else: raise SystemExit('Package fixture did not start')
           PY
       - name: Test fresh install, legacy coexistence, and replacement
         run: |
@@ -161,14 +238,14 @@ jobs:
           adb shell input keyevent 82
           adb shell settings put secure show_ime_with_hard_keyboard 1
           python3 scripts/testing/install_release_smoke.py \
-            --apk /tmp/release-candidate/terminal-0.2.0-rc.1.apk \
-            --version-name 0.2.0-rc.1 --version-code 4 \
+            --apk /tmp/release-candidate/terminal-0.2.0-rc.2-x86_64.apk \
+            --version-name 0.2.0-rc.2 --version-code 5 \
             --legacy-apk /tmp/release-candidate/legacy-preview.apk \
             --aapt2 "$ANDROID_HOME/build-tools/36.0.0/aapt2" \
             --output /tmp/release-candidate/install-report.json
       - name: Test packages and repair under the exact signed release UID
         run: |
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs /tmp/release-candidate/terminal-0.2.0-rc.1-androidTest.apk > /tmp/release-test-signer.txt
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs /tmp/release-candidate/terminal-0.2.0-rc.2-androidTest.apk > /tmp/release-test-signer.txt
           python3 - <<'PY'
           import pathlib, re
           text = pathlib.Path('/tmp/release-test-signer.txt').read_text()
@@ -176,15 +253,17 @@ jobs:
           assert re.findall(r'Signer #\d+ certificate SHA-256 digest: ([0-9a-f]{64})', text) == [expected]
           PY
           # Only the test-only instrumentation APK uses -t; the distributed APK passed normal install above.
-          adb install -r -t /tmp/release-candidate/terminal-0.2.0-rc.1-androidTest.apk
-          adb shell am instrument -w -r -e class dev.terminalworkspace.RuntimeExecutionTest -e runtimeFixture true io.github.axoineo.terminal.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/release-runtime-test.txt
+          adb install -r -t /tmp/release-candidate/terminal-0.2.0-rc.2-androidTest.apk
+          if [ "$TERMINAL_ANDROID_SYSTEM_IMAGE_API" = "37.0" ]; then adb shell pm grant io.github.axoineo.terminal android.permission.ACCESS_LOCAL_NETWORK; fi
+          repository_ca=$(base64 -w0 /tmp/package-fixture.pem)
+          adb shell am instrument -w -r -e class dev.terminalworkspace.RuntimeExecutionTest -e runtimeFixture true -e repositoryFixture https://10.0.2.2:22224/ -e repositoryCa "$repository_ca" io.github.axoineo.terminal.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/release-runtime-test.txt
           python3 - <<'PY'
           from pathlib import Path
           result = Path('/tmp/release-runtime-test.txt').read_text()
           assert 'OK (3 tests)' in result and 'FAILURES' not in result and 'INSTRUMENTATION_FAILED' not in result and 'INSTRUMENTATION_STATUS_CODE: -3' not in result
           PY
       - name: Capture the package-enabled installed release app
-        run: python3 scripts/testing/capture_phone_screens.py --apk /tmp/release-candidate/terminal-0.2.0-rc.1.apk --package io.github.axoineo.terminal --output /tmp/release-screenshots
+        run: python3 scripts/testing/capture_phone_screens.py --apk /tmp/release-candidate/terminal-0.2.0-rc.2-x86_64.apk --package io.github.axoineo.terminal --output /tmp/release-screenshots
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -196,3 +275,4 @@ jobs:
             /tmp/install-emulator.log
             /tmp/release-runtime-test.txt
             /tmp/release-test-signer.txt
+            /tmp/package-fixture.log

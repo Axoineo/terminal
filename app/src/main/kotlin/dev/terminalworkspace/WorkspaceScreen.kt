@@ -208,7 +208,7 @@ internal fun WorkspaceScreen(model: WorkspaceViewModel, console: SshConsoleViewM
                     item { WorkspaceCard {
                         IconTile(4)
                         Text("Your command environment", style = MaterialTheme.typography.titleLarge)
-                        Text("Install included packages offline with pkg. Try pkg list-all, then pkg install python git curl.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Bash and basic commands work offline. Run pkg update, then pkg install python git curl. Extra tools download when requested and need internet.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                         SelectionContainer { Text(model.runtimeReport, fontFamily = FontFamily.Monospace, fontSize = 13.sp) }
                         Button(onClick = { model.runtime("check") }, enabled = !model.busy, modifier = Modifier.fillMaxWidth()) { Text("Check tools") }
                     } }

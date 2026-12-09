@@ -34,18 +34,21 @@ val validateTerminalReleaseSigning = tasks.register("validateTerminalReleaseSign
 
 val runtimeAssetsRoot = providers.environmentVariable("TERMINAL_RUNTIME_ASSETS")
     .orElse(rootProject.file(".tools/runtime-assets").absolutePath)
+val terminalAbi = providers.gradleProperty("terminalAbi").orElse("arm64-v8a").get().also {
+    require(it in listOf("arm64-v8a", "x86_64")) { "terminalAbi must be arm64-v8a or x86_64" }
+}
 val validateReleaseRuntime = tasks.register("validateReleaseRuntime") {
     group = "verification"
     description = "Require verified app-specific command environments in a release APK."
     doLast {
-        val directory = file("${runtimeAssetsRoot.get()}/release/runtime")
+        val directory = file("${runtimeAssetsRoot.get()}/release/$terminalAbi/runtime")
         val manifest = Properties().apply {
             val source = directory.resolve("bootstrap.properties")
             check(source.isFile) { "Release runtime assets are missing. Download and merge runtime-release-* from the command-environment workflow first." }
             source.inputStream().use(::load)
         }
         check(manifest.getProperty("applicationId") == "io.github.axoineo.terminal" && manifest.getProperty("format") == "1") { "Release assets belong to a different application" }
-        for (abi in listOf("arm64-v8a", "x86_64")) {
+        for (abi in listOf(terminalAbi)) {
             val archive = directory.resolve("bootstrap-$abi.zip")
             check(archive.isFile) { "Missing release runtime for $abi" }
             val digest = MessageDigest.getInstance("SHA-256")
@@ -72,8 +75,8 @@ android {
         applicationId = "io.github.axoineo.terminal"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.2.0-rc.1"
+        versionCode = 5
+        versionName = "0.2.0-rc.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -100,7 +103,7 @@ android {
         }
         getByName("release") {
             // Only publish architectures for which this candidate includes a real tool runtime.
-            ndk { abiFilters.addAll(listOf("arm64-v8a", "x86_64")) }
+            ndk { abiFilters.add(terminalAbi) }
             isDebuggable = false
             // Keep reviewed JNI names and behavior unchanged while the release path settles.
             isMinifyEnabled = false
@@ -111,7 +114,7 @@ android {
     // Bootstrap artifacts are built for each application ID, not fetched from Termux's repository.
     val runtimeAssets = runtimeAssetsRoot.get()
     sourceSets.getByName("debug").assets.directories.add("$runtimeAssets/debug")
-    sourceSets.getByName("release").assets.directories.add("$runtimeAssets/release")
+    sourceSets.getByName("release").assets.directories.add("$runtimeAssets/release/$terminalAbi")
 }
 
 // An unsigned assembleRelease must fail rather than quietly produce a distributable-looking APK.

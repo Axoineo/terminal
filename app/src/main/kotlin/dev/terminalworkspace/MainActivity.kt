@@ -296,8 +296,8 @@ internal fun ConsoleScreen(model: SshConsoleViewModel) {
     if (showLocalHelp) AlertDialog(onDismissRequest = { showLocalHelp = false }, title = { Text("Local terminal") },
         text = { Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (model.hasCommandEnvironment) {
-                Text("Run commands on this device. Use pkg list-all to see available packages and pkg install python to install Python.")
-                Text("The packages included with this build are available offline. Your files stay in HOME, separate from the installed tools.")
+                Text("Run commands on this device. Use pkg update, then pkg list-all to see packages or pkg install python to install Python.")
+                Text("Bash and basic commands work offline. Optional packages download over the internet when requested. Your files stay in HOME, separate from the installed tools.")
             } else {
                 Text("Run Android shell commands such as pwd, ls, echo, and toybox on this device. No SSH server is needed.")
                 Text("This build uses Android’s existing tools. A package installer and Python are not included.")
