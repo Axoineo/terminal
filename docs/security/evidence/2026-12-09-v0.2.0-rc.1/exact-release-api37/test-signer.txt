@@ -1,0 +1,4 @@
+Signer #1 certificate DN: CN=Terminal
+Signer #1 certificate SHA-256 digest: 65396c6ad5a71b663481226cd60b661b7f9741a18cf67e52fef9d7c2f96235c3
+Signer #1 certificate SHA-1 digest: cb8cb988e081d87d5d5c06648063d621569097e8
+Signer #1 certificate MD5 digest: 603140ff09bbf10a18caa565c2092c88

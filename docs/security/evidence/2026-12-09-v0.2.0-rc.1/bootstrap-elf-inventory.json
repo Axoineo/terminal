@@ -1,0 +1,6015 @@
+{
+  "scope": "ELF files in the initially extracted release bootstrap; optional deb contents are outside this static inventory",
+  "files": [
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/addpart",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/apt",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/apt-cache",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/apt-config",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/apt-get",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/apt-mark",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/asn1Coding",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/asn1Decoding",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/asn1Parser",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/attr",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/bash",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/bits",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/blkpr",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/blockdev",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/bzip2",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/bzip2recover",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/cal",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/chacl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/chcpu",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/choom",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/chrt",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/clear",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/cmd",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/cmp",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/col",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/colcrt",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/colrm",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/column",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/coresched",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/coreutils",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/ctrlaltdel",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/curl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/dash",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/delpart",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/dialog",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/diff",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/diff3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/dmesg",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/dpkg",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/dpkg-deb",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/dpkg-divert",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/dpkg-query",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/dpkg-split",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/dpkg-trigger",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/dumpsexp",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/enosys",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/exch",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/fadvise",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/fallocate",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/filecap",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/fincore",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/find",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/flock",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/free",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/fsck.cramfs",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/fsck.minix",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/fsfreeze",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/fuser",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/gawk",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/getfacl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/getfattr",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/getopt",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/gpg-error",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/gpgv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/grep",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/gzip",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/hardlink",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/hexdump",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/hmac256",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/hugetop",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/hwclock",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/idn2",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/ionice",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/irqtop",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/isosize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/killall",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/ldattach",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/less",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/look",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/losetup",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/lsclocks",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/lscpu",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/lsfd",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/lsipc",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/lsirq",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/lsns",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/lzmadec",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/lzmainfo",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/mcookie",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/mkfs",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/mkfs.bfs",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/mkfs.cramfs",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/mkfs.minix",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/more",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/mpicalc",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/namei",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/netcap",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/nsenter",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/p11-kit",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/peekfd",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/pgrep",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/pidof",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/pipesz",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/pkill",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/pmap",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/prlimit",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/prtstat",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/ps",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/pscap",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/pslog",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/pstree",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/pwdx",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/readprofile",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/rename",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/renice",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/resizepart",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/rev",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/rtcwake",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/script",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/scriptlive",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/scriptreplay",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/sdiff",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/sed",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/setarch",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/setfacl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/setfattr",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/setpgid",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/setpriv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/setsid",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/setterm",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/start-stop-daemon",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/sysctl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/tar",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/taskset",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/termux-am-socket",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/tload",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/trust",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/tset",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/uclampset",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/ul",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/unshare",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/update-alternatives",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/uptime",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/vmstat",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/waitpid",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/watch",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/wdctl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/whereis",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/xargs",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/xxhsum",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/xz",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/xzdec",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/yat2m",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/zramctl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "bin/zstd",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libacl.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libandroid-glob.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libandroid-posix-semaphore.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libandroid-selinux.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libandroid-support.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libapt-pkg.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libapt-private.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libassuan.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libattr.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libbz2.so.1.0.8",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libc++_shared.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libcap-ng.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libcharset.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libcrypto.so.3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libcurl.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libdrop_ambient.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libevent-2.1.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libevent_core-2.1.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libevent_extra-2.1.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libevent_pthreads-2.1.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libffi.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libgcrypt.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libgmp.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libgmpxx.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libgnutls-dane.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libgnutls.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libgnutlsxx.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libgpg-error.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libhistory.so.8.3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libhogweed.so.6.11",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libiconv.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libidn2.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/liblz4.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/liblzma.so.5.8.4",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libmd.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libmpfr.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libncursesw.so.6.5",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libnettle.so.8.11",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libnghttp2.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libnghttp3.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libngtcp2.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libngtcp2_crypto_ossl.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libnpth.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libp11-kit.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libpcre2-16.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libpcre2-32.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libpcre2-8.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libpcre2-posix.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libproc2.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libreadline.so.8.3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libsmartcols.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libssh2.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libssl.so.3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libtasn1.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libtermux-core_nos_c_tre.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libtermux-core_nos_cxx_tre.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libtermux-exec-direct-ld-preload.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libtermux-exec-ld-preload.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libtermux-exec-linker-ld-preload.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libtermux-exec_nos_c_tre.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libunbound.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libunistring.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libxxhash.so.0.8.4",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libz.so.1.4",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/libzstd.so.1.6.0",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/apt/apt-helper",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/apt/methods/copy",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/apt/methods/file",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/apt/methods/gpgv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/apt/methods/http",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/apt/methods/rsh",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/apt/methods/store",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/accept",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/basename",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/chmod",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/csv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/cut",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/dirname",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/dsv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/fdflags",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/finfo",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/fltexpr",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/getconf",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/head",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/id",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/kv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/ln",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/logname",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/mkdir",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/mkfifo",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/mktemp",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/mypid",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/pathchk",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/print",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/printenv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/push",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/realpath",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/rm",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/rmdir",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/seq",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/setpgid",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/sleep",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/stat",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/strftime",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/strptime",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/sync",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/tee",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/truefalse",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/tty",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/uname",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/unlink",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/bash/whoami",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/engines-3/capi.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/engines-3/loader_attic.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/filefuncs.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/fnmatch.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/fork.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/inplace.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/intdiv.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/ordchr.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/readdir.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/readfile.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/revoutput.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/revtwoway.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/rwarray.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/gawk/time.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/ossl-modules/legacy.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/pkcs11/p11-kit-client.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/pkcs11/p11-kit-trust.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "lib/python3.14/site-packages/libmount/pylibmount.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/frcode",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/lessecho",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/rmt",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/awk/grcat",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/awk/pwcat",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/coreutils/libstdbuf.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/installed-tests/termux-core/lib/termux-core_nos_c/tre/bin/libtermux-core_nos_c_tre_unit-binary-tests-fsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/installed-tests/termux-core/lib/termux-core_nos_c/tre/bin/libtermux-core_nos_c_tre_unit-binary-tests-nofsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_runtime-binary-tests-fsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_runtime-binary-tests-fsanitize28",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_runtime-binary-tests-nofsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_runtime-binary-tests-nofsanitize28",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_unit-binary-tests-fsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_unit-binary-tests-nofsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/scripts/termux/api/termux_exec/service/ld_preload/direct/exec/files/print-args-binary",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/p11-kit/p11-kit-remote",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": "libexec/p11-kit/p11-kit-server",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/addpart",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/apt",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/apt-cache",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/apt-config",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/apt-get",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/apt-mark",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/asn1Coding",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/asn1Decoding",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/asn1Parser",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/attr",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/bash",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/bits",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/blkpr",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/blockdev",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/bzip2",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/bzip2recover",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/cal",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/chacl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/chcpu",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/choom",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/chrt",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/clear",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/cmd",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/cmp",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/col",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/colcrt",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/colrm",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/column",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/coresched",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/coreutils",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/ctrlaltdel",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/curl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/dash",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/delpart",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/dialog",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/diff",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/diff3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/dmesg",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/dpkg",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/dpkg-deb",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/dpkg-divert",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/dpkg-query",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/dpkg-split",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/dpkg-trigger",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/dumpsexp",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/enosys",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/exch",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/fadvise",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/fallocate",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/filecap",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/fincore",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/find",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/flock",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/free",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/fsck.cramfs",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/fsck.minix",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/fsfreeze",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/fuser",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/gawk",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/getfacl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/getfattr",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/getopt",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/gpg-error",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/gpgv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/grep",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/gzip",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/hardlink",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/hexdump",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/hmac256",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/hugetop",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/hwclock",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/idn2",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/ionice",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/irqtop",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/isosize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/killall",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/ldattach",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/less",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/look",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/losetup",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/lsclocks",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/lscpu",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/lsfd",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/lsipc",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/lsirq",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/lsns",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/lzmadec",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/lzmainfo",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/mcookie",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/mkfs",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/mkfs.bfs",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/mkfs.cramfs",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/mkfs.minix",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/more",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/mpicalc",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/namei",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/netcap",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/nsenter",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/p11-kit",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/pgrep",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/pidof",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/pipesz",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/pkill",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/pmap",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/prlimit",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/prtstat",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/ps",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/pscap",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/pslog",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/pstree",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/pwdx",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/readprofile",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/rename",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/renice",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/resizepart",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/rev",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/rtcwake",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/script",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/scriptlive",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/scriptreplay",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/sdiff",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/sed",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/setarch",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/setfacl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/setfattr",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/setpgid",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/setpriv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/setsid",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/setterm",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/start-stop-daemon",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/sysctl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/tar",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/taskset",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/termux-am-socket",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/tload",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/trust",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/tset",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/uclampset",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/ul",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/unshare",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/update-alternatives",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/uptime",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/vmstat",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/waitpid",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/watch",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/wdctl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/whereis",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/xargs",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/xxhsum",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/xz",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/xzdec",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/yat2m",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/zramctl",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "bin/zstd",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libacl.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libandroid-glob.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libandroid-posix-semaphore.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libandroid-selinux.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libandroid-support.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libapt-pkg.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libapt-private.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libassuan.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libattr.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libbz2.so.1.0.8",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libc++_shared.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libcap-ng.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libcharset.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libcrypto.so.3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libcurl.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libdrop_ambient.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libevent-2.1.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libevent_core-2.1.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libevent_extra-2.1.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libevent_pthreads-2.1.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libffi.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libgcrypt.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libgmp.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libgmpxx.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libgnutls-dane.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libgnutls.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libgnutlsxx.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libgpg-error.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libhistory.so.8.3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libhogweed.so.6.11",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libiconv.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libidn2.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/liblz4.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/liblzma.so.5.8.4",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libmd.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libmpfr.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libncursesw.so.6.5",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libnettle.so.8.11",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libnghttp2.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libnghttp3.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libngtcp2.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libngtcp2_crypto_ossl.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libnpth.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libp11-kit.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libpcre2-16.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libpcre2-32.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libpcre2-8.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libpcre2-posix.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libproc2.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libreadline.so.8.3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libsmartcols.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libssh2.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libssl.so.3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libtasn1.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libtermux-core_nos_c_tre.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libtermux-core_nos_cxx_tre.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libtermux-exec-direct-ld-preload.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libtermux-exec-ld-preload.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libtermux-exec-linker-ld-preload.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libtermux-exec_nos_c_tre.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libunbound.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libunistring.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libxxhash.so.0.8.4",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libz.so.1.4",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/libzstd.so.1.6.0",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/apt/apt-helper",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/apt/methods/copy",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/apt/methods/file",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/apt/methods/gpgv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/apt/methods/http",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/apt/methods/rsh",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/apt/methods/store",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/accept",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/basename",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/chmod",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/csv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/cut",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/dirname",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/dsv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/fdflags",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/finfo",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/fltexpr",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/getconf",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/head",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/id",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/kv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/ln",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/logname",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/mkdir",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/mkfifo",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/mktemp",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/mypid",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/pathchk",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/print",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/printenv",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/push",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/realpath",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/rm",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/rmdir",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/seq",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/setpgid",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/sleep",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/stat",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/strftime",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/strptime",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/sync",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/tee",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/truefalse",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/tty",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/uname",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/unlink",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/bash/whoami",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/engines-3/capi.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/engines-3/loader_attic.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/filefuncs.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/fnmatch.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/fork.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/inplace.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/intdiv.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/ordchr.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/readdir.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/readfile.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/revoutput.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/revtwoway.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/rwarray.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/gawk/time.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/ossl-modules/legacy.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/pkcs11/p11-kit-client.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/pkcs11/p11-kit-trust.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "lib/python3.14/site-packages/libmount/pylibmount.so",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/frcode",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/lessecho",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/rmt",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/awk/grcat",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/awk/pwcat",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/coreutils/libstdbuf.so",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/installed-tests/termux-core/lib/termux-core_nos_c/tre/bin/libtermux-core_nos_c_tre_unit-binary-tests-fsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/installed-tests/termux-core/lib/termux-core_nos_c/tre/bin/libtermux-core_nos_c_tre_unit-binary-tests-nofsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_runtime-binary-tests-fsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_runtime-binary-tests-fsanitize28",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_runtime-binary-tests-nofsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_runtime-binary-tests-nofsanitize28",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_unit-binary-tests-fsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/bin/libtermux-exec_nos_c_tre_unit-binary-tests-nofsanitize",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/installed-tests/termux-exec/lib/termux-exec_nos_c/tre/scripts/termux/api/termux_exec/service/ld_preload/direct/exec/files/print-args-binary",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/p11-kit/p11-kit-remote",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    },
+    {
+      "abi": "x86_64",
+      "path": "libexec/p11-kit/p11-kit-server",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "executable_stack": false
+    }
+  ]
+}

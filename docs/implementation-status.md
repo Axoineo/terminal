@@ -16,9 +16,17 @@ and a new native workspace interface. See the [candidate record](releases/0.2.0-
 The initial app-specific bootstrap and real Android 12 APT/Python execution route
 passed [run 46372199402](https://github.com/Axoineo/terminal/actions/runs/46372199402)
 at source `7d79daa`. Its seven-day artifacts expired; that result does not verify
-the expanded catalog or new UI. Fresh debug/release package builds are in
-[run 48118796469](https://github.com/Axoineo/terminal/actions/runs/48118796469).
-Android 9–17 compatibility remains a qualification target. Local builds use one
+the expanded catalog or new UI. Fresh debug/release package builds completed across
+[run 48118796469](https://github.com/Axoineo/terminal/actions/runs/48118796469) and
+the [x86_64 release retry](https://github.com/Axoineo/terminal/actions/runs/48135445334).
+The source at `90a1002` passed all 21 package-enabled instrumented tests on every
+API 28–37 in [run 48214728995](https://github.com/Axoineo/terminal/actions/runs/48214728995),
+with zero skips. Two later screenshot steps needed capture-tool corrections.
+The signed 392 MB candidate passed exact install/runtime/repair checks on APIs
+28/31/35/37 in [48219958304](https://github.com/Axoineo/terminal/actions/runs/48219958304).
+It remains a private draft pending phone acceptance and a publication decision.
+See the [current evidence](security/evidence/2026-12-09-v0.2.0-rc.1/README.md).
+Local builds use one
 worker and a 768 MiB heap; device tests run in CI after local emulators exhausted
 host memory. The tables below describe the published 0.1.2 artifact only.
 

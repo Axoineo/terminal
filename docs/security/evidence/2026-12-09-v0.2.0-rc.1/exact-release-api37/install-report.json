@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "emulator_serial": "emulator-5554",
+  "android_api": "37",
+  "device_abi": "x86_64",
+  "apk_sha256": "422558c337df115edcabfcbe5d222178e71c6bba917f3dbe719fac1b3b7faae6",
+  "legacy_apk_sha256": "640b65b3a657b7d310063b9907840b872b153ca2f09f53e083b773efca1087bd",
+  "package": "io.github.axoineo.terminal",
+  "label": "Terminal",
+  "version_name": "0.2.0-rc.1",
+  "version_code": 4,
+  "fresh_install": "passed",
+  "activity_launch": "passed",
+  "debuggable": false,
+  "test_only": false,
+  "same_key_reinstall": "passed",
+  "first_install_time": "2026-12-09 03:21:25",
+  "first_install_time_unchanged": true,
+  "legacy_first_install_time_unchanged": true,
+  "legacy_package_still_installed": true,
+  "scope": "Disposable emulator installation and same-APK replacement; no private-data durability or physical-device claim."
+}

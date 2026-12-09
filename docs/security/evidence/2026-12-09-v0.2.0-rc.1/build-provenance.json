@@ -1,0 +1,73 @@
+{
+  "version": "0.2.0-rc.1",
+  "versionCode": 4,
+  "applicationId": "io.github.axoineo.terminal",
+  "sourceCommit": "90a1002f248477e800866311d55d8f0623e6fc60",
+  "targetSdk": 37,
+  "minSdk": 26,
+  "apk": {
+    "file": "terminal-0.2.0-rc.1.apk",
+    "bytes": 391806793,
+    "sha256": "422558c337df115edcabfcbe5d222178e71c6bba917f3dbe719fac1b3b7faae6"
+  },
+  "signerSha256": "65396c6ad5a71b663481226cd60b661b7f9741a18cf67e52fef9d7c2f96235c3",
+  "runtime": {
+    "revision": "bcb22f9b5b8f.2",
+    "recipePin": {
+      "repository": "https://github.com/termux/termux-packages.git",
+      "commit": "bcb22f9b5b8ff34c1dc3840acc7e12d1341da613",
+      "builder_image": "ghcr.io/termux/package-builder@sha256:8ccc8295d548427a202f81e798badf4a2b55193f91887c0cfa06ef5542da80aa",
+      "python_optional_tkinter": false
+    },
+    "producerRuns": {
+      "arm64-v8a": 48118796469,
+      "x86_64": 48135445334
+    },
+    "archiveSha256": {
+      "arm64-v8a": "20f72e234dbfd2501c54c80b0a708a5904795bf3d586c196df053ee95f9bc8ef",
+      "x86_64": "32d96475d7c9865c0f8d84ccfde6a7afc65b7e36498793023a76c0d56c67573e"
+    }
+  },
+  "qualification": {
+    "localJvm": 55,
+    "localPython": 23,
+    "releaseBuildLintAndSigner": "passed",
+    "bootstrapElfInventory": {
+      "files": 603,
+      "loadAlignmentsAtLeast16384": true,
+      "executableStacks": 0
+    },
+    "bundledDeviceRun": 48214728995,
+    "bundledDeviceState": "all 21 instrumentation cases passed on each API 28 through 37; overall workflow failed only screenshot capture on APIs 28/29",
+    "bundledDeviceApis": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "bundledDeviceTestsPerApi": 21,
+    "bundledDeviceSkippedPerApi": 0,
+    "captureRetryRun": 48217790013,
+    "exactSignedApk": {
+      "run": 48219958304,
+      "state": "passed",
+      "apis": [
+        28,
+        31,
+        35,
+        37
+      ],
+      "runtimeTestsPerApi": 3,
+      "scope": "x86_64 Google APIs emulators; normal fresh install, launch, legacy coexistence, same-key replacement, real packages and repair/rollback under the release UID. No physical-device or private-data durability claim from the reinstall fixture."
+    },
+    "captureRetryState": "API 29 passed in 48217790013; API 28 source and capture passed in 48219962395 after the older CLI accessibility-idle capture adjustment",
+    "finalApi28CaptureRun": 48219962395,
+    "finalApi28CaptureState": "passed, both verify and android-device jobs"
+  }
+}
