@@ -1,0 +1,5 @@
+Public-endpoint run 48260655582: all runtime/package cases passed on API28/31/35/37. API28 failed only while redundantly reinstalling the already-qualified APK for screenshots.
+
+install (28)	Capture the package-enabled installed release app	2026-12-09T08:29:24.7064756Z subprocess.TimeoutExpired: Command '['adb', 'install', '-r', '/tmp/release-candidate/terminal-0.2.0-x86_64.apk']' timed out after 120 seconds
+
+Harness correction ddd36c8 verifies the installed base.apk SHA-256 before capture and avoids reinstallation. APK bytes and application source remain unchanged.

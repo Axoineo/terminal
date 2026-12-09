@@ -17,10 +17,10 @@ cd terminal
 git switch runtime-bootstrap
 ```
 
-The [0.1.2 GitHub prerelease](https://github.com/Axoineo/terminal/releases/tag/v0.1.2)
-provides the signed Terminal release APK and its checksum. Match test/APK evidence to its
-recorded commit; the 26 November baseline tests do not verify the later local/phone
-source changes.
+The [0.2.0 public preview](https://github.com/Axoineo/terminal/releases/tag/v0.2.0)
+provides separate signed ARM64/x86_64 APKs, checksums, source/build materials and
+provenance. Match evidence to the actual version and commit; historical
+system-shell builds do not establish package-runtime behavior.
 
 ## Toolchain
 

@@ -1,0 +1,75 @@
+{
+  "version": "0.2.0",
+  "versionCode": 7,
+  "applicationId": "io.github.axoineo.terminal",
+  "preview": true,
+  "applicationSourceCommit": "1a37b0a3373c9912a410d61854bb808bb5bf8392",
+  "sourceBundleCommit": "57b0948",
+  "signerSha256": "65396c6ad5a71b663481226cd60b661b7f9741a18cf67e52fef9d7c2f96235c3",
+  "packageSnapshot": "bcb22f9b5b8f-r4",
+  "repositoryKeyFingerprint": "E9173B91A4BB1E3FB8B8EF8FF2A6D00A45609AD3",
+  "artifacts": [
+    {
+      "name": "SOURCE-PROVENANCE.json",
+      "bytes": 104817,
+      "sha256": "66d6bd22e56601c85eedaced70dce448ce1b15821744c38cc3673e622d4b7618"
+    },
+    {
+      "name": "terminal-0.2.0-arm64-v8a.apk",
+      "bytes": 38451216,
+      "sha256": "e0b5ad1e23b1049af4d16b6776fb6fd127b97d2d8ffb593733e0ee73da7ae75c"
+    },
+    {
+      "name": "terminal-0.2.0-source.tar.gz",
+      "bytes": 14103196,
+      "sha256": "27b4b5c404a44fcac513412c0f563c53a8156444d56c31ab432fb445d2bb1b85"
+    },
+    {
+      "name": "terminal-0.2.0-x86_64.apk",
+      "bytes": 38277192,
+      "sha256": "fd7bf592dab31111b099abe7461da514eeee525299b6a36491a725636e0152a0"
+    },
+    {
+      "name": "terminal-package-signing-key.asc",
+      "bytes": 1286,
+      "sha256": "3f2cb78420caffc13a1b532e4d54c7e9bf97c2ddf6593999c52339c7ed7edf06"
+    }
+  ],
+  "qualification": {
+    "jvmCases": 59,
+    "pythonCases": 34,
+    "sourceRun": 48257902720,
+    "sourceState": "passed: verify, 22 cases per API28/31/37, zero failures/errors/skips and light/dark/large-type captures",
+    "exactApkRun": 48259441718,
+    "exactApkState": "passed: install/replacement, all four runtime cases and light/dark/large-type captures on every API28\u201337",
+    "publicFeedRun": 48261936501,
+    "publicFeedState": "passed: actual public HTTPS feeds, normal install/replacement, four runtime cases and installed-hash verified captures on API28/31/35/37",
+    "alignment": "passed, 16 KiB, both ABIs",
+    "noticesAndRepairHashes": "passed, final signed builds",
+    "phoneAcceptance": "pending; user has not tested rc.3",
+    "scope": "x86_64 emulators; ARM64 compiled, signed and packaged; public preview",
+    "exactApkApis": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "exactApkCasesPerApi": 4,
+    "publicFeedApis": [
+      28,
+      31,
+      35,
+      37
+    ],
+    "publicCasesPerApi": 4,
+    "captureHarnessCommit": "ddd36c854ade255500dc3d79f5be869aa9255ca5",
+    "supersededPublicRun": 48260655582,
+    "supersededPublicRunScope": "all runtime cases passed; API28 redundant capture reinstall timed out after 120s; harness fixed without APK changes"
+  }
+}

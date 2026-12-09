@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="13" failures="0" errors="0" skipped="0" time="74.32" timestamp="2026-12-09T08:17:02" hostname="localhost">
+  <testsuite name="dev.terminalworkspace.ConsoleInteractionTest" tests="2" failures="0" errors="0" skipped="0" time="29.69" timestamp="2026-12-09T08:17:02" hostname="localhost">
+    <properties>
+      <property name="device" value="terminal-test(AVD) - 12" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="keyboardReopensAndLocalCommandsExecuteBeforeAndAfterRotation" classname="dev.terminalworkspace.ConsoleInteractionTest" time="22.075" />
+    <testcase name="sshFormAcceptsExactInputAndNoticesCanBeOpenedAndClosed" classname="dev.terminalworkspace.ConsoleInteractionTest" time="7.615" />
+  </testsuite>
+  <testsuite name="dev.terminalworkspace.LaunchSmokeTest" tests="1" failures="0" errors="0" skipped="0" time="1.319" timestamp="2026-12-09T08:17:02" hostname="localhost">
+    <properties>
+      <property name="device" value="terminal-test(AVD) - 12" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="connectionScreenSurvivesActivityRecreation" classname="dev.terminalworkspace.LaunchSmokeTest" time="1.319" />
+  </testsuite>
+  <testsuite name="dev.terminalworkspace.RuntimeExecutionTest" tests="4" failures="0" errors="0" skipped="0" time="25.596" timestamp="2026-12-09T08:17:02" hostname="localhost">
+    <properties>
+      <property name="device" value="terminal-test(AVD) - 12" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="bundledAptInstallsAndRunsPython" classname="dev.terminalworkspace.RuntimeExecutionTest" time="14.23" />
+    <testcase name="bundledRepairAndRollbackPreserveProjectsAndInstalledTools" classname="dev.terminalworkspace.RuntimeExecutionTest" time="11.036" />
+    <testcase name="legacyOfflinePythonPackagesAndInstalledHooksAreRepairedWithoutReplacingProjects" classname="dev.terminalworkspace.RuntimeExecutionTest" time="0.228" />
+    <testcase name="privateShellAndNativeChildExecuteThroughTheLocalPty" classname="dev.terminalworkspace.RuntimeExecutionTest" time="0.102" />
+  </testsuite>
+  <testsuite name="dev.terminalworkspace.SshAndroidInteropTest" tests="2" failures="0" errors="0" skipped="0" time="4.291" timestamp="2026-12-09T08:17:02" hostname="localhost">
+    <properties>
+      <property name="device" value="terminal-test(AVD) - 12" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="androidProviderVerifiesHostBeforeAuthenticationAndExchangesRealBytes" classname="dev.terminalworkspace.SshAndroidInteropTest" time="2.208" />
+    <testcase name="wrongPasswordAndRejectedTrustHaveActionableResults" classname="dev.terminalworkspace.SshAndroidInteropTest" time="2.083" />
+  </testsuite>
+  <testsuite name="dev.terminalworkspace.WorkspaceInteractionTest" tests="3" failures="0" errors="0" skipped="0" time="11.908" timestamp="2026-12-09T08:17:02" hostname="localhost">
+    <properties>
+      <property name="device" value="terminal-test(AVD) - 12" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="editedProjectFileIsTheFileUsedByCommandsAndSurvivesRotation" classname="dev.terminalworkspace.WorkspaceInteractionTest" time="6.909" />
+    <testcase name="projectTerminalUsesTheProjectAfterAnSshAuthenticationFailure" classname="dev.terminalworkspace.WorkspaceInteractionTest" time="3.481" />
+    <testcase name="optedInTaskSavesRealFailureOutputAndCanBeDeleted" classname="dev.terminalworkspace.WorkspaceInteractionTest" time="1.518" />
+  </testsuite>
+  <testsuite name="dev.terminalworkspace.terminal.TerminalEngineSmokeTest" tests="1" failures="0" errors="0" skipped="0" time="0.053" timestamp="2026-12-09T08:17:02" hostname="localhost">
+    <properties>
+      <property name="device" value="terminal-test(AVD) - 12" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="nativeEngineHandlesSplitUtf8OversizedCsiAndFreshSessionReplacement" classname="dev.terminalworkspace.terminal.TerminalEngineSmokeTest" time="0.053" />
+  </testsuite>
+</testsuites>

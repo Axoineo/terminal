@@ -1,0 +1,14 @@
+{
+  "arm64-v8a": {
+    "id": 474758822,
+    "url": "https://github.com/Axoineo/terminal/releases/tag/packages-bcb22f9b5b8f-r4-arm64-v8a",
+    "packages": 92,
+    "assetCount": 98
+  },
+  "x86_64": {
+    "id": 474758840,
+    "url": "https://github.com/Axoineo/terminal/releases/tag/packages-bcb22f9b5b8f-r4-x86_64",
+    "packages": 92,
+    "assetCount": 98
+  }
+}

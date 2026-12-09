@@ -61,6 +61,15 @@ folder. Text editing is limited to 256 KiB per file. Imports/backups are bounded
 to 2,000 entries, 50 MiB and depth 32. Conflicting edits preserve a draft rather
 than silently replacing a newer saved file.
 
+## Phone preview
+
+Actual Android 12 captures of the final preview source:
+
+<p>
+  <img src="docs/security/evidence/2026-12-09-v0.2.0/source-api31/screenshots/workspace-home.png" alt="Terminal project workspace in light mode" width="240">
+  <img src="docs/security/evidence/2026-12-09-v0.2.0/source-api31/screenshots/terminal-keyboard.png" alt="Local terminal with blue controls and Android keyboard" width="240">
+</p>
+
 ## Try the terminal
 
 Open **Terminal → Local shell**, tap **Keyboard**, and run:

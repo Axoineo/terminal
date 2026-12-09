@@ -1,6 +1,5 @@
-* text=auto eol=lf
-*.bat text eol=crlf
-*.jar binary
-app/src/main/assets/third_party/** -text whitespace=cr-at-eol,-blank-at-eof
-docs/security/evidence/**/android-*/*.html -text whitespace=-blank-at-eol
-docs/security/evidence/**/jvm-*/**/*.html -text whitespace=-blank-at-eol
+# Preserve exact downloaded bytes for signature/hash evidence. APT indexes end
+# with a blank stanza separator; it is part of their signed metadata identity.
+docs/security/evidence/**/public-feeds/**/Packages -text whitespace=-blank-at-eof
+docs/security/evidence/**/public-feeds/**/Release -text
+docs/security/evidence/**/public-feeds/**/InRelease -text

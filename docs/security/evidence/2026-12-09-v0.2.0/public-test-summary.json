@@ -1,0 +1,30 @@
+{
+  "28": {
+    "install": "passed",
+    "runtimeCases": 4,
+    "failures": 0,
+    "skipped": 0,
+    "capture": "installed SHA-256 verified; light/dark/large-type passed"
+  },
+  "31": {
+    "install": "passed",
+    "runtimeCases": 4,
+    "failures": 0,
+    "skipped": 0,
+    "capture": "installed SHA-256 verified; light/dark/large-type passed"
+  },
+  "35": {
+    "install": "passed",
+    "runtimeCases": 4,
+    "failures": 0,
+    "skipped": 0,
+    "capture": "installed SHA-256 verified; light/dark/large-type passed"
+  },
+  "37": {
+    "install": "passed",
+    "runtimeCases": 4,
+    "failures": 0,
+    "skipped": 0,
+    "capture": "installed SHA-256 verified; light/dark/large-type passed"
+  }
+}
