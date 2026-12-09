@@ -11,6 +11,8 @@ import dev.terminalworkspace.core.data.local.ShellEnvironment
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.UUID
+import java.util.Properties
+import java.security.MessageDigest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
@@ -27,6 +29,58 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class RuntimeExecutionTest {
+    @Test fun legacyOfflinePythonPackagesAndInstalledHooksAreRepairedWithoutReplacingProjects() = runBlocking {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("runtimeFixture") == "true")
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val app = instrumentation.targetContext.applicationContext as TerminalWorkspaceApplication
+        val environment = app.container.prepareLocalEnvironment()
+        val prefix = File(requireNotNull(environment.variables["PREFIX"]))
+        val manifest = Properties().apply { app.assets.open("runtime/bootstrap.properties").use(::load) }
+        val abi = android.os.Build.SUPPORTED_64_BIT_ABIS.first { manifest.getProperty("sha256.$it") != null }
+        val plan = Properties().apply { app.assets.open(requireNotNull(manifest.getProperty("compat.python.$abi"))).use(::load) }
+        val repository = File(prefix, "share/terminal/repository")
+        val existed = repository.exists()
+        val project = File(app.container.localHome, "projects/python-migration-probe/keep.txt").apply { parentFile!!.mkdirs(); writeText("keep my project") }
+        fun copyFixture(name: String, destination: File) {
+            destination.parentFile!!.mkdirs()
+            instrumentation.context.assets.open("legacy-python/$abi/$name").use { input ->
+                destination.outputStream().use { output -> input.copyTo(output) }
+            }
+        }
+        fun digest(file: File): String {
+            val hash = MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buffer = ByteArray(65536)
+                while (true) { val count = input.read(buffer); if (count < 0) break; hash.update(buffer, 0, count) }
+            }
+            return hash.digest().joinToString("") { "%02x".format(it.toInt() and 255) }
+        }
+        try {
+            File(prefix, ".terminal-python-maintenance").delete()
+            for (name in listOf("python", "python-pip")) {
+                val filename = plan.getProperty("$name.file")
+                copyFixture(filename, File(repository, "pool/$filename"))
+                for (hook in listOf("postinst", "prerm")) copyFixture("$name.$hook", File(prefix, "var/lib/dpkg/info/$name.$hook"))
+            }
+            copyFixture("Packages", File(repository, "Packages"))
+            app.container.prepareLocalEnvironment()
+            for (name in listOf("python", "python-pip")) {
+                assertEquals(plan.getProperty("$name.sha256"), digest(File(repository, "pool/${plan.getProperty("$name.file")}")))
+                for (hook in listOf("postinst", "prerm")) {
+                    val text = File(prefix, "var/lib/dpkg/info/$name.$hook").readText()
+                    assertFalse(text.contains("LD_PRELOAD=''"))
+                    assertTrue(text.contains("|| exit \$?"))
+                }
+            }
+            assertEquals(plan.getProperty("index.sha256"), digest(File(repository, "Packages")))
+            assertTrue(File(prefix, "etc/apt/preferences.d").isDirectory)
+            assertEquals("keep my project", project.readText())
+        } finally {
+            project.parentFile!!.deleteRecursively()
+            if (!existed) { repository.deleteRecursively(); File(prefix, ".terminal-python-maintenance").delete() }
+        }
+    }
+
     @Test fun bundledRepairAndRollbackPreserveProjectsAndInstalledTools() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("runtimeFixture") == "true")
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TerminalWorkspaceApplication

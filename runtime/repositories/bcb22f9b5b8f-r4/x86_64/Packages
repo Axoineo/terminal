@@ -1,0 +1,1222 @@
+Package: apt
+Architecture: x86_64
+Installed-Size: 4232
+Maintainer: @termux
+Version: 2.8.4
+Homepage: https://packages.debian.org/apt
+Depends: coreutils, dpkg, findutils, gpgv, grep, libandroid-glob, libbz2, libc++ (>= 30), libiconv, libgcrypt, libgnutls, liblz4, liblzma, sed, termux-keyring, termux-licenses, xxhash, zlib, zstd
+Essential: yes
+Conflicts: apt-transport-https, libapt-pkg, unstable-repo, game-repo, science-repo
+Replaces: apt-transport-https, libapt-pkg, unstable-repo, game-repo, science-repo
+Provides: unstable-repo, game-repo, science-repo
+Suggests: gnupg
+Description: Front-end for the dpkg package manager
+Filename: apt_2.8.4_x86_64.deb
+Size: 1179656
+SHA256: 35c8f2955ff8a059e2ad4d5634740a5d5d26dca1b0baeac89f0bda34d183c480
+
+Package: attr
+Architecture: x86_64
+Installed-Size: 264
+Maintainer: @termux
+Version: 2.6.0
+Homepage: http://savannah.nongnu.org/projects/attr/
+Breaks: attr-dev
+Replaces: attr-dev
+Description: Utilities for manipulating filesystem extended attributes
+Filename: attr_2.6.0_x86_64.deb
+Size: 57072
+SHA256: f56e1bfe9a2f7107ad3306008ed12c69ecf005f0732438158a0d525390e1ee14
+
+Package: bash
+Architecture: x86_64
+Installed-Size: 4704
+Maintainer: Joshua Kahn <tom@termux.dev>
+Version: 5.3.20
+Homepage: https://www.gnu.org/software/bash/
+Breaks: bash-dev
+Depends: libandroid-support, libiconv, readline (>= 8.3), termux-tools
+Essential: yes
+Recommends: command-not-found, bash-completion
+Replaces: bash-dev
+Description: A sh-compatible shell that incorporates useful features from the Korn shell (ksh) and C shell (csh)
+Filename: bash_5.3.20_x86_64.deb
+Size: 989736
+SHA256: cfbb57f37930112adfe1d7e095d75a2bfb79ac731f4de5259a9a6918dc086bb6
+
+Package: bzip2
+Architecture: x86_64
+Installed-Size: 120
+Maintainer: @termux
+Version: 1.0.8-8
+Homepage: http://www.bzip.org/
+Essential: yes
+Depends: libbz2 (= 1.0.8-8)
+Description: Tools for working with bzip2 compression
+Filename: bzip2_1.0.8-8_x86_64.deb
+Size: 26832
+SHA256: 8279b564b2909278457a087ecb1bdbc2bd94aff73d5f07c9ced97b9f392bfafb
+
+Package: ca-certificates
+Architecture: all
+Installed-Size: 240
+Maintainer: @termux
+Version: 1:2026.11.05-1
+Homepage: https://curl.se/docs/caextract.html
+Description: Common CA certificates
+Filename: ca-certificates_1_2026.11.05-1_all.deb
+Size: 110156
+SHA256: 72a11f0a62572ec6283ab0ed06447d575cf8c748ef02c0d8d898a040f58f29c7
+
+Package: coreutils
+Architecture: x86_64
+Installed-Size: 2852
+Maintainer: @termux
+Version: 9.12
+Homepage: https://www.gnu.org/software/coreutils/
+Breaks: chroot, busybox (<< 1.30.1-4)
+Depends: libandroid-selinux, libandroid-support, libgmp, libiconv, openssl (>= 1:3.5.0-1)
+Essential: yes
+Replaces: chroot, busybox (<< 1.30.1-4)
+Description: Basic file, shell and text manipulation utilities from the GNU project
+Filename: coreutils_9.12_x86_64.deb
+Size: 869224
+SHA256: a86427c1243d683fe4e35ae742b7a87e384d5408902a77d33596003296cf6d53
+
+Package: curl
+Architecture: x86_64
+Installed-Size: 440
+Maintainer: @termux
+Version: 8.23.0
+Homepage: https://curl.se/
+Essential: yes
+Depends: libcurl (= 8.23.0)
+Description: Command line tool for transferring data with URL syntax
+Filename: curl_8.23.0_x86_64.deb
+Size: 254372
+SHA256: 9d5565c21b2fd19c223efc7ab00bab5b9dee4f0e1297a3b3ffd0cf4c8a7602c9
+
+Package: dash
+Architecture: x86_64
+Installed-Size: 184
+Maintainer: @termux
+Version: 0.5.13.6
+Homepage: http://gondor.apana.org.au/~herbert/dash/
+Essential: yes
+Description: Small POSIX-compliant implementation of /bin/sh
+Filename: dash_0.5.13.6_x86_64.deb
+Size: 73572
+SHA256: 020e7d25338b624505a2f9111c48970bc6fa5ae34e1263d1f213d69cdb4f7968
+
+Package: dialog
+Architecture: x86_64
+Installed-Size: 276
+Maintainer: @termux
+Version: 1.3-20260721-0
+Homepage: https://invisible-island.net/dialog/
+Depends: libandroid-support, ncurses
+Description: Application used in shell scripts which displays text user interface widgets
+Filename: dialog_1.3-20260721-0_x86_64.deb
+Size: 109408
+SHA256: 55493c7cc3d41c144cfbf4f16d3691ddec4ed58af8c5a4f105531ea624196f26
+
+Package: diffutils
+Architecture: x86_64
+Installed-Size: 668
+Maintainer: Joshua Kahn <tom@termux.dev>
+Version: 3.12-2
+Homepage: https://www.gnu.org/software/diffutils/
+Depends: libiconv
+Essential: yes
+Description: Programs (cmp, diff, diff3 and sdiff) related to finding differences between files
+Filename: diffutils_3.12-2_x86_64.deb
+Size: 172432
+SHA256: a39eb3d5c9cea4d669690a88d333267f5db65554eb60ef261538cf827742fdfc
+
+Package: dpkg
+Architecture: x86_64
+Installed-Size: 1456
+Maintainer: @termux
+Version: 1.22.6-5
+Homepage: https://packages.debian.org/dpkg
+Breaks: dpkg-dev
+Depends: bzip2, coreutils, diffutils, gzip, less, libbz2, liblzma, libmd, tar, xz-utils, zlib, zstd
+Essential: yes
+Replaces: dpkg-dev
+Description: Debian package management system
+Filename: dpkg_1.22.6-5_x86_64.deb
+Size: 401516
+SHA256: 9913bf8ef6bc780d48c932cf2e22ed6cb5603908e3ac4325c12bceee03132acf
+
+Package: findutils
+Architecture: x86_64
+Installed-Size: 964
+Maintainer: @termux
+Version: 4.11.0
+Homepage: https://www.gnu.org/software/findutils/
+Depends: libandroid-support
+Essential: yes
+Description: Utilities to find files meeting specified criteria and perform various actions on the files which are found
+Filename: findutils_4.11.0_x86_64.deb
+Size: 271312
+SHA256: eb43445f4ba30044f19a23f1857b0165ab6d38164ca2e74eea0ffdcf7d3be4c9
+
+Package: gawk
+Architecture: x86_64
+Installed-Size: 3836
+Maintainer: @termux
+Version: 5.4.2
+Homepage: https://www.gnu.org/software/gawk/
+Breaks: gawk-dev
+Depends: libandroid-support, libgmp, libmpfr, readline
+Essential: yes
+Replaces: gawk-dev
+Description: Programming language designed for text processing
+Filename: gawk_5.4.2_x86_64.deb
+Size: 951580
+SHA256: a0cdab2fa0ca44665f0d77dfb4ec6896d18eb57830e340a3e2c1cff7df7705a7
+
+Package: gdbm
+Architecture: x86_64
+Installed-Size: 584
+Maintainer: @termux
+Version: 1.26-1
+Homepage: https://www.gnu.org.ua/software/gdbm/
+Breaks: gdbm-dev
+Depends: readline
+Replaces: gdbm-dev
+Description: Library of database functions that use extensible hashing
+Filename: gdbm_1.26-1_x86_64.deb
+Size: 155480
+SHA256: eb9d7af193c259995e6fe4e62260cc8f187ef896c815b1e2eb20d1326d0079b5
+
+Package: git
+Architecture: x86_64
+Installed-Size: 25056
+Maintainer: Joshua Kahn <tom@termux.dev>
+Version: 2.56.1
+Homepage: https://git-scm.com/
+Depends: libcurl, libexpat, libiconv, less, openssl, pcre2, zlib
+Recommends: openssh
+Suggests: perl
+Description: Fast, scalable, distributed revision control system
+Filename: git_2.56.1_x86_64.deb
+Size: 4658888
+SHA256: bd709c4a64a7b8424f315284626a19f5c2fbd517962cc99bd0903472d9f8b7ed
+
+Package: gpgv
+Architecture: x86_64
+Installed-Size: 520
+Maintainer: @termux
+Version: 2.5.24
+Homepage: https://www.gnupg.org/
+Depends: libassuan, libbz2, libgcrypt, libgpg-error, libnpth, zlib
+Description: GNU privacy guard - signature verification tool
+Filename: gpgv_2.5.24_x86_64.deb
+Size: 214344
+SHA256: 5883d528210f32d805bcf6964837478f064ccefe69c2d5cffdaecf8c2d39e8b5
+
+Package: grep
+Architecture: x86_64
+Installed-Size: 456
+Maintainer: Joshua Kahn <tom@termux.dev>
+Version: 3.12-3
+Homepage: https://www.gnu.org/software/grep/
+Depends: libandroid-support, pcre2
+Essential: yes
+Description: Command which searches one or more input files for lines containing a match to a specified pattern
+Filename: grep_3.12-3_x86_64.deb
+Size: 136468
+SHA256: a5543ec5db595b7b4d972632e8d2e01bfeb1e2a1830e2425dea1be8740310e28
+
+Package: gzip
+Architecture: x86_64
+Installed-Size: 304
+Maintainer: @termux
+Version: 1.15
+Homepage: https://www.gnu.org/software/gzip/
+Essential: yes
+Description: Standard GNU file compression utilities
+Filename: gzip_1.15_x86_64.deb
+Size: 81380
+SHA256: fd64e01b3a43ec817b920f236b2056f641bd47d490d394f5a9363f6cc4e514a6
+
+Package: krb5
+Architecture: x86_64
+Installed-Size: 3948
+Maintainer: @termux
+Version: 1.22.3
+Homepage: https://web.mit.edu/kerberos
+Breaks: krb5-dev
+Depends: libandroid-support, libandroid-glob, libresolv-wrapper, readline, openssl, libdb
+Replaces: krb5-dev
+Description: The Kerberos network authentication system
+Filename: krb5_1.22.3_x86_64.deb
+Size: 963728
+SHA256: f0e27c7f4e5d37bdd909df19822f4f83813b942341af9445c8b9193f7ab77498
+
+Package: ldns
+Architecture: x86_64
+Installed-Size: 2872
+Maintainer: @termux
+Version: 1.9.2
+Homepage: https://www.nlnetlabs.nl/projects/ldns/
+Breaks: ldns-dev
+Depends: openssl, resolv-conf
+Replaces: ldns-dev
+Description: Library for simplifying DNS programming and supporting recent and experimental RFCs
+Filename: ldns_1.9.2_x86_64.deb
+Size: 317616
+SHA256: 4f0f378228502e04f38f008451311d5bd58b01e059290a7d772d6d700fc51ec8
+
+Package: less
+Architecture: x86_64
+Installed-Size: 408
+Maintainer: Joshua Kahn <tom@termux.dev>
+Version: 710
+Homepage: https://www.greenwoodsoftware.com/less/
+Depends: ncurses, pcre2
+Essential: yes
+Replaces: lazyread
+Description: Terminal pager program used to view the contents of a text file one screen at a time
+Filename: less_710_x86_64.deb
+Size: 149912
+SHA256: ab609c231bdcb7014ef99e55060d80c719a34ca7b4cdd2a281be3e65b001e046
+
+Package: libacl
+Architecture: x86_64
+Installed-Size: 468
+Maintainer: @termux
+Version: 2.4.0
+Homepage: http://savannah.nongnu.org/projects/acl
+Depends: attr
+Description: Access control list shared library
+Filename: libacl_2.4.0_x86_64.deb
+Size: 126092
+SHA256: c4ddb6da7cac7fecca6560bdcdf6aafaccacfc843f89ac8c0c7fed3cf05e9232
+
+Package: libandroid-glob
+Architecture: x86_64
+Installed-Size: 64
+Maintainer: @termux
+Version: 0.6-3
+Homepage: https://man7.org/linux/man-pages/man3/glob.3.html
+Breaks: libandroid-glob-dev
+Replaces: libandroid-glob-dev
+Description: Shared library for the glob(3) system function
+Filename: libandroid-glob_0.6-3_x86_64.deb
+Size: 7316
+SHA256: 0cec0f95d9cd189606be553943480e5acd02785e2701b1e92fed3a6940d65c1b
+
+Package: libandroid-posix-semaphore
+Architecture: x86_64
+Installed-Size: 52
+Maintainer: @termux
+Version: 0.1-4
+Homepage: https://man7.org/linux/man-pages/man7/sem_overview.7.html
+Description: Shared library for the posix semaphore system function
+Filename: libandroid-posix-semaphore_0.1-4_x86_64.deb
+Size: 4096
+SHA256: ad4100cfa79da6c8bfc705454fd03e1a554e924a3c7f3bc8d340c6c0dc35165b
+
+Package: libandroid-selinux
+Architecture: x86_64
+Installed-Size: 284
+Maintainer: @termux
+Version: 14.0.0.11-2
+Homepage: https://selinuxproject.org
+Depends: pcre2
+Description: Android fork of libselinux, an SELinux userland library
+Filename: libandroid-selinux_14.0.0.11-2_x86_64.deb
+Size: 63196
+SHA256: 998ef7d3e08366ea2f282750295247808887c50544c4ec611d0d5b2d21a2bae7
+
+Package: libandroid-support
+Architecture: x86_64
+Installed-Size: 76
+Maintainer: @termux
+Version: 29-1
+Homepage: https://github.com/termux/libandroid-support
+Essential: yes
+Description: Library extending the Android C library (Bionic) for additional multibyte, locale and math support
+Filename: libandroid-support_29-1_x86_64.deb
+Size: 11044
+SHA256: fc339d923c5f1746dd285af18d2406909e1b55b56253947401ea3741caefb062
+
+Package: libassuan
+Architecture: x86_64
+Installed-Size: 328
+Maintainer: @termux
+Version: 3.0.2-1
+Homepage: https://www.gnupg.org/related_software/libassuan/
+Breaks: gnupg (<< 2.4.5-3), gpgv (<< 2.4.5-3), gpgme (<< 1.23.2-3), pinentry (<< 1.3.1-1), pinentry-gtk (<< 1.3.1), profanity (<< 0.14.0-3)
+Depends: libgpg-error
+Replaces: libassuan-dev
+Description: Library implementing the Assuan IPC protocol used between most newer GnuPG components
+Filename: libassuan_3.0.2-1_x86_64.deb
+Size: 75144
+SHA256: 65665e5c4df25df7e9e66f88b00c7f4d7700e799e0715feae832dce358a13329
+
+Package: libbz2
+Architecture: x86_64
+Installed-Size: 112
+Maintainer: @termux
+Version: 1.0.8-8
+Homepage: http://www.bzip.org/
+Breaks: libbz2-dev
+Essential: yes
+Replaces: libbz2-dev
+Description: BZ2 format compression library
+Filename: libbz2_1.0.8-8_x86_64.deb
+Size: 27496
+SHA256: 2b015fb4523a928bb9f47b0d5d5ca565821805f7ee91bd56a4485b79abb3e033
+
+Package: libc++
+Architecture: x86_64
+Installed-Size: 1400
+Maintainer: @termux
+Version: 30
+Homepage: https://libcxx.llvm.org/
+Essential: yes
+Description: C++ Standard Library
+Filename: libc++_30_x86_64.deb
+Size: 368020
+SHA256: 759355da6d1b34cabca756793259bfd96f20810b2c60a21b2b3a9127c371396a
+
+Package: libcap-ng
+Architecture: x86_64
+Installed-Size: 308
+Maintainer: @termux
+Version: 2:0.9.6
+Homepage: https://people.redhat.com/sgrubb/libcap-ng/
+Description: Library making programming with POSIX capabilities easier than traditional libcap
+Filename: libcap-ng_2_0.9.6_x86_64.deb
+Size: 58700
+SHA256: 9cc629a98aa9f9051ef3ab4ec9fe8a995f298fe254e8165b1e3e5e816d305967
+
+Package: libcrypt
+Architecture: x86_64
+Installed-Size: 72
+Maintainer: @termux
+Version: 0.2-6
+Homepage: http://michael.dipperstein.com/crypt/
+Breaks: libcrypt-dev
+Depends: openssl
+Replaces: libcrypt-dev
+Description: A crypt(3) implementation
+Filename: libcrypt_0.2-6_x86_64.deb
+Size: 8836
+SHA256: 5845a8223d58adc6d1caabe4a2f9dfa4119e4f55e60da3d961beb1cf45b6bfb2
+
+Package: libcurl
+Architecture: x86_64
+Installed-Size: 3576
+Maintainer: @termux
+Version: 8.23.0
+Homepage: https://curl.se/
+Breaks: libcurl-dev
+Depends: libnghttp2, libnghttp3, libngtcp2, libssh2, openssl (>= 1:3.2.1-1), zlib
+Essential: yes
+Conflicts: apt (<< 1.4.8-8)
+Replaces: libcurl-dev
+Description: Easy-to-use client-side URL transfer library
+Filename: libcurl_8.23.0_x86_64.deb
+Size: 1085784
+SHA256: 73b1d94003a93f4b51319b9ae98bc99af87abbcc394847db70a7ee63290f5819
+
+Package: libdb
+Architecture: x86_64
+Installed-Size: 2360
+Maintainer: @termux
+Version: 18.1.40-6
+Homepage: https://www.oracle.com/database/berkeley-db
+Breaks: libdb-dev
+Depends: libc++
+Replaces: libdb-dev
+Description: The Berkeley DB embedded database system (library)
+Filename: libdb_18.1.40-6_x86_64.deb
+Size: 535800
+SHA256: b33bf8576c80a166b820b6eb6387c3c5174946a897214c685378c6bdc274f96c
+
+Package: libedit
+Architecture: x86_64
+Installed-Size: 312
+Maintainer: @termux
+Version: 20260512-3.1-0
+Homepage: https://thrysoee.dk/editline/
+Breaks: libedit-dev
+Depends: ncurses
+Replaces: libedit-dev
+Description: Library providing line editing, history, and tokenization functions
+Filename: libedit_20260512-3.1-0_x86_64.deb
+Size: 91836
+SHA256: b50291fabe5eafdcd886284371bde8b081ea2501ea44e58edbe3045feabfd6db
+
+Package: libevent
+Architecture: x86_64
+Installed-Size: 1164
+Maintainer: @termux
+Version: 2.1.13
+Homepage: https://libevent.org/
+Breaks: libevent-dev
+Replaces: libevent-dev
+Description: Library that provides asynchronous event notification
+Filename: libevent_2.1.13_x86_64.deb
+Size: 217148
+SHA256: 469ad140c1fa0efb8d8168e49b19b89d9759197824a01abe88f2268446dcfbfe
+
+Package: libexpat
+Architecture: x86_64
+Installed-Size: 444
+Maintainer: @termux
+Version: 2.11.0
+Homepage: https://libexpat.github.io/
+Breaks: libexpat-dev
+Replaces: libexpat-dev
+Description: XML parsing C library
+Filename: libexpat_2.11.0_x86_64.deb
+Size: 113128
+SHA256: 88b77dba74a6f665c9a0ae1473bd782f88d17129fef25752b1fa47c9e3524447
+
+Package: libffi
+Architecture: x86_64
+Installed-Size: 204
+Maintainer: @termux
+Version: 3.8.2
+Homepage: https://sourceware.org/libffi/
+Breaks: libffi-dev
+Replaces: libffi-dev
+Description: Library providing a portable, high level programming interface to various calling conventions
+Filename: libffi_3.8.2_x86_64.deb
+Size: 39316
+SHA256: 748ee79b08eb125233600475105bcf6033efe8263ac7507ed68996fe9cac68ab
+
+Package: libgcrypt
+Architecture: x86_64
+Installed-Size: 1564
+Maintainer: @termux
+Version: 1.12.4
+Homepage: https://www.gnu.org/software/libgcrypt/
+Breaks: libgcrypt-dev
+Depends: libgpg-error
+Replaces: libgcrypt-dev
+Description: General purpose cryptographic library based on the code from GnuPG
+Filename: libgcrypt_1.12.4_x86_64.deb
+Size: 490408
+SHA256: 317f4610625edb8a5fd56e6ba7225a967387dd48a3dbc47f6f5179d0e2ea8144
+
+Package: libgmp
+Architecture: x86_64
+Installed-Size: 1252
+Maintainer: @termux
+Version: 6.3.0-2
+Homepage: https://gmplib.org/
+Breaks: libgmp-dev
+Depends: libc++
+Replaces: libgmp-dev
+Description: Library for arbitrary precision arithmetic
+Filename: libgmp_6.3.0-2_x86_64.deb
+Size: 347808
+SHA256: 64e3c43d1f1340c6df937e6eeaf52030b2c779e8e268320f6bc7d69510f32550
+
+Package: libgnutls
+Architecture: x86_64
+Installed-Size: 2728
+Maintainer: @termux
+Version: 3.8.14
+Homepage: https://www.gnutls.org/
+Breaks: libgnutls-dev
+Depends: libc++, libgmp, libnettle, ca-certificates, libidn2, libtasn1, libunbound, libunistring, p11-kit, zlib
+Replaces: libgnutls-dev
+Description: Secure communications library implementing the SSL, TLS and DTLS protocols and technologies around them
+Filename: libgnutls_3.8.14_x86_64.deb
+Size: 842904
+SHA256: 432c31c48f748c41375eed8816e7395a5fff8cf242bb1c25fd71883ffa134a33
+
+Package: libgpg-error
+Architecture: x86_64
+Installed-Size: 600
+Maintainer: @termux
+Version: 1.61
+Homepage: https://www.gnupg.org/related_software/libgpg-error/
+Breaks: libgpg-error-dev
+Replaces: libgpg-error-dev
+Description: Small library that defines common error values for all GnuPG components
+Filename: libgpg-error_1.61_x86_64.deb
+Size: 124368
+SHA256: 9b56d43e5bec59d06e88ee453d334bb0e816e2178b475deaafc61458e934b29a
+
+Package: libiconv
+Architecture: x86_64
+Installed-Size: 1224
+Maintainer: @termux
+Version: 1.19.1
+Homepage: https://www.gnu.org/software/libiconv/
+Breaks: libandroid-support (<= 24), libiconv-dev, libandroid-support-dev
+Replaces: libandroid-support (<= 24), libiconv-dev, libandroid-support-dev
+Description: An implementation of iconv()
+Filename: libiconv_1.19.1_x86_64.deb
+Size: 564784
+SHA256: d3ac3d21916841959743df35e32daa5a0923c0a6c53ba1aa5aa8caf4d6b71095
+
+Package: libidn2
+Architecture: x86_64
+Installed-Size: 428
+Maintainer: @termux
+Version: 2.3.8-1
+Homepage: https://www.gnu.org/software/libidn/#libidn2
+Breaks: libidn2-dev
+Depends: libandroid-support, libiconv, libunistring
+Replaces: libidn2-dev
+Description: Free software implementation of IDNA2008, Punycode and TR46
+Filename: libidn2_2.3.8-1_x86_64.deb
+Size: 106384
+SHA256: 5219ad6b339d96e6f99b2000c51a3564615873601d9248191265e70122e5473a
+
+Package: liblz4
+Architecture: x86_64
+Installed-Size: 388
+Maintainer: @termux
+Version: 1.11.1
+Homepage: https://lz4.github.io/lz4/
+Breaks: liblz4-dev
+Replaces: liblz4-dev
+Description: Fast LZ compression algorithm library
+Filename: liblz4_1.11.1_x86_64.deb
+Size: 107656
+SHA256: d5a7f48918a414276a0ac26ab36b9e7736c233b3e690a4632332601b45ed1b77
+
+Package: liblzma
+Architecture: x86_64
+Installed-Size: 876
+Maintainer: @termux
+Version: 5.8.4
+Homepage: https://tukaani.org/xz/
+Breaks: liblzma-dev
+Essential: yes
+Replaces: liblzma-dev
+Description: XZ-format compression library
+Filename: liblzma_5.8.4_x86_64.deb
+Size: 199324
+SHA256: 1fb67ffbaa1ebe707f20eccabbd4c5b736819f0f1a522b054d90002644ea2748
+
+Package: libmagic
+Architecture: x86_64
+Installed-Size: 10784
+Maintainer: @termux
+Version: 5.48-3
+Homepage: https://darwinsys.com/file/
+Breaks: file (<< 5.48-2)
+Depends: zlib
+Replaces: file (<< 5.48-2)
+Description: File type identification library
+Filename: libmagic_5.48-3_x86_64.deb
+Size: 401308
+SHA256: eb7fc22db5a8f4d2708ece2c2a6480e75456b9a68fc63139ecc22dbdd6e05159
+
+Package: libmd
+Architecture: x86_64
+Installed-Size: 224
+Maintainer: @termux
+Version: 1.3.0
+Homepage: https://www.hadrons.org/software/libmd/
+Description: Message Digest functions from BSD systems
+Filename: libmd_1.3.0_x86_64.deb
+Size: 51344
+SHA256: d9d8e6d97effdc243590615ced1c560962a9fae880388a96cdae00258ecde5fd
+
+Package: libmpfr
+Architecture: x86_64
+Installed-Size: 1036
+Maintainer: @termux
+Version: 4.2.2
+Homepage: https://www.mpfr.org/
+Breaks: libmpfr-dev
+Depends: libgmp
+Replaces: libmpfr-dev
+Description: C library for multiple-precision floating-point computations with correct rounding
+Filename: libmpfr_4.2.2_x86_64.deb
+Size: 301272
+SHA256: 859dac17bd08127b826fc9943ae81c4d3a4bd461e5a342ab350315cdf3ce7541
+
+Package: libnettle
+Architecture: x86_64
+Installed-Size: 1416
+Maintainer: @termux
+Version: 4.0+really3.10.2
+Homepage: https://www.lysator.liu.se/~nisse/nettle/
+Breaks: libnettle-dev
+Depends: libgmp
+Replaces: libnettle-dev
+Description: Cryptographic library that is designed to fit easily in more or less any context
+Filename: libnettle_4.0+really3.10.2_x86_64.deb
+Size: 401488
+SHA256: 4182a56a71d2b389dc5bc1da3767d43304b794a1e161db43b661d17fb9f0992d
+
+Package: libnghttp2
+Architecture: x86_64
+Installed-Size: 516
+Maintainer: @termux
+Version: 1.71.0
+Homepage: https://nghttp2.org/
+Breaks: libnghttp2-dev
+Replaces: libnghttp2-dev
+Description: nghttp HTTP 2.0 library
+Filename: libnghttp2_1.71.0_x86_64.deb
+Size: 98728
+SHA256: 9ee91dabd70faf8fef2a93ef0e96baa437bb5547268f56c6c18d1d2a7ecc687d
+
+Package: libnghttp3
+Architecture: x86_64
+Installed-Size: 344
+Maintainer: @termux
+Version: 1.19.0
+Homepage: https://nghttp2.org/nghttp3/
+Essential: yes
+Description: HTTP/3 library written in C
+Filename: libnghttp3_1.19.0_x86_64.deb
+Size: 73220
+SHA256: 9f5818dd7e1e37f71439e53cb2d45fc82222a1c0e6e4c5dc922475ef18147b0c
+
+Package: libngtcp2
+Architecture: x86_64
+Installed-Size: 820
+Maintainer: @termux
+Version: 1.26.0
+Homepage: https://github.com/ngtcp2/ngtcp2
+Depends: openssl
+Description: Implementation of IETF QUIC protocol
+Filename: libngtcp2_1.26.0_x86_64.deb
+Size: 192724
+SHA256: 6760e4840b29699645d68b5679050142fbb5693d6bf0f8aef879fcfab43582d0
+
+Package: libnpth
+Architecture: x86_64
+Installed-Size: 96
+Maintainer: @termux
+Version: 1.8
+Homepage: https://www.gnupg.org/related_software/npth/
+Breaks: libnpth-dev
+Replaces: libnpth-dev
+Description: New GNU Portable Threads Library
+Filename: libnpth_1.8_x86_64.deb
+Size: 11368
+SHA256: 98a47fbcfc6f058ddb06be59ebe27fc6885a52c70a70b905b66ed23e2c77b21a
+
+Package: libresolv-wrapper
+Architecture: x86_64
+Installed-Size: 104
+Maintainer: @termux
+Version: 1.1.8
+Homepage: https://cwrap.org/resolv_wrapper.html
+Depends: resolv-conf
+Description: A wrapper for DNS name resolving or DNS faking
+Filename: libresolv-wrapper_1.1.8_x86_64.deb
+Size: 11944
+SHA256: c7d32b4f74853b7777908adba9d6a1130e9fd2bfcd0a9382405bbda365ba3813
+
+Package: libsmartcols
+Architecture: x86_64
+Installed-Size: 332
+Maintainer: @termux
+Version: 2.42.4
+Homepage: https://en.wikipedia.org/wiki/Util-linux
+Depends: libandroid-posix-semaphore
+Breaks: util-linux (<< 2.38.1-1)
+Replaces: util-linux (<< 2.38.1-1)
+Description: Library for smart adaptive formatting of tabular data
+Filename: libsmartcols_2.42.4_x86_64.deb
+Size: 110904
+SHA256: af286af3e93616fda9e59d48c1edb2ed31d34e135dc65db6526fcf184bb7b169
+
+Package: libsqlite
+Architecture: x86_64
+Installed-Size: 1992
+Maintainer: @termux
+Version: 3.54.1-2
+Homepage: https://www.sqlite.org
+Breaks: libsqlite-dev
+Depends: zlib
+Replaces: libsqlite-dev
+Description: Library implementing a self-contained and transactional SQL database engine
+Filename: libsqlite_3.54.1-2_x86_64.deb
+Size: 722584
+SHA256: 7ca969d0b83f2873b0bbe2228ff9e6fcd0adf85c0a6f0fe996df9d76123c9964
+
+Package: libssh2
+Architecture: x86_64
+Installed-Size: 1156
+Maintainer: @termux
+Version: 1.11.1-2
+Homepage: https://www.libssh2.org
+Breaks: libssh2-dev
+Depends: openssl, zlib
+Replaces: libssh2-dev
+Description: Client-side library implementing the SSH2 protocol
+Filename: libssh2_1.11.1-2_x86_64.deb
+Size: 223488
+SHA256: 187c46cac8b64da22417fb7e2e1c49537befe6421d555c5aeee237d2a39a8a8b
+
+Package: libtasn1
+Architecture: x86_64
+Installed-Size: 472
+Maintainer: @termux
+Version: 4.21.0
+Homepage: https://www.gnu.org/software/libtasn1/
+Description: This is GNU Libtasn1, a small ASN.1 library
+Filename: libtasn1_4.21.0_x86_64.deb
+Size: 104472
+SHA256: 62fc2311b6abb3683ae90614dc389627e47ab0a11a2d9972050f8d0fb232272e
+
+Package: libunbound
+Architecture: x86_64
+Installed-Size: 1312
+Maintainer: @termux
+Version: 1.26.2
+Homepage: https://unbound.net/
+Breaks: unbound (<< 1.17.1-1)
+Depends: libevent, libnghttp2, libngtcp2, openssl, resolv-conf
+Replaces: unbound (<< 1.17.1-1)
+Description: A validating, recursive, caching DNS resolver
+Filename: libunbound_1.26.2_x86_64.deb
+Size: 425100
+SHA256: c6952729474ac07d80a5ebe351d67f994760ddeb114196404c68ed9f740b42bf
+
+Package: libunistring
+Architecture: x86_64
+Installed-Size: 3344
+Maintainer: @termux
+Version: 1.5
+Homepage: https://www.gnu.org/software/libunistring/
+Breaks: libunistring-dev
+Depends: libandroid-support, libiconv
+Replaces: libunistring-dev
+Description: Library providing functions for manipulating Unicode strings
+Filename: libunistring_1.5_x86_64.deb
+Size: 594032
+SHA256: 2c0a8fd527d539e57024d787dc90e0083b99e5f4b3ba2574ba8b883cc2dfc376
+
+Package: make
+Architecture: x86_64
+Installed-Size: 940
+Maintainer: @termux
+Version: 4.4.1-1
+Homepage: https://www.gnu.org/software/make/
+Breaks: make-dev
+Conflicts: make-guile
+Replaces: make-dev
+Description: Tool to control the generation of non-source files from source files
+Filename: make_4.4.1-1_x86_64.deb
+Size: 248216
+SHA256: b3a07fd3c7ac5bff0ecbd1df4b3f321f59d3843b6d24e1ea168622f89a1ea874
+
+Package: nano
+Architecture: x86_64
+Installed-Size: 1032
+Maintainer: @termux
+Version: 9.3
+Homepage: https://www.nano-editor.org/
+Depends: libandroid-support, ncurses, libmagic
+Description: Small, free and friendly text editor
+Filename: nano_9.3_x86_64.deb
+Size: 255844
+SHA256: ce24cd69cf050f190a1ee16eb0738550b06870f06315fe465be44404731979ef
+
+Package: ncurses-ui-libs
+Architecture: x86_64
+Installed-Size: 144
+Maintainer: @termux
+Version: 6.6.20260307+really6.5.20250830
+Homepage: https://invisible-island.net/ncurses/
+Depends: ncurses (= 6.6.20260307+really6.5.20250830)
+Breaks: ncurses (<< 6.4)
+Replaces: ncurses (<< 6.4)
+Description: Libraries for terminal user interfaces based on ncurses
+Filename: ncurses-ui-libs_6.6.20260307+really6.5.20250830_x86_64.deb
+Size: 35444
+SHA256: 9002de3c2369c8ee6b8fd4fb7a019ec0b8e884a10d5b9076b3e1a6d3434a0c0b
+
+Package: ncurses
+Architecture: x86_64
+Installed-Size: 1612
+Maintainer: @termux
+Version: 6.6.20260307+really6.5.20250830
+Homepage: https://invisible-island.net/ncurses/
+Breaks: ncurses-dev, ncurses-utils (<< 6.1.20190511-4)
+Replaces: ncurses-dev, ncurses-utils (<< 6.1.20190511-4)
+Description: Library for text-based user interfaces in a terminal-independent manner
+Filename: ncurses_6.6.20260307+really6.5.20250830_x86_64.deb
+Size: 570200
+SHA256: 1025c576a5936dbe3fbdd247cce90783d5c06a698347675a403b166fe8f4d827
+
+Package: openssh-sftp-server
+Architecture: x86_64
+Installed-Size: 184
+Maintainer: Joshua Kahn <tom@termux.dev>
+Version: 10.6p2
+Homepage: https://www.openssh.com/
+Depends: libandroid-support
+Breaks: openssh (<= 9.9p2-1)
+Replaces: openssh (<= 9.9p2-1)
+Description: OpenSSH SFTP server subsystem
+Filename: openssh-sftp-server_10.6p2_x86_64.deb
+Size: 58380
+SHA256: feacc2948e65dfeaf9a7822a147a6349f3555519e034f77717195dc0f4dcce30
+
+Package: openssh
+Architecture: x86_64
+Installed-Size: 6316
+Maintainer: Joshua Kahn <tom@termux.dev>
+Version: 10.6p2
+Homepage: https://www.openssh.com/
+Depends: krb5, ldns, libandroid-support, libedit, openssh-sftp-server, openssl, termux-auth, zlib
+Conflicts: dropbear
+Suggests: termux-services
+Description: Secure shell for logging into a remote machine
+Filename: openssh_10.6p2_x86_64.deb
+Size: 1009064
+SHA256: b7dd9987d42611c52a0b4016b962b41f839c8bc98499684633452607b10e772d
+
+Package: openssl
+Architecture: x86_64
+Installed-Size: 8868
+Maintainer: @termux
+Version: 1:3.6.5
+Homepage: https://www.openssl.org/
+Breaks: openssl-tool (<< 1.1.1b-1), openssl-dev
+Depends: ca-certificates, zlib
+Conflicts: libcurl (<< 7.61.0-1)
+Replaces: openssl-tool (<< 1.1.1b-1), openssl-dev
+Description: Library implementing the SSL and TLS protocols as well as general purpose cryptography functions
+Filename: openssl_1_3.6.5_x86_64.deb
+Size: 2162108
+SHA256: 752e8230df60fc8bca5b380b772516573439364cd24537c123e454cd267aa905
+
+Package: p11-kit
+Architecture: x86_64
+Installed-Size: 4152
+Maintainer: @termux
+Version: 0.26.6
+Homepage: https://p11-glue.github.io/p11-glue/p11-kit.html
+Depends: libffi, libtasn1
+Description: Provides a way to load and enumerate PKCS#11 modules
+Filename: p11-kit_0.26.6_x86_64.deb
+Size: 584756
+SHA256: dcf4e6196ae09835e7152236ccdcbe317d553d94f506e001b61b82dc4811ace8
+
+Package: pcre2
+Architecture: x86_64
+Installed-Size: 4608
+Maintainer: @termux
+Version: 10.49
+Homepage: https://pcre2project.github.io/pcre2/
+Breaks: pcre2-dev
+Replaces: pcre2-dev
+Description: Perl 5 compatible regular expression library
+Filename: pcre2_10.49_x86_64.deb
+Size: 1061912
+SHA256: da8bf568900e42a0da914ab3253b906df95a1b172428e061d80af889d9ad9c3a
+
+Package: procps
+Architecture: x86_64
+Installed-Size: 912
+Maintainer: @termux
+Version: 4.0.7-2
+Homepage: https://gitlab.com/procps-ng/procps
+Breaks: procps-dev
+Depends: libandroid-glob, libandroid-support, ncurses
+Essential: yes
+Replaces: procps-dev
+Description: Utilities that give information about processes using the /proc filesystem
+Filename: procps_4.0.7-2_x86_64.deb
+Size: 233016
+SHA256: 403145d923e68f9fb91ff97151778811b3dbc624995e48576fa34c4735587d2b
+
+Package: psmisc
+Architecture: x86_64
+Installed-Size: 332
+Maintainer: @termux
+Version: 23.7-1
+Homepage: https://gitlab.com/psmisc/psmisc
+Depends: ncurses
+Essential: yes
+Description: Some small useful utilities that use the proc filesystem
+Filename: psmisc_23.7-1_x86_64.deb
+Size: 96952
+SHA256: d8b3d865d86327e9288aca04f967c9e584dbad563525c9a80f1aa400c1a5dd80
+
+Package: python-pip
+Architecture: all
+Installed-Size: 7776
+Maintainer: @termux
+Version: 26.3-1+terminal1
+Homepage: https://pip.pypa.io/
+Breaks: python (<< 3.11.1-1)
+Depends: ca-certificates, python (>= 3.11.1-1)
+Recommends: clang, make, pkg-config
+Description: The PyPA recommended tool for installing Python packages
+Filename: python-pip_26.3-1+terminal1_all.deb
+Size: 1126538
+SHA256: 04e1e5126046d50f0fca2f99c164feb6e65b73e72f61382c41411ef3e3b473a0
+
+Package: python
+Architecture: x86_64
+Installed-Size: 26360
+Maintainer: Yaksh Bariya <thunder-coding@termux.dev>
+Version: 3.14.10-1+terminal1
+Homepage: https://python.org/
+Breaks: python2 (<= 2.7.15), python-dev
+Depends: gdbm, libandroid-posix-semaphore, libandroid-support, libbz2, libcrypt, libexpat, libffi, liblzma, libsqlite, ncurses, ncurses-ui-libs, openssl, readline, zlib, zstd
+Recommends: python-ensurepip-wheels, python-pip
+Replaces: python-dev
+Provides: python3
+Suggests: python-tkinter
+Description: Python 3 programming language intended to enable clear programs
+Filename: python_3.14.10-1+terminal1_x86_64.deb
+Size: 5151100
+SHA256: ec1e7c6626e8059d853390378ff6940d6c4fe0586d55851bf7215bb4478cb993
+
+Package: readline
+Architecture: x86_64
+Installed-Size: 1920
+Maintainer: @termux
+Version: 8.3.6
+Homepage: https://tiswww.case.edu/php/chet/readline/rltop.html
+Breaks: bash (<< 5.0), readline-dev
+Depends: libandroid-support, ncurses
+Replaces: readline-dev
+Description: Library that allow users to edit command lines as they are typed in
+Filename: readline_8.3.6_x86_64.deb
+Size: 302440
+SHA256: 76b5ed20117b70326fa2e72cad0d64454a05170e58ec1a21509d81c7e9d55dd4
+
+Package: resolv-conf
+Architecture: x86_64
+Installed-Size: 48
+Maintainer: @termux
+Version: 1.3
+Homepage: https://man7.org/linux/man-pages/man5/resolv.conf.5.html
+Description: Resolver configuration file
+Filename: resolv-conf_1.3_x86_64.deb
+Size: 1040
+SHA256: 064e7f01752565c05d20e2ae9540bec01ea2e8f9cc5f1ad516565ae86269d986
+
+Package: sed
+Architecture: x86_64
+Installed-Size: 484
+Maintainer: @termux
+Version: 4.10
+Homepage: https://www.gnu.org/software/sed/
+Essential: yes
+Description: GNU stream editor for filtering/transforming text
+Filename: sed_4.10_x86_64.deb
+Size: 132848
+SHA256: c992ff05ec275f307d3c01e72b8467ef9a376f8e9ea4204d1283887cfd96e141
+
+Package: tar
+Architecture: x86_64
+Installed-Size: 1256
+Maintainer: @termux
+Version: 1.35-3
+Homepage: https://www.gnu.org/software/tar/
+Depends: libacl, libandroid-glob, libandroid-selinux, libiconv
+Essential: yes
+Description: GNU tar for manipulating tar archives
+Filename: tar_1.35-3_x86_64.deb
+Size: 359952
+SHA256: b1982858d96b1c35629f1fad5de367130c52b819ca95d963a36b7e46cf9e437e
+
+Package: termux-am-socket
+Architecture: x86_64
+Installed-Size: 88
+Maintainer: @termux
+Version: 1.5.0-1
+Homepage: https://github.com/termux/termux-am-socket
+Depends: libc++
+Description: A faster version of am with less features that only works while Termux is running
+Filename: termux-am-socket_1.5.0-1_x86_64.deb
+Size: 16448
+SHA256: b7894fa40370bd3d653ceea89788490d4a87983a53f0a7ad7422ca479b0e2ade
+
+Package: termux-am
+Architecture: all
+Installed-Size: 620
+Maintainer: Michal Bednarski @michalbednarski
+Version: 0.8.1
+Homepage: https://github.com/termux/TermuxAm
+Conflicts: termux-tools (<< 0.51)
+Description: Android Oreo-compatible am command reimplementation
+Filename: termux-am_0.8.1_all.deb
+Size: 575876
+SHA256: 8905789fc5f67618aea834dc2dc27c0a2a03ff695441b265a024ddf7d46aeee0
+
+Package: termux-auth
+Architecture: x86_64
+Installed-Size: 80
+Maintainer: @termux
+Version: 1.5.0-1
+Homepage: https://github.com/termux/termux-auth
+Breaks: termux-auth-dev
+Depends: openssl
+Replaces: termux-auth-dev
+Description: Password authentication library and utility for Termux
+Filename: termux-auth_1.5.0-1_x86_64.deb
+Size: 7060
+SHA256: 26f4a5c07661b02bfbf54ee8c50acbd2f422b1147df07cb986416a9ad3a7eec8
+
+Package: termux-core
+Architecture: x86_64
+Installed-Size: 2004
+Maintainer: @termux
+Version: 0.4.0-1
+Homepage: https://github.com/termux/termux-core-package
+Essential: yes
+Description: Utils and libraries for Termux core
+Filename: termux-core_0.4.0-1_x86_64.deb
+Size: 214772
+SHA256: e3f38e5a5e8fd7a11f54265c05dc115e30bd7d7c92cdf319cd073cbbeb4237be
+
+Package: termux-exec
+Architecture: x86_64
+Installed-Size: 2140
+Maintainer: @termux
+Version: 1:2.5.0-1
+Homepage: https://github.com/termux/termux-exec-package
+Essential: yes
+Description: Utils and libraries for Termux exec including a LD_PRELOAD shared library for proper functioning of the Termux execution environment
+Filename: termux-exec_1_2.5.0-1_x86_64.deb
+Size: 332912
+SHA256: 4a61ebbbfc55e1db4d70f10ad25c8b6dae5ca3d8c4d006cec43c5bd253cd1a9f
+
+Package: termux-keyring
+Architecture: all
+Installed-Size: 196
+Maintainer: @termux
+Version: 3.14
+Homepage: https://github.com/termux
+Essential: yes
+Description: GPG public keys for the official Termux repositories
+Filename: termux-keyring_3.14_all.deb
+Size: 45020
+SHA256: 2f917ccc853f2c788b622ba17a039df6727c682495897ce04a61bee639657672
+
+Package: termux-licenses
+Architecture: all
+Installed-Size: 372
+Maintainer: @termux
+Version: 2.2
+Homepage: https://termux.dev
+Essential: yes
+Description: Contains LICENSE files for common licenses
+Filename: termux-licenses_2.2_all.deb
+Size: 52276
+SHA256: 7e6ce8178b3a3254324aaacd599df44db2905cd0c96b29ab88ffc710274a9a15
+
+Package: termux-tools
+Architecture: x86_64
+Installed-Size: 552
+Maintainer: @termux
+Version: 1.46.0+really1.45.0-1
+Homepage: https://termux.dev/
+Breaks: termux-keyring (<< 1.9)
+Depends: bzip2, coreutils, curl, dash, diffutils, findutils, gawk, grep, gzip, less, procps, psmisc, sed, tar, termux-am (>= 0.8.0), termux-am-socket (>= 1.5.0), termux-core, termux-exec, util-linux, xz-utils, dialog
+Essential: yes
+Conflicts: procps (<< 3.3.15-2)
+Recommends: ed, dos2unix, inetutils, net-tools, patch, unzip
+Suggests: termux-api
+Description: Basic system tools for Termux
+Filename: termux-tools_1.46.0+really1.45.0-1_x86_64.deb
+Size: 33756
+SHA256: 4358d67e647638c1a95b911c533ba9f7a7308bb71352018c3ab50aad80386d83
+
+Package: tmux
+Architecture: x86_64
+Installed-Size: 1372
+Maintainer: Joshua Kahn <tom@termux.dev>
+Version: 3.8
+Homepage: https://tmux.github.io/
+Depends: ncurses, libevent, libandroid-support, libandroid-glob, utf8proc
+Description: Terminal multiplexer
+Filename: tmux_3.8_x86_64.deb
+Size: 485832
+SHA256: c175c5e395d9ca263fbd3167c099feb7b32449fe53c6091deeff5f618fb4c694
+
+Package: utf8proc
+Architecture: x86_64
+Installed-Size: 448
+Maintainer: @termux
+Version: 2.12.0
+Homepage: https://github.com/JuliaLang/utf8proc
+Breaks: utf8proc-dev
+Replaces: utf8proc-dev
+Description: Library for processing UTF-8 Unicode data
+Filename: utf8proc_2.12.0_x86_64.deb
+Size: 61148
+SHA256: 5622f7a9711f739b2b925d78094b94336932b42d71cbf6a2c67929f5c508816c
+
+Package: util-linux
+Architecture: x86_64
+Installed-Size: 4636
+Maintainer: @termux
+Version: 2.42.4
+Homepage: https://en.wikipedia.org/wiki/Util-linux
+Breaks: util-linux-dev
+Depends: libandroid-glob, libandroid-posix-semaphore, libcap-ng, libsmartcols, ncurses, zlib
+Essential: yes
+Replaces: util-linux-dev
+Description: Miscellaneous system utilities
+Filename: util-linux_2.42.4_x86_64.deb
+Size: 842700
+SHA256: 7fda0f0ad4acc12182e5a3d4314e8e159a6ea10587e209a861337435ba9183af
+
+Package: xxhash
+Architecture: x86_64
+Installed-Size: 428
+Maintainer: @termux
+Version: 0.8.4
+Homepage: https://cyan4973.github.io/xxHash/
+Description: Extremely fast non-cryptographic hash algorithm
+Filename: xxhash_0.8.4_x86_64.deb
+Size: 82328
+SHA256: 8bc334489143a34c2806dd2f2f2dfa0abb9006e048e0d8d4cf8545eba41f9370
+
+Package: xz-utils
+Architecture: x86_64
+Installed-Size: 228
+Maintainer: @termux
+Version: 5.8.4
+Homepage: https://tukaani.org/xz/
+Essential: yes
+Depends: liblzma (= 5.8.4)
+Description: XZ-format compression tools
+Filename: xz-utils_5.8.4_x86_64.deb
+Size: 72356
+SHA256: d6fc3ae30e197ed53e8743ff150473906a254327f29f352f0207727a6fbc8c1d
+
+Package: zlib
+Architecture: x86_64
+Installed-Size: 276
+Maintainer: @termux
+Version: 1.4
+Homepage: https://www.zlib.net/
+Breaks: ndk-sysroot (<< 19b-3), zlib-dev
+Replaces: ndk-sysroot (<< 19b-3), zlib-dev
+Description: Compression library implementing the deflate compression method found in gzip and PKZIP
+Filename: zlib_1.4_x86_64.deb
+Size: 74112
+SHA256: c3177cf87f5b3e37cf72c716d1d51c8771adba6948e2105d564df121357552bb
+
+Package: zstd
+Architecture: x86_64
+Installed-Size: 1292
+Maintainer: @termux
+Version: 1.6.0
+Homepage: https://github.com/facebook/zstd
+Breaks: zstd-dev
+Depends: liblzma, zlib
+Replaces: zstd-dev
+Description: Zstandard compression
+Filename: zstd_1.6.0_x86_64.deb
+Size: 392844
+SHA256: bf3a0c3b7aed3cef4a9fa851d94efe5cea774ff01101ab50ec0fddee547d4bfb
+

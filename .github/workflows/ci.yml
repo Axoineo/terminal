@@ -72,6 +72,7 @@ jobs:
         if: ${{ inputs.runtime_run_id }}
         run: |
           python3 scripts/runtime/merge_bootstraps.py --source .tools/downloaded-runtime --output .tools/runtime-assets/debug/runtime
+          python3 scripts/runtime/emit_python_compatibility.py --source .tools/runtime-assets/debug/runtime --assets .tools/runtime-assets/debug --test-assets .tools/runtime-assets/test/debug
           ./gradlew :core:domain:test :core:data:testDebugUnitTest :app:assembleDebug :app:lintDebug :app:assembleDebugAndroidTest :core:data:assembleDebugAndroidTest --no-daemon --console=plain
       - name: Inspect APK permissions, native alignment and notices
         run: |
@@ -139,7 +140,9 @@ jobs:
           path: .tools/downloaded-runtime
       - name: Verify reused runtime assets
         if: ${{ inputs.runtime_run_id }}
-        run: python3 scripts/runtime/merge_bootstraps.py --source .tools/downloaded-runtime --output .tools/runtime-assets/debug/runtime
+        run: |
+          python3 scripts/runtime/merge_bootstraps.py --source .tools/downloaded-runtime --output .tools/runtime-assets/debug/runtime
+          python3 scripts/runtime/emit_python_compatibility.py --source .tools/runtime-assets/debug/runtime --assets .tools/runtime-assets/debug --test-assets .tools/runtime-assets/test/debug
       - name: Start emulator and test actual local input and Android SSH
         run: |
           sudo chmod 666 /dev/kvm

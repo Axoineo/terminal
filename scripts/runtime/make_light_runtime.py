@@ -19,8 +19,12 @@ import zipfile
 
 if __package__:
     from .prepare_bootstrap import Package, dependencies, fields
+    from .patch_python_package import patch_deb
+    from .emit_python_compatibility import emit
 else:
     from prepare_bootstrap import Package, dependencies, fields
+    from patch_python_package import patch_deb
+    from emit_python_compatibility import emit
 
 
 TRIM = ("share/terminal/repository/", "share/man/", "share/info/", "libexec/installed-tests/")
@@ -95,7 +99,21 @@ def convert(source, output, abi, base_url, keyring, signing_home):
                 shutil.copyfileobj(entry, destination, 65536)
             if target.stat().st_size != int(fields["Size"]) or fingerprint(target) != digest:
                 raise ValueError("Original package identity mismatch")
-            packages.append({"name": name, "sourceName": original_name, "sha256": digest, "bytes": target.stat().st_size})
+            record = {"name": name, "sourceName": original_name, "sha256": digest, "bytes": target.stat().st_size}
+            if fields["Package"] in ("python", "python-pip"):
+                fixed = repository / (name + ".fixed")
+                result = patch_deb(target, fixed)
+                new_name = f'{fields["Package"]}_{result["version"].replace(":", "_")}_{fields["Architecture"]}.deb'
+                updated_stanza = stanza.replace(f"Filename: {original_name}\n", f"Filename: {new_name}\n")
+                for field, value in (("Version", result["version"]), ("Size", str(fixed.stat().st_size)), ("SHA256", fingerprint(fixed))):
+                    updated_stanza = re.sub(r"(?m)^" + field + r": [^\r\n]*$", field + ": " + value, updated_stanza)
+                package_index = package_index.replace(stanza.replace(f"Filename: {original_name}\n", f"Filename: {name}\n"), updated_stanza)
+                target.unlink()
+                target = repository / new_name
+                fixed.rename(target)
+                record.update({"name": new_name, "sourceSha256": digest, "sha256": fingerprint(target),
+                               "bytes": target.stat().st_size, "transform": "python-maintenance-v1"})
+            packages.append(record)
         sign_index(repository, package_index, keyring, signing_home)
         replacements = {
             "etc/apt/sources.list": f"deb [signed-by={prefix}/etc/apt/trusted.gpg.d/terminal-snapshot.gpg] {base_url} ./\n".encode(),
@@ -121,12 +139,13 @@ def convert(source, output, abi, base_url, keyring, signing_home):
             for name, contents in replacements.items():
                 target.writestr(name, contents)
     manifest = {k: v for k, v in properties.items() if not k.startswith("sha256.")}
-    manifest.update({"revision": "bcb22f9b5b8f.3-online", f"sha256.{abi}": fingerprint(light)})
+    manifest.update({"revision": "bcb22f9b5b8f.4-python-maintenance", f"sha256.{abi}": fingerprint(light)})
     (assets / "bootstrap.properties").write_text("".join(f"{k}={v}\n" for k, v in sorted(manifest.items())))
     inventory = {"format": 1, "abi": abi, "baseUrl": base_url, "sourceSha256": properties[f"sha256.{abi}"],
                  "bootstrapSha256": fingerprint(light), "bootstrapBytes": light.stat().st_size,
                  "packages": packages, "metadata": {name: fingerprint(repository / name) for name in ("Packages", "Packages.gz", "Release", "InRelease")}}
     (output / "inventory.json").write_text(json.dumps(inventory, indent=2) + "\n")
+    emit(source, output / "assets", abi)
     print(json.dumps({"abi": abi, "bootstrapBytes": light.stat().st_size, "packages": len(packages)}))
 
 

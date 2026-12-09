@@ -10,6 +10,34 @@ import subprocess
 import tempfile
 import time
 import zipfile
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from runtime.patch_python_package import patch_deb
+
+
+def materialize_package(archive, package, directory):
+    path = directory / package["name"]
+    original = path.with_suffix(".source")
+    digest, size = hashlib.sha256(), 0
+    with archive.open("share/terminal/repository/pool/" + package["sourceName"]) as stream, original.open("wb") as output:
+        for block in iter(lambda: stream.read(65536), b""):
+            digest.update(block); size += len(block); output.write(block)
+    if digest.hexdigest() != package.get("sourceSha256", package["sha256"]):
+        raise ValueError("Original package identity mismatch")
+    if package.get("transform") == "python-maintenance-v1":
+        patch_deb(original, path)
+        original.unlink()
+    elif "transform" not in package:
+        original.rename(path)
+    else:
+        raise ValueError("Unknown package transform")
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda:stream.read(65536),b""): digest.update(block)
+    if path.stat().st_size != package["bytes"] or digest.hexdigest() != package["sha256"]:
+        raise ValueError("Published package identity mismatch")
+    return path
 
 
 def api(path):
@@ -40,15 +68,7 @@ def prepare(source, snapshot, release_id, repository):
             name, original = package["name"], package["sourceName"]
             if not re.fullmatch(r"[A-Za-z0-9.+_~-]+\.deb", name) or Path(original).name != original:
                 raise ValueError("Invalid package filename")
-            path = Path(temporary) / name
-            digest, size = hashlib.sha256(), 0
-            with archive.open("share/terminal/repository/pool/" + original) as stream, path.open("wb") as output:
-                for block in iter(lambda: stream.read(65536), b""):
-                    digest.update(block)
-                    size += len(block)
-                    output.write(block)
-            if size != package["bytes"] or digest.hexdigest() != package["sha256"]:
-                raise ValueError("Package identity mismatch")
+            path = materialize_package(archive, package, Path(temporary))
             if name in existing:
                 if existing[name]["digest"] != "sha256:" + package["sha256"]:
                     raise ValueError("Draft already contains different package bytes")

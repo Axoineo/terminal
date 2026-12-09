@@ -75,8 +75,8 @@ android {
         applicationId = "io.github.axoineo.terminal"
         minSdk = 26
         targetSdk = 37
-        versionCode = 5
-        versionName = "0.2.0-rc.2"
+        versionCode = 6
+        versionName = "0.2.0-rc.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -115,6 +115,8 @@ android {
     val runtimeAssets = runtimeAssetsRoot.get()
     sourceSets.getByName("debug").assets.directories.add("$runtimeAssets/debug")
     sourceSets.getByName("release").assets.directories.add("$runtimeAssets/release/$terminalAbi")
+    // Legacy package fixtures belong only to instrumentation, never to the distributed APK.
+    sourceSets.getByName("androidTest").assets.directories.add("$runtimeAssets/test/$testBuildType")
 }
 
 // An unsigned assembleRelease must fail rather than quietly produce a distributable-looking APK.

@@ -97,6 +97,7 @@ class BootstrapInstaller(
             requireProperty(installed, "applicationId", applicationId)
             requireProperty(installed, "abi", abi)
             checkCommands(prefix)
+            PythonPackageCompatibility.repair(prefix, prefix, applicationId, abi, manifest.getProperty("compat.python.$abi"), openAsset)
             // An APK update must never replace packages installed or changed by the user.
             return Installation(prefix, installed.getProperty("revision", "unknown"), abi)
         }
@@ -125,6 +126,7 @@ class BootstrapInstaller(
         try {
             extract(asset, staging, prefix)
             checkCommands(staging)
+            PythonPackageCompatibility.repair(staging, prefix, applicationId, abi, manifest.getProperty("compat.python.$abi"), openAsset)
             Properties().apply {
                 setProperty("format", "1")
                 setProperty("applicationId", applicationId)

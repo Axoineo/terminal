@@ -1,0 +1,14 @@
+Package: python
+Architecture: x86_64
+Filename: ./pool/python_1_x86_64.deb
+Version: 1
+Size: 566
+SHA256: b8de73ea493b148796271d0e6c01742194ac77d5eae88b168dd5eeb0d57aae04
+
+Package: python-pip
+Architecture: x86_64
+Filename: ./pool/python-pip_1_x86_64.deb
+Version: 1
+Size: 566
+SHA256: ab8978ee06061d78dfa9ad5b16da6d4395a1bc37c23aa0cc51d32caa22e8644c
+
